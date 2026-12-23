@@ -68,7 +68,7 @@ Lần rà soát chỉ kiểm tra JSON/nbformat, cú pháp IPython/Python, địn
 | Trial metadata/cache của adapter dev lịch sử | `tme_adapter_trial/FashionIQ/adapter_trial_v1_seed42`; `taskb_adapter_dev` kiểm `TRIAL_ARTIFACT_LOCKS`, gồm trial request/config/provenance/audit, baseline/retrieval results và index cache. Đây là dependency thật dù không warm-start trọng số trial. Notebook trial lưu mã tạo artifact. Để dùng lại snapshot, cần bản đã khóa từ Drive và giữ nguyên checksum. |
 | Final checkpoint, lock, summary/query/Top-K | Các campaign Drive ở trên; chạy các phase đúng thứ tự để tạo trong môi trường tương thích. Không dùng số trong README thay artifact. Encoder/feature cache lớn không đưa vào Git. |
 
-Thư viện cài từ các cell bootstrap/stdlib và môi trường Colab; không cần script Python nội bộ bị bỏ sót hay import `.ipynb` khác. Một số runtime được khóa đúng torch/CUDA và SDK; không tự nâng cấp để vượt kiểm tra. `requirements.txt` ở root phục vụ project chung, không thay bootstrap riêng của thí nghiệm.
+Thư viện cài từ các cell bootstrap/stdlib và môi trường Colab; không cần script Python nội bộ bị bỏ sót hay import `.ipynb` khác. Một số runtime được khóa đúng torch/CUDA và SDK; không tự nâng cấp để vượt kiểm tra. `requirements/research.txt` phục vụ môi trường nghiên cứu chung, không thay bootstrap riêng của thí nghiệm.
 
 Artifact Drive là dữ liệu của tài khoản chủ sở hữu, không được coi là công khai chỉ vì có URL. Liên hệ chủ artifact để cấp quyền hoặc cung cấp bản được phép chia sẻ; lần audit này không mở quyền, không đưa CSV annotation/manifest, dataset, credential hoặc checkpoint lên Git. Repo chứa config, schema/hàm sinh manifest và expected SHA; bản payload nhỏ nằm trên Drive vẫn cần quyền truy cập và điều kiện phân phối phù hợp.
 

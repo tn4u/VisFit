@@ -6,7 +6,7 @@
 
 - Xây dựng demo tìm kiếm thời trang bằng ảnh và ảnh kết hợp mô tả thay đổi.
 - Dùng FastAPI, Jinja2, HTML/CSS/JavaScript, Bootstrap và SQLite. Giao diện tiếng Việt, asset giao diện phục vụ tại local.
-- Các trang chính là Tìm kiếm, Bộ sưu tập, Chi tiết sản phẩm và Giới thiệu. Xem README.md để biết tiến độ, cấu trúc và điểm nối hiện tại.
+- Các trang chính là Tìm kiếm, Bộ sưu tập, Chi tiết sản phẩm và Giới thiệu. Xem requirements/README.md và docs/web_demo.md để biết cách cài đặt, cấu trúc và điểm nối của web hiện tại.
 - Các chức năng quản trị, tài khoản, giỏ hàng, thanh toán và đơn hàng đã được loại khỏi phạm vi demo.
 - Thực hiện phần người dùng yêu cầu. Các quyết định trong file này có thể được điều chỉnh theo yêu cầu mới của người dùng.
 
@@ -44,7 +44,7 @@
 - Các điểm nối hiện tại gồm src/visfit/catalog.py, templates/partials/product_card.html, templates/detail.html và static/js/search.js. Khi thay contract, cập nhật đồng thời caller, template và kiểm tra liên quan.
 - Chỉ hiển thị sản phẩm và kết quả tìm kiếm từ dữ liệu thật. Các phần chưa kết nối hiển thị trạng thái rõ ràng. Dữ liệu giả lập trong kiểm tra phải được giới hạn trong fixture kiểm tra.
 - Xác thực upload bằng nội dung ảnh, kiểm soát dung lượng, dùng tên lưu an toàn và dọn file tạm. Resolve ảnh catalog qua ID đã biết.
-- Lưu hướng dẫn khởi động, chuẩn bị dữ liệu/model và trạng thái từng phần trong README.md.
+- README.md ở gốc giới thiệu tổng thể dự án. Lưu hướng dẫn cài đặt/khởi động trong requirements/README.md và chuẩn bị dữ liệu/model trong docs/web_demo.md.
 
 ## Kiểm tra trước khi bàn giao
 

@@ -14,14 +14,14 @@ $expected = ((Get-Content .\docs\artifact_bundle.sha256 -Raw).Trim() -split '\s+
 $actual = (Get-FileHash .\artifact.zip -Algorithm SHA256).Hash
 if ($actual -ne $expected) { throw 'Checksum artifact.zip khong khop' }
 Expand-Archive -LiteralPath .\artifact.zip -DestinationPath .
-# Sau khi cài môi trường theo README:
+# Sau khi cài môi trường theo requirements/README.md:
 .\.venv\Scripts\python.exe scripts/verify_artifacts.py
 .\.venv\Scripts\python.exe run.py
 ```
 
 `artifact_manifest.json` trong ZIP ghi kích thước và SHA-256 của từng file; công cụ kiểm tra không cần các thư viện suy luận. Có thể dùng Python hệ thống để chạy `python scripts/verify_artifacts.py` trước khi tạo `.venv`. Dừng server trước khi cài gói; nếu đã có artifact cũ, sao lưu các thư mục tương ứng trước khi thay thế. Lệnh trên dành cho clone chưa cài artifact.
 
-Không đóng gói `.venv`, thư viện Python, cache, log, poster hoặc dữ liệu huấn luyện. Gói này phục vụ `run.py` FastAPI; không chứa toàn bộ dữ liệu thực nghiệm hay gallery In-shop lịch sử. Máy khác vẫn cần cài dependency và PyTorch CPU/CUDA phù hợp theo README. File ZIP và dữ liệu giải nén được Git bỏ qua.
+Không đóng gói `.venv`, thư viện Python, cache, log, poster hoặc dữ liệu huấn luyện. Gói này phục vụ `run.py` FastAPI; không chứa toàn bộ dữ liệu thực nghiệm hay gallery In-shop lịch sử. Máy khác vẫn cần cài dependency và PyTorch CPU/CUDA phù hợp theo [hướng dẫn cài đặt](../requirements/README.md). File ZIP và dữ liệu giải nén được Git bỏ qua.
 
 ## Thư mục runtime
 
@@ -49,7 +49,7 @@ Catalog A/B có 15.415 ID từ hợp ba gallery FashionIQ official-val. C valida
 
 ## Chuẩn bị từ nguồn
 
-Các đường dẫn nguồn bên ngoài phải được truyền rõ qua tham số, không cần cây thư mục `test/` đi kèm repo. Chạy các lệnh từ thư mục gốc sau khi cài môi trường theo README. Thay các biến bằng đường dẫn nguồn thực tế, không gõ nguyên ký hiệu giữ chỗ.
+Các đường dẫn nguồn bên ngoài phải được truyền rõ qua tham số, không cần cây thư mục `test/` đi kèm repo. Chạy các lệnh từ thư mục gốc sau khi cài môi trường theo [hướng dẫn cài đặt](../requirements/README.md). Thay các biến bằng đường dẫn nguồn thực tế, không gõ nguyên ký hiệu giữ chỗ.
 
 ```powershell
 # Gallery FashionIQ: ZIP ảnh và ba split official-val
@@ -73,4 +73,4 @@ Dừng server trước khi thay catalog hoặc model/index, khởi động lại
 2. Mở bộ sưu tập, chi tiết, A/B/C và thử truy vấn thật trên các nhánh đã cài.
 3. Kiểm tra chạy `run.py` từ thư mục ngoài repo, kèm CSS/JS, ảnh và API.
 
-Mười hai ca trong `check_web.py` kiểm hợp đồng API, thứ hạng, ID mapping, nhập dữ liệu và xử lý lỗi bằng fixture. Chúng không thay cho kiểm chất lượng model trên tập đánh giá. Thư viện nghiên cứu ở `requirements.txt` có môi trường riêng; không cần cài chúng để chạy web.
+Mười hai ca trong `check_web.py` kiểm hợp đồng API, thứ hạng, ID mapping, nhập dữ liệu và xử lý lỗi bằng fixture. Chúng không thay cho kiểm chất lượng model trên tập đánh giá. Thư viện nghiên cứu ở `requirements/research.txt` có môi trường riêng; không cần cài chúng để chạy web.

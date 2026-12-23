@@ -53,3 +53,12 @@ Các dependency nghiên cứu cũ vẫn ở `requirements.txt`; môi trường w
 - [Tài liệu nghiên cứu ban đầu](docs/research_overview.md) — giữ lại để tham khảo; phần shared-backbone và Streamlit mô tả kế hoạch/bản triển khai cũ.
 - [Nhật ký tuần](docs/visfit_weekly_log.md)
 - [GitHub](https://github.com/tn4u/VisFit)
+
+## Notebook Task B/C và nguồn tái lập
+
+- [Notebook của Khanh](notebooks/Khanh/README.md).
+- [Notebook và kết quả của Tuấn](notebooks/Tuan/README.md).
+- [Quy trình Task B tuần 44/45](notebooks/Tuan/Task_B/02_FashionIQ/README_taskb.md): development/internal-val và final official-val; residual adapter là biến thể lấy cảm hứng TME.
+- [Bộ notebook Task C từ dev](notebooks/Tuan/Task_C/04_Tai_lap_dev/README.md).
+
+Xem [biên bản gộp main/dev](docs/main_dev_merge.md) để tra đường dẫn mới và giới hạn kiểm tra.

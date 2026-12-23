@@ -17,3 +17,5 @@ Hồ sơ nghiên cứu Task B và Task C. Căn cứ gồm báo cáo tuần 36, 4
 ## Tái lập
 
 Dùng Colab với các cell cài thư viện riêng và tài khoản có quyền đọc [Drive ĐATN](https://drive.google.com/drive/folders/1YhsjHQvojnPEMmrr3sVlN51szCOcJ4zK). Chuẩn bị dữ liệu, feature và checkpoint theo đường dẫn gốc trong manifest. Xem lại cờ thực thi trước khi chạy. Hồ sơ giữ kết quả đã lưu và chỉ được kiểm tra tĩnh trong lần đóng gói.
+
+- **Task_C/04_Tai_lap_dev** chứa bộ notebook C nguyên bản từ dev, đã dọn output. Xem [hướng dẫn](Task_C/04_Tai_lap_dev/README.md). Các bản đã chạy ở `01_Polyvore` và kết quả ở `03_Ket_qua` vẫn được giữ nguyên.

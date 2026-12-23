@@ -1,0 +1,76 @@
+{
+  "dev_commit": "8a74f4045255d7aa2126c5a7e7653631dda6396b",
+  "task_b_canonical": "notebooks/Tuan/Task_B/02_FashionIQ",
+  "task_b_identical_code_sources": [
+    "taskb_adapter_dev.ipynb",
+    "taskb_adapter_full.ipynb",
+    "taskb_adapter_mr.ipynb",
+    "taskb_adapter_trial.ipynb",
+    "taskb_demo.ipynb",
+    "taskb_dvr_dev.ipynb",
+    "taskb_encoder_dev.ipynb",
+    "taskb_final.ipynb",
+    "taskb_prepare.ipynb",
+    "taskb_xaa_dev.ipynb"
+  ],
+  "task_b_dev_markdown": {
+    "taskb_dvr_dev.ipynb": [
+      "# taskb_dvr_dev\n\nThree-seed MR/SR/Full DVR development and baseline semantic import. See [Task B guide](README_taskb.md) for report evidence, execution order and historical-source limitations.\n",
+      "`baseline_campaign` là nguồn chỉ đọc từ notebook 1 cũ; không train lại development baseline. Chỉ chấp nhận implementation v1.0.0 có hash đã xác minh, kèm kiểm tra đầy đủ contract/checkpoint/history. Final lock chờ đủ mọi seed và metric ở epoch chung. Checkpoint DVR/final cũ không tự migration/resume: tiếp tục bằng notebook gốc hoặc dùng campaign tối ưu mới.\n",
+      "Preflight kiểm tra toàn bộ nguồn và cache, rồi chỉ dùng metadata RAM/feature local trong vòng batch. Cache local mất/thay đổi sẽ dừng; chạy lại cell preflight để kiểm tra và sửa bản local. `profile_batches=2` chỉ chạy head tạm, phục hồi RNG; đặt 0 nếu muốn bỏ profiling. Timing ở JSON/CSV: preflight/cache, data loading, update, validation, save và tổng epoch; CUDA event chỉ đồng bộ tại ranh giới phase.\n",
+      "Output mới: `taskb_training/FashionIQ/heads_v1_20261103_ioopt_v1/{development,final}`. Baseline và artifact cũ giữ nguyên. Resume nghiêm ngặt theo config/implementation/runtime; không hứa bit-exact giữa thiết bị. Chưa đo tăng tốc trên Colab; mọi output trong notebook này được để trống.\n"
+    ],
+    "taskb_encoder_dev.ipynb": [
+      "# taskb_encoder_dev\n\nHistorical source of the reused conventional seed42 checkpoint. See [Task B guide](README_taskb.md) for report evidence, execution order and historical-source limitations.\n",
+      "## 1. Bootstrap trước mọi import model\nNếu cần restart, lưu traceback/notebook trước; không chạy tiếp import từ kernel cũ.",
+      "## 2. Kiểm kê → preflight encoder → kế hoạch dung lượng\nCell quota yêu cầu tài khoản Google để đọc dung lượng Drive. Không lưu credential; dừng nếu quota/disk chưa đủ. Cache full-depth 1,84 MB mỗi reference, lớn hơn nhiều final feature. Giữ FP32/12 lớp; chọn runtime disk lớn nếu báo thiếu. Chưa encode toàn bộ ở preflight.",
+      "## 3. Audit toàn bộ ảnh cần dùng và cache theo lớp\nTái sử dụng dataset đã giải nén. Kaggle chỉ hỏi upload khi auth hiện có thất bại, dùng tên upload thực tế. Ảnh lỗi chặn, không tensor zero. Audit chỉ development cần dùng; không official-val. Cache/mapping kiểm tra một lần trước vòng train.",
+      "## 4. Development đối chứng\nMỗi cấu hình dùng preflight tạm: B1/B4, native adapter, dữ liệu thật, teacher/vision detach, gradient hữu hạn, một AdamW step, save/load rồi khôi phục initialization/RNG. Profiling một batch chỉ là ước lượng compute, không phải thời gian epoch đo thật. Checkpoint chọn bằng toàn bộ development-val, không dùng metric pilot.",
+      "## 5. API text sequence cho tích hợp sau\n`model.enhanced_text_sequence(reference, modifier)` trả hidden sequence sau final LN và attention mask, không composed vector. `export_enhanced_text` ghi shard theo query ID; chỉ gọi có chủ ý với model best đã strict-load đúng signature. Cell này không xuất official-val và không train XAA/DVR.",
+      "## 6. Điểm dừng và resume\nRuntime mới: chạy từ đầu, cache shard hoàn tất được kiểm tra/tái dùng; runner chọn checkpoint local/Drive có step lớn nhất và cùng signature. Khôi phục optimizer, RNG, cursor; constant LR nên scheduler/scaler=None. Không đổi batch/precision khi resume. Dừng ở development seed42; đánh giá kỹ thuật và so sánh cùng validation trước khi chạy seed43/44. Kết quả chưa chạy để null. GPU/Drive và development đầy đủ chưa được thực thi cho notebook mới; xem báo cáo kiểm thử local đi kèm."
+    ],
+    "taskb_final.ipynb": [
+      "# taskb_final\n\nCommon E*=8, fresh heads and twelve official-val runs. See [Task B guide](README_taskb.md) for report evidence, execution order and historical-source limitations.\n",
+      "`baseline_campaign` là nguồn chỉ đọc từ notebook 1 cũ; không train lại development baseline. Chỉ chấp nhận implementation v1.0.0 có hash đã xác minh, kèm kiểm tra đầy đủ contract/checkpoint/history. Final lock chờ đủ mọi seed và metric ở epoch chung. Checkpoint DVR/final cũ không tự migration/resume: tiếp tục bằng notebook gốc hoặc dùng campaign tối ưu mới.\n",
+      "Preflight kiểm tra toàn bộ nguồn và cache, rồi chỉ dùng metadata RAM/feature local trong vòng batch. Cache local mất/thay đổi sẽ dừng; chạy lại cell preflight để kiểm tra và sửa bản local. `profile_batches=2` chỉ chạy head tạm, phục hồi RNG; đặt 0 nếu muốn bỏ profiling. Timing ở JSON/CSV: preflight/cache, data loading, update, validation, save và tổng epoch; CUDA event chỉ đồng bộ tại ranh giới phase.\n",
+      "Output mới: `taskb_training/FashionIQ/heads_v1_20261103_ioopt_v1/{development,final}`. Baseline và artifact cũ giữ nguyên. Resume nghiêm ngặt theo config/implementation/runtime; không hứa bit-exact giữa thiết bị. Chưa đo tăng tốc trên Colab; mọi output trong notebook này được để trống.\n"
+    ],
+    "taskb_prepare.ipynb": [
+      "# taskb_prepare\n\nProtocol, annotation audit and frozen feature package. See [Task B guide](README_taskb.md) for report evidence, execution order and historical-source limitations.\n",
+      "## 1. Bootstrap và preflight trước dữ liệu\n\nGiữ torch/CUDA và scientific packages Colab. Bộ Transformers/tokenizers/Hub được kiểm thử thực tế; kiểm tra module shadowing, disk/kernel, pip check và direct import GenerationMixin. Không monkey-patch. Chỉ một lần cài có mục tiêu và một lần restart cho cùng policy.\n\nPreflight nạp Fashion-CLIP đúng revision, chạy processor/tokenizer thật và forward image/text tổng hợp, kiểm tra CPU/CUDA, FAISS, shape/dtype/finite và projection/L2. JSON/traceback ở environment_root; chưa tải dataset/encode toàn bộ.",
+      "## 2. Định nghĩa protocol, kiểm tra và feature store\n\nCaption giữ nguyên hai vị trí: strip `.?, ` ở hai đầu, capitalize vế đầu và nối literal ` and `. Một vế rỗng là warning; cả hai rỗng hoặc schema sai là lỗi. Chuỗi `N/A` trong annotation là dữ liệu, không tự đổi thành rỗng.\n\nMã head được trích nguyên class từ notebook XAA/DVR đã đọc; chỉ dùng khởi tạo kiểm thử, eval/inference và kiểm tra trọng số không đổi. Không nạp hoặc sửa checkpoint cũ.",
+      "## 3. Self-test trước khi xử lý dữ liệu thật\n\nFixture nhỏ kiểm tra caption/schema, duplicate, mapping CSV đã xáo thứ tự, `N/A` so với ô rỗng, target-disjoint, ảnh thiếu/hỏng, cache/resume và fingerprint sai. Một luồng fixture dùng encoder thật và cả bốn head khởi tạo kiểm thử. Artifact fixture nằm trong thư mục tạm và bị dọn; không được gọi là feature/metric FashionIQ.",
+      "## 4. Mount Drive và dataset\n\nCSV nội bộ đã có trên Drive và khớp SHA256 bản local, nên không cần gói upload. Nếu thiếu CSV, chỉ hỏi upload đúng CSV nhỏ, không feature/dataset lớn. Báo cáo nguồn local trong asset_inventory chỉ là provenance; Colab không dùng `/Users/...` làm input.\n\nƯu tiên `/content/fashioniq_data` hợp lệ. Nếu thiếu, dùng `binhhuunguyen/fashioniq`; thử xác thực hiện có, chỉ upload JSON khi cần và dùng đúng filename trả về. Không in/lưu secret vào notebook/Drive. Kiểm tra sáu caption train/val và ba split val; audit toàn bộ ảnh cần dùng chạy ở bước sau.",
+      "## 5. Chạy đủ ba bước chuẩn bị, có resume\n\nProtocol dùng đầy đủ official-val và gallery gốc theo category, giữ duplicate và reference. CSV nội bộ chỉ phân hoạch official-train sau khi kiểm chứng mapping, không quyết định tập benchmark. Năm khác biệt `N/A`/`n/a` so với ô rỗng được báo riêng; caption chính thức vẫn là nguồn feature.\n\nDevelopment: gallery unique target internal-val riêng category, checkpoint theo macro Mean R@10/R@50. AdamW/loss/ngân sách khởi đầu lấy từ nguồn; seeds 42/43/44 mới là kế hoạch. Final training dùng toàn bộ official-train và một số epoch chung E* khóa từ development sau này; chưa chọn E* bằng official-val.\n\nEncode mới FP32/eager, frozen; text `[77,512]` + mask, reference `[50,768]`, target pooled→projection→L2 `[512]`. Chẩn đoán lịch sử không tự chặn feature mới chỉ vì allclose; schema/mapping/ảnh/truncation/extraction mới vẫn phải đạt. Shard thiếu/hỏng dừng; chỉ transaction pending có checksum hợp lệ mới được phục hồi. Không loại dữ liệu hoặc thay ảnh lỗi bằng zero.",
+      "## 6. Điểm dừng\n\nChỉ chuyển sang notebook training development khi protocol, kế hoạch, full feature audit và test đều đạt. Final training tiếp tục chờ E*/hyperparameter được khóa từ thí nghiệm development. Báo cáo chỉ một summary.md ngắn; chi tiết trong JSON/CSV. Việc notebook được tạo hoặc self-test mẫu đạt không đồng nghĩa bộ feature đầy đủ đã encode thành công."
+    ],
+    "taskb_xaa_dev.ipynb": [
+      "# taskb_xaa_dev\n\nThree-seed XAA development; original baseline campaign. See [Task B guide](README_taskb.md) for report evidence, execution order and historical-source limitations.\n",
+      "Có thể giới hạn `models_to_run` và `seeds_to_run` để chạy/resume từng lượt; `None` dùng đủ seeds trong training plan. Mọi siêu tham số lấy từ package. FP32, AMP tắt, workers=0. Final scheduler dùng tổng bước `E* × floor(N_train / batch_size)`, cùng công thức warmup/cosine nguồn, ghi rõ trong lock.\n",
+      "Preflight kiểm tra toàn bộ checksum/giá trị shard trước train, sao chép vào memmap local (~6,4 GB). Nó chỉ dùng model tạm và phục hồi RNG. Bất kỳ lỗi fingerprint, mapping, lock hoặc dependency nào đều dừng trước training.\n",
+      "Output ở `CFG[\"output_root\"] / campaign_id / development` hoặc `/final`. Lỗi từng lượt được lưu JSON; chạy lại để resume tại epoch đã commit gần nhất. Chưa có metric thì bảng để trống. Preparation ghi `ready_for_final_training=False` là trạng thái trước development; notebook 3 dùng final lock mới và xác minh lại toàn bộ bằng chứng.\n"
+    ]
+  },
+  "task_c_imports": [
+    {
+      "source": "notebooks/taskc_01_prepare_polyvore.ipynb",
+      "destination": "notebooks/Tuan/Task_C/04_Tai_lap_dev/taskc_01_prepare_polyvore.ipynb",
+      "sha256": "3c988102d0126f1b7117f28d99e1db4b595cde58563fcda620ef6f5d0f40f452"
+    },
+    {
+      "source": "notebooks/taskc_02_benchmark_polyvore.ipynb",
+      "destination": "notebooks/Tuan/Task_C/04_Tai_lap_dev/taskc_02_benchmark_polyvore.ipynb",
+      "sha256": "237c37bb23c355a16033ca187c5deb6ecbc45a8fd615f63897065e34dfa5d9e8"
+    },
+    {
+      "source": "notebooks/taskc_03_csanet_pilot.ipynb",
+      "destination": "notebooks/Tuan/Task_C/04_Tai_lap_dev/taskc_03_csanet_pilot.ipynb",
+      "sha256": "958e01156eb07f87e479a14258479f53ae570286476db455d6799b9ba617628b"
+    },
+    {
+      "source": "notebooks/taskc_04_csanet_full.ipynb",
+      "destination": "notebooks/Tuan/Task_C/04_Tai_lap_dev/taskc_04_csanet_full.ipynb",
+      "sha256": "b6231049ecd536b5e1c63a07dd22264b83d0603e288198f100b4ebbf2b596e6c"
+    }
+  ]
+}

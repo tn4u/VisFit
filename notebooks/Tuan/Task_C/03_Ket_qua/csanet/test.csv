@@ -1,0 +1,4 @@
+method,scope,split,selected_epoch,fitb_accuracy,compat_auc,fitb_scored,fitb_unscored,compat_scored,compat_unscored
+fashion_clip_cosine,full,test,,0.5241994057444701,0.7528622109091592,15145,0,30290,0
+category_subspace,full,test,8,0.6767910201386597,0.9173169714875713,15145,0,30290,0
+csanet_fashion_clip,full,test,10,0.5698910531528557,0.8501399533790285,15145,0,30290,0

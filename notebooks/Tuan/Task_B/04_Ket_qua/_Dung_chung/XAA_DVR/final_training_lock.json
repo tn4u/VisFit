@@ -1,0 +1,702 @@
+{
+  "schema_version": "final-training-lock-v2-ioopt",
+  "logic_version": "visfit-taskb-heads-v1.1.0-ioopt",
+  "shared_logic_sha256": "17cd718acb556744f5beff29d72a8f21562f25f09aecd34ef745ff760d48896c",
+  "semantic_contract": {
+    "version": "visfit-taskb-head-training-semantics-v1",
+    "preparation": {
+      "feature_fingerprint": "1e86518f73f1640b6907474749b86e5d175b64c343b4de9f2f2e2e71af926037",
+      "protocol_sha256": "2fa2322dee2ebe9964e4ce63ebf0cd8dabad83392a39e288d0e43334e40faffb",
+      "training_plan_sha256": "e5496feae33ab0e9dc832e29a1a9097b2d7fed6c2683bd9d4314d6e4973bdc21",
+      "feature_metadata_sha256": "48ee1866dc22f07fa588ea815318ddc9995cfa8734ffd0f2acc88c430f855342",
+      "architecture_version": "95c34dd8e3d1e55b8b77214dfae8bdeb9b2305ead8804a8c2a94a9b6a15e59e9",
+      "manifest_hashes": {
+        "official_train_queries": {
+          "canonical": "539c53d61e9b3d01bf010d089ffa16cef2cd437229feee4a475884586188fd11",
+          "feature_view": "cb89454d83bbc71005898f56d5f00d519befc6ee56f59d2a9e5829595c0f56b0"
+        },
+        "official_val_queries": {
+          "canonical": "79ea1887f7d5cfd85174754833e4fe2bb6bb74c61c5dd49563cb03b58d9b327c",
+          "feature_view": "2f2ae8a923c7224bd8328caf69a0a75b5586023dc3aac3d8802dbbfee965588e"
+        },
+        "official_val_gallery": {
+          "canonical": "58e274df22b52ed5eb3dbc3428ad2966f56b2fb6202cabc0c194f53e2bb8a3d9",
+          "feature_view": "3182b827b387e07c42c192d3136d036470c60227ad8ffc6da07fda2639a8405a"
+        },
+        "development_train": {
+          "canonical": "465f758604249e2005cc58c0dfa79edf236081613e908c1e5942fd61abf17086",
+          "feature_view": "6f7a5e6ab8792dd8fd08d6fea8c472a9d9b56b59af38ba146467d797f8a98ff0"
+        },
+        "development_val": {
+          "canonical": "ace52e94935adacfd19aeaea7a99314602954bce9bff43458ceb564fdf05a8b5",
+          "feature_view": "cbd8d7b72fa7fb4e3c38d64f3bb8ceeeba73be946e9918c5a77c856a42217619"
+        },
+        "development_gallery": {
+          "canonical": "83c08f14b606227c1a406b5074163ef70e42eb025144d19e2b1de4f38d234dc5",
+          "feature_view": "283199425c5fc88fb8e063ea28be629e611e44513689e97f22ee3d0ec5a33927"
+        }
+      }
+    },
+    "architecture": {
+      "text_dim": 512,
+      "reference_dim": 768,
+      "embed_dim": 512,
+      "num_heads": 8,
+      "attention_dropout": 0.1,
+      "dvr_hidden": 256,
+      "dvr_alpha": 1.0,
+      "mr_then_sr": true,
+      "source_sha256": {
+        "XAAFusionModule": {
+          "notebook_sha256": "f8b584942a6d3aaf7ac0c485b84043df71000dc6a194488f8cf5831693f15daa",
+          "cell_index": 15,
+          "class_source_sha256": "e8fd37e457a80f88f5812f36ff1bf4f8effeecdd7e3ba7d587ee07c7aae86659"
+        },
+        "ModifierGuidedRefinement": {
+          "notebook_sha256": "f8b584942a6d3aaf7ac0c485b84043df71000dc6a194488f8cf5831693f15daa",
+          "cell_index": 17,
+          "class_source_sha256": "3af4f48aec472e41b87a84c4642ea9ac1151f140737d0233f1b25db9a55d9c4f"
+        },
+        "SelfGuidedRefinement": {
+          "notebook_sha256": "f8b584942a6d3aaf7ac0c485b84043df71000dc6a194488f8cf5831693f15daa",
+          "cell_index": 19,
+          "class_source_sha256": "d5c4c475dd4876b34dca889e464ed3f6f709cfae52d5ff7fd0ef76260edeef1c"
+        },
+        "XAADVR": {
+          "notebook_sha256": "f8b584942a6d3aaf7ac0c485b84043df71000dc6a194488f8cf5831693f15daa",
+          "cell_index": 21,
+          "class_source_sha256": "13d61b06383efd13f27b536b2fe5184708aa431827731ee4aa3dae68e2f484af"
+        }
+      }
+    },
+    "loss": {
+      "name": "symmetric multi-positive InfoNCE",
+      "positive_mask": "same target image ID within batch; duplicate targets are positives",
+      "directions": [
+        "query→target",
+        "target→query"
+      ],
+      "reduction": "mean log-probability over all positives per row, then symmetric mean",
+      "auxiliary_losses": false,
+      "source": {
+        "source_notebook": "[ĐATN][TaskB]XAA_Baseline_NoFT.ipynb",
+        "notebook_sha256": "64b2e0bcda09710315e30b20ebc4169ef6f5034d28398fc8b9c83c510e1958f8",
+        "cell_index": 17,
+        "code_sha256": "e56eaa05bcff53a84424cbf858d5f325ad71de9c9726cc4768999df689c12857"
+      }
+    },
+    "hyperparameters": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.0003,
+      "weight_decay": 0.01,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "train_batch_size": 128,
+      "max_development_epochs": 40,
+      "eval_every_epochs": 2,
+      "patience_evaluations": 5,
+      "gradient_clip_norm": 1.0,
+      "scheduler": "5% linear warmup then cosine decay",
+      "warmup_ratio": 0.05,
+      "drop_last_train": true,
+      "logit_scale_init": "ln(1/0.07)",
+      "logit_scale_clamp": [
+        0.0,
+        4.605170185988092
+      ]
+    },
+    "models": {
+      "xaa_noft": {
+        "label": "XAA No-FT",
+        "use_mr": false,
+        "use_sr": false
+      },
+      "xaa_mr": {
+        "label": "XAA + MR",
+        "use_mr": true,
+        "use_sr": false
+      },
+      "xaa_sr": {
+        "label": "XAA + SR",
+        "use_mr": false,
+        "use_sr": true
+      },
+      "xaa_full_dvr": {
+        "label": "XAA + Full DVR",
+        "use_mr": true,
+        "use_sr": true
+      }
+    },
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "development": {
+      "train_count": 16204,
+      "val_count": 1796,
+      "csv_mapping_verified": true,
+      "expected_counts_are_descriptive_only": {
+        "train": 16204,
+        "internal_val": 1796
+      },
+      "gallery": "fixed unique internal-val targets, separately by category, first occurrence in official-train source order",
+      "gallery_counts": {
+        "dress": 598,
+        "shirt": 599,
+        "toptee": 599
+      },
+      "gallery_id_order_sha256": {
+        "dress": "2c5f5b8fe670612430fe49ed344e8964f28e1258f5550dc96dab5ad85965c3d5",
+        "shirt": "07ae4fba064e3777815c533965226661e4a5cfdd12bde4165ce343502b00f14b",
+        "toptee": "2d0fde5d7d7e3e2b82041e1c4815d34d202702297fa94ebc6b261a447303b2f8"
+      },
+      "checkpoint_metric": "Macro Mean = mean_category((R@10_category + R@50_category)/2), percent",
+      "tie_selection": "earliest epoch on equal metric",
+      "hyperparameter_selection_data": "development only; never official val",
+      "equal_budget": "same initial hyperparameter candidates, seeds, max epochs, eval frequency and stopping rule for all four variants"
+    },
+    "epoch_lock_rule": "At common evaluated epochs, maximize the mean development Macro Mean across all four variants and configured seeds; choose earliest tie. Freeze one common E* and chosen hyperparameters before any final training or official-val evaluation.",
+    "precision": {
+      "dtype": "float32",
+      "amp": false,
+      "matmul_precision": "highest",
+      "tf32": false,
+      "num_workers": 0
+    },
+    "evaluator_source_sha256": "5ce0a6897a886b8ddd9cac139cdf6a13f27ac8baaea18c89aa0f0746cf548848",
+    "model_loss_source_sha256": "572c80f35d2f30e5ea42c4c588d7bbbc5122a06badd1aa66bb175be031f27b09",
+    "scheduler_rule": "source LambdaLR; optimizer.step, logit_scale clamp, scheduler.step; exact E* rescaling for final",
+    "loader_policy": "seeded torch.Generator, shuffle=True, drop_last=True, num_workers=0; source ID order unchanged"
+  },
+  "selected_epoch": 8,
+  "eligible_epochs": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16
+  ],
+  "selection": {
+    "ready": true,
+    "missing_runs": [],
+    "eligible_epochs": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16
+    ],
+    "per_epoch": [
+      {
+        "epoch": 2,
+        "run_metrics": {
+          "xaa_noft/seed_42": 50.888139466930205,
+          "xaa_noft/seed_43": 55.53761099416902,
+          "xaa_noft/seed_44": 55.287193631898575,
+          "xaa_mr/seed_42": 59.2126323508337,
+          "xaa_mr/seed_43": 60.5495874767124,
+          "xaa_mr/seed_44": 60.66116325425318,
+          "xaa_sr/seed_42": 59.49129262259842,
+          "xaa_sr/seed_43": 60.660744496122305,
+          "xaa_sr/seed_44": 60.243382225671546,
+          "xaa_full_dvr/seed_42": 61.245051674753356,
+          "xaa_full_dvr/seed_43": 61.996722519695595,
+          "xaa_full_dvr/seed_44": 61.88542591424205
+        },
+        "mean_development_Macro_Mean": 58.9715788856567
+      },
+      {
+        "epoch": 4,
+        "run_metrics": {
+          "xaa_noft/seed_42": 66.33998879589356,
+          "xaa_noft/seed_43": 66.61804419480256,
+          "xaa_noft/seed_44": 67.3138806222932,
+          "xaa_mr/seed_42": 67.45355972328463,
+          "xaa_mr/seed_43": 69.20755141884561,
+          "xaa_mr/seed_44": 69.0949985389994,
+          "xaa_sr/seed_42": 67.98207901314528,
+          "xaa_sr/seed_43": 68.67777585459228,
+          "xaa_sr/seed_44": 68.90046212286177,
+          "xaa_full_dvr/seed_42": 68.28860996495459,
+          "xaa_full_dvr/seed_43": 69.56889315711992,
+          "xaa_full_dvr/seed_44": 68.90046212286177
+        },
+        "mean_development_Macro_Mean": 68.19552546080455
+      },
+      {
+        "epoch": 6,
+        "run_metrics": {
+          "xaa_noft/seed_42": 69.23449152526601,
+          "xaa_noft/seed_43": 69.68084116411038,
+          "xaa_noft/seed_44": 69.48569987511702,
+          "xaa_mr/seed_42": 70.29306555146724,
+          "xaa_mr/seed_43": 71.2117743619522,
+          "xaa_mr/seed_44": 71.74071240994374,
+          "xaa_sr/seed_42": 70.40422257087714,
+          "xaa_sr/seed_43": 70.96121741363811,
+          "xaa_sr/seed_44": 71.57339527231376,
+          "xaa_full_dvr/seed_42": 70.12546924175,
+          "xaa_full_dvr/seed_43": 71.51821225639908,
+          "xaa_full_dvr/seed_44": 71.54580376435642
+        },
+        "mean_development_Macro_Mean": 70.64790878393259
+      },
+      {
+        "epoch": 8,
+        "run_metrics": {
+          "xaa_noft/seed_42": 70.43218630828416,
+          "xaa_noft/seed_43": 70.18204811810097,
+          "xaa_noft/seed_44": 71.29538640208597,
+          "xaa_mr/seed_42": 70.90547605354892,
+          "xaa_mr/seed_43": 71.37867274145128,
+          "xaa_mr/seed_44": 72.21390909784608,
+          "xaa_sr/seed_42": 71.6847384064485,
+          "xaa_sr/seed_43": 71.3787657988137,
+          "xaa_sr/seed_44": 72.01904698093999,
+          "xaa_full_dvr/seed_42": 71.07260707645406,
+          "xaa_full_dvr/seed_43": 70.933672434362,
+          "xaa_full_dvr/seed_44": 72.38099359207003
+        },
+        "mean_development_Macro_Mean": 71.32312525086714
+      },
+      {
+        "epoch": 10,
+        "run_metrics": {
+          "xaa_noft/seed_42": 71.32321055344936,
+          "xaa_noft/seed_43": 70.85015345159063,
+          "xaa_noft/seed_44": 71.4071482943516,
+          "xaa_mr/seed_42": 70.34885344023763,
+          "xaa_mr/seed_43": 71.76886226207559,
+          "xaa_mr/seed_44": 72.35368125619995,
+          "xaa_sr/seed_42": 71.01714488845214,
+          "xaa_sr/seed_43": 70.7663087680508,
+          "xaa_sr/seed_44": 72.24205894997795,
+          "xaa_full_dvr/seed_42": 70.15408438069394,
+          "xaa_full_dvr/seed_43": 70.46056880382204,
+          "xaa_full_dvr/seed_44": 71.43450715890289
+        },
+        "mean_development_Macro_Mean": 71.1772151839837
+      },
+      {
+        "epoch": 12,
+        "run_metrics": {
+          "xaa_noft/seed_42": 71.07246749041045,
+          "xaa_noft/seed_43": 71.51858448584878,
+          "xaa_noft/seed_44": 71.63002067734593,
+          "xaa_mr/seed_42": 69.40199477762083,
+          "xaa_mr/seed_43": 70.90566216827375,
+          "xaa_mr/seed_44": 71.35066247536307,
+          "xaa_sr/seed_42": 70.12607411460573,
+          "xaa_sr/seed_43": 71.49043463371692,
+          "xaa_sr/seed_44": 71.71228338572463,
+          "xaa_full_dvr/seed_42": 68.23291513354663,
+          "xaa_full_dvr/seed_43": 70.48829989782301,
+          "xaa_full_dvr/seed_44": 70.29297249410482
+        },
+        "mean_development_Macro_Mean": 70.68519764453204
+      },
+      {
+        "epoch": 14,
+        "run_metrics": {
+          "xaa_noft/seed_42": 69.76403444611327,
+          "xaa_noft/seed_43": 71.32274526663726,
+          "xaa_noft/seed_44": 71.40686912226434,
+          "xaa_mr/seed_42": 69.59681036584571,
+          "xaa_mr/seed_43": 71.71293478726156,
+          "xaa_mr/seed_44": 71.85219513012211,
+          "xaa_sr/seed_42": 69.93130505506204,
+          "xaa_sr/seed_43": 71.57339527231376,
+          "xaa_sr/seed_44": 71.85159025726638,
+          "xaa_full_dvr/seed_42": 67.7599045603691,
+          "xaa_full_dvr/seed_43": 70.59913121646446,
+          "xaa_full_dvr/seed_44": 70.26510181406022
+        },
+        "mean_development_Macro_Mean": 70.63633477448168
+      },
+      {
+        "epoch": 16,
+        "run_metrics": {
+          "xaa_noft/seed_42": 70.3208431741494,
+          "xaa_noft/seed_43": 71.23987768540283,
+          "xaa_noft/seed_44": 70.23741724874047,
+          "xaa_mr/seed_42": 69.43014462975268,
+          "xaa_mr/seed_43": 71.01667960164005,
+          "xaa_mr/seed_44": 70.68274325659823,
+          "xaa_sr/seed_42": 69.81958969147762,
+          "xaa_sr/seed_43": 70.46010351700995,
+          "xaa_sr/seed_44": 71.01635390087158,
+          "xaa_full_dvr/seed_42": 67.03610439547147,
+          "xaa_full_dvr/seed_43": 69.45792225243486,
+          "xaa_full_dvr/seed_44": 69.17921545198891
+        },
+        "mean_development_Macro_Mean": 69.99141623379484
+      }
+    ],
+    "selected_epoch": 8,
+    "selected_mean": 71.32312525086714,
+    "selection_data": "development only",
+    "tie_policy": "earliest epoch on exact equality of float64 mean",
+    "imputation": false,
+    "invalid_runs": [],
+    "missing_or_incomplete_runs": []
+  },
+  "models": {
+    "xaa_noft": {
+      "label": "XAA No-FT",
+      "use_mr": false,
+      "use_sr": false
+    },
+    "xaa_mr": {
+      "label": "XAA + MR",
+      "use_mr": true,
+      "use_sr": false
+    },
+    "xaa_sr": {
+      "label": "XAA + SR",
+      "use_mr": false,
+      "use_sr": true
+    },
+    "xaa_full_dvr": {
+      "label": "XAA + Full DVR",
+      "use_mr": true,
+      "use_sr": true
+    }
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "hyperparameters": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.0003,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "train_batch_size": 128,
+    "max_development_epochs": 40,
+    "eval_every_epochs": 2,
+    "patience_evaluations": 5,
+    "gradient_clip_norm": 1.0,
+    "scheduler": "5% linear warmup then cosine decay",
+    "warmup_ratio": 0.05,
+    "drop_last_train": true,
+    "logit_scale_init": "ln(1/0.07)",
+    "logit_scale_clamp": [
+      0.0,
+      4.605170185988092
+    ]
+  },
+  "preparation": {
+    "feature_fingerprint": "1e86518f73f1640b6907474749b86e5d175b64c343b4de9f2f2e2e71af926037",
+    "protocol_sha256": "2fa2322dee2ebe9964e4ce63ebf0cd8dabad83392a39e288d0e43334e40faffb",
+    "training_plan_sha256": "e5496feae33ab0e9dc832e29a1a9097b2d7fed6c2683bd9d4314d6e4973bdc21",
+    "feature_metadata_sha256": "48ee1866dc22f07fa588ea815318ddc9995cfa8734ffd0f2acc88c430f855342",
+    "architecture_version": "95c34dd8e3d1e55b8b77214dfae8bdeb9b2305ead8804a8c2a94a9b6a15e59e9",
+    "manifest_hashes": {
+      "official_train_queries": {
+        "canonical": "539c53d61e9b3d01bf010d089ffa16cef2cd437229feee4a475884586188fd11",
+        "feature_view": "cb89454d83bbc71005898f56d5f00d519befc6ee56f59d2a9e5829595c0f56b0"
+      },
+      "official_val_queries": {
+        "canonical": "79ea1887f7d5cfd85174754833e4fe2bb6bb74c61c5dd49563cb03b58d9b327c",
+        "feature_view": "2f2ae8a923c7224bd8328caf69a0a75b5586023dc3aac3d8802dbbfee965588e"
+      },
+      "official_val_gallery": {
+        "canonical": "58e274df22b52ed5eb3dbc3428ad2966f56b2fb6202cabc0c194f53e2bb8a3d9",
+        "feature_view": "3182b827b387e07c42c192d3136d036470c60227ad8ffc6da07fda2639a8405a"
+      },
+      "development_train": {
+        "canonical": "465f758604249e2005cc58c0dfa79edf236081613e908c1e5942fd61abf17086",
+        "feature_view": "6f7a5e6ab8792dd8fd08d6fea8c472a9d9b56b59af38ba146467d797f8a98ff0"
+      },
+      "development_val": {
+        "canonical": "ace52e94935adacfd19aeaea7a99314602954bce9bff43458ceb564fdf05a8b5",
+        "feature_view": "cbd8d7b72fa7fb4e3c38d64f3bb8ceeeba73be946e9918c5a77c856a42217619"
+      },
+      "development_gallery": {
+        "canonical": "83c08f14b606227c1a406b5074163ef70e42eb025144d19e2b1de4f38d234dc5",
+        "feature_view": "283199425c5fc88fb8e063ea28be629e611e44513689e97f22ee3d0ec5a33927"
+      }
+    }
+  },
+  "development_results": {
+    "xaa_full_dvr/seed_42": {
+      "source_campaign": "/content/drive/MyDrive/ĐATN/data/processed/taskb_training/FashionIQ/heads_v1_20261103_ioopt_v1",
+      "relative_dir": "development/xaa_full_dvr/seed_42",
+      "hashes": {
+        "completion.json": "13ffe784e6cc487451835f6eae71fa3dd6eab6f1f9d416154bd94dbbdb07ebc3",
+        "development_metrics.json": "2a2dbc72d2db09426966185ac71979fd1707bcfb78005d9d36b33178e2b66171",
+        "training_history.csv": "d836d1834b6d0ef9ef931c134a6ecb4a914692c5541a083a7d7b4cea528aa9d0",
+        "training_config.json": "fb6bdbfd73f3e6fa99eb1651eefa6b0416342f8ae6562456536c692fbc213d8f",
+        "best_checkpoint.pt": "14a7d63e36da661ff307cc475886fb2a49be37d545887c7f0b4a87a3d2247696",
+        "last_checkpoint.pt": "aed1954984ddc8278213680a6b0f45c18a5bca0e3b790cd42e56d5f75d1e5395"
+      },
+      "implementation": {
+        "usage": "optimized_training",
+        "logic_version": "visfit-taskb-heads-v1.1.0-ioopt",
+        "shared_logic_sha256": "17cd718acb556744f5beff29d72a8f21562f25f09aecd34ef745ff760d48896c",
+        "semantic_contract_sha256": "f6e21f46e96173e0a53c7d493d8e3221e1259e4973f853728424b4a00f97a05d"
+      }
+    },
+    "xaa_full_dvr/seed_43": {
+      "source_campaign": "/content/drive/MyDrive/ĐATN/data/processed/taskb_training/FashionIQ/heads_v1_20261103_ioopt_v1",
+      "relative_dir": "development/xaa_full_dvr/seed_43",
+      "hashes": {
+        "completion.json": "1eec7c384832febca27254ffe815fbbf37138f5925df923b1733d8c07e2b549b",
+        "development_metrics.json": "d2c7fc8339423c7337da5b28f915a2c48389313c7103105dbbc0ea37e15f4edd",
+        "training_history.csv": "0548ea22c18763db6253a81dc36d7cbadfc43010117ba41fdc25e8a3236b995c",
+        "training_config.json": "98862bb73e37ee8880bbab5db9bda2c1bd63da94b9cf3aa636817d6942dd35bf",
+        "best_checkpoint.pt": "0d6934e382b34eda63347329a827b13a46c28e49e5c669b66a6d5b7d3d1a0564",
+        "last_checkpoint.pt": "234f47a603816bcc3c3e56178fe92ef386962b0108a382448da76fbf2e9070c0"
+      },
+      "implementation": {
+        "usage": "optimized_training",
+        "logic_version": "visfit-taskb-heads-v1.1.0-ioopt",
+        "shared_logic_sha256": "17cd718acb556744f5beff29d72a8f21562f25f09aecd34ef745ff760d48896c",
+        "semantic_contract_sha256": "3e34512c8c1095fff4728b738e1064128119d95e62675ab50524c9835cf1c5ff"
+      }
+    },
+    "xaa_full_dvr/seed_44": {
+      "source_campaign": "/content/drive/MyDrive/ĐATN/data/processed/taskb_training/FashionIQ/heads_v1_20261103_ioopt_v1",
+      "relative_dir": "development/xaa_full_dvr/seed_44",
+      "hashes": {
+        "completion.json": "75e34ea52a9fd99a19c824f6c8c0a657bd061804b6156a102deefc0ef0ffd95a",
+        "development_metrics.json": "45e92ebe956114ba0bfef2adeb48b4cf662ed75f50eb73f3a6ed446586895975",
+        "training_history.csv": "ebb4af4087bc9f3da17d71e55df58c73f6490ab2b6491fbea1cd27fc8f0c5ecd",
+        "training_config.json": "611d5365fd5e7fc7e7e845750efefeea61285098c2bf8c7bdf025b6394109f5a",
+        "best_checkpoint.pt": "7abec9b80fd2a2381ab2be39e5602157e0b656a2cee93a47956d796d7492a58f",
+        "last_checkpoint.pt": "ff056e62e021b86c821934210f6659d9c468b4bcc7dd4221cdfc7270442a5062"
+      },
+      "implementation": {
+        "usage": "optimized_training",
+        "logic_version": "visfit-taskb-heads-v1.1.0-ioopt",
+        "shared_logic_sha256": "17cd718acb556744f5beff29d72a8f21562f25f09aecd34ef745ff760d48896c",
+        "semantic_contract_sha256": "37501653b7fdde30fa22026d4babbe10274f239c187c5ef6fe32776b791f7d0b"
+      }
+    },
+    "xaa_mr/seed_42": {
+      "source_campaign": "/content/drive/MyDrive/ĐATN/data/processed/taskb_training/FashionIQ/heads_v1_20261103_ioopt_v1",
+      "relative_dir": "development/xaa_mr/seed_42",
+      "hashes": {
+        "completion.json": "f54381114196a681194619d7bf684b03bc9fbdbc91c03e95f271076cad5503fb",
+        "development_metrics.json": "c6ac89b89464521220f067e98714315f63e52d1a77fb3a30af30c7cd9211ff09",
+        "training_history.csv": "c139aee1b2d734edbc91a0d0673e981e9b104c3ee5a88b5dd53eaa77bd397964",
+        "training_config.json": "8442c1f7cf573a456e4b4b926b7acce21fc4b19e161e74b11945d12548702424",
+        "best_checkpoint.pt": "2849d31767205c9d4cff4e5abdd676e9a1cbaf43701673454fdf2931e4ed175e",
+        "last_checkpoint.pt": "8cf2b0d6ffda2587de80a643cdbf9f8bf96f12ffaab7e1701da1bc30312e55b3"
+      },
+      "implementation": {
+        "usage": "optimized_training",
+        "logic_version": "visfit-taskb-heads-v1.1.0-ioopt",
+        "shared_logic_sha256": "17cd718acb556744f5beff29d72a8f21562f25f09aecd34ef745ff760d48896c",
+        "semantic_contract_sha256": "68f9292f395902f607858ceec70fc135c4ed21a704794688fe153b8e4d9e6986"
+      }
+    },
+    "xaa_mr/seed_43": {
+      "source_campaign": "/content/drive/MyDrive/ĐATN/data/processed/taskb_training/FashionIQ/heads_v1_20261103_ioopt_v1",
+      "relative_dir": "development/xaa_mr/seed_43",
+      "hashes": {
+        "completion.json": "46f4472ea9ceb0cae568980b00739274031a215475fa4cb30fdfa91ed859e2e2",
+        "development_metrics.json": "5912d753ca3cff3577b80875389126f031700e3a778ffaabe60b1e29ed93fe64",
+        "training_history.csv": "d2f52fca17a932f5e834f797db577880791fb0e3883b0fed5bb899b43fdb1675",
+        "training_config.json": "3016d5a7a9231da58de22fc45d6902ec1b71cf5fe2a96fd9f7a7a63b76b14bf4",
+        "best_checkpoint.pt": "91289f2f666e72b944736acbc0d88b3d51c952dae277d5a583266fb4791d31a0",
+        "last_checkpoint.pt": "950562799ae6d1985da708fc17e5e1edf9968d4d63739682f4e6132b58ed7ca6"
+      },
+      "implementation": {
+        "usage": "optimized_training",
+        "logic_version": "visfit-taskb-heads-v1.1.0-ioopt",
+        "shared_logic_sha256": "17cd718acb556744f5beff29d72a8f21562f25f09aecd34ef745ff760d48896c",
+        "semantic_contract_sha256": "09fc60a6ccf944fd574ededd4c637b58daff431a8266d810db3601845088ffdf"
+      }
+    },
+    "xaa_mr/seed_44": {
+      "source_campaign": "/content/drive/MyDrive/ĐATN/data/processed/taskb_training/FashionIQ/heads_v1_20261103_ioopt_v1",
+      "relative_dir": "development/xaa_mr/seed_44",
+      "hashes": {
+        "completion.json": "64e3a5a58fdc3a862f76ee1d3def688e6f5b7ceecfd5ed26058cd1786ead48db",
+        "development_metrics.json": "538994369c5734c87db05918e6e5c291f977a2e4e51a1ff3422903c35e59a4ad",
+        "training_history.csv": "80be1c7e1b7cb8e9012b9507bd8a1ba0129ae4ee9d7ca5933e4e689cd8fae3b0",
+        "training_config.json": "dc386a2a00425dde05df5c91d394a136f8051cd729e553cb9941d5273cea90ab",
+        "best_checkpoint.pt": "2f2331fd5d7dfe7226c27eb877f246b98796761cbbfcb3f590c75f0852cc24fd",
+        "last_checkpoint.pt": "16b5a499dd8ed24b04a5d86a4a22dfe688d89134fb02bc7b83e574d0a19ba3ba"
+      },
+      "implementation": {
+        "usage": "optimized_training",
+        "logic_version": "visfit-taskb-heads-v1.1.0-ioopt",
+        "shared_logic_sha256": "17cd718acb556744f5beff29d72a8f21562f25f09aecd34ef745ff760d48896c",
+        "semantic_contract_sha256": "c5b5f2f2a5d4599e3c832fb3f8f2bac4f0de02e8155d1fdb5fe74b747f779590"
+      }
+    },
+    "xaa_noft/seed_42": {
+      "source_campaign": "/content/drive/MyDrive/ĐATN/data/processed/taskb_training/FashionIQ/heads_v1_20261103",
+      "relative_dir": "development/xaa_noft/seed_42",
+      "hashes": {
+        "completion.json": "18bbd14e4ba5f0590bbefabba81f901766a64beb5884bea71a68e3d605b5f124",
+        "development_metrics.json": "5248b236e49fb32a016299228c4d9315272de96817a74ec0310dfae794446ee3",
+        "training_history.csv": "f04e9ed2760975b54ce523a359a0c328e8470ddf859b3ab2d625783702cb8eb9",
+        "training_config.json": "7ef145ad5af35e8d17c8b02ea838a6eabdb79c4dd91f89fce88a0e642aacf435",
+        "best_checkpoint.pt": "cfb522a64b82b936bbcfc71ae692054ee152fb0ffcd2f9f9aa54b5bdf00f504a",
+        "last_checkpoint.pt": "5032c26385befeb7104260847be42ff57e8787d61ee818ebc7eda2423816808b"
+      },
+      "implementation": {
+        "usage": "completed_baseline_read_only_no_resume",
+        "logic_version": "visfit-taskb-heads-v1.0.0",
+        "shared_logic_sha256": "32af3b68e6a1e1ce23359f8c5ac1e4c8fbd52a7a9271dc05b14a3932f8f475db",
+        "semantic_contract_sha256": "82dd6112b5d0def6c51ef2a47cd4625e2230fd4bafbc6b738821296391e92014",
+        "recorded_runtime": {
+          "python": "3.13.16",
+          "torch": "2.11.0+cu130",
+          "numpy": "2.4.6",
+          "pandas": "2.2.3",
+          "dtype": "float32",
+          "amp": false,
+          "matmul_precision": "highest",
+          "tf32": false,
+          "num_workers": 0
+        },
+        "recorded_device_type": "cuda"
+      }
+    },
+    "xaa_noft/seed_43": {
+      "source_campaign": "/content/drive/MyDrive/ĐATN/data/processed/taskb_training/FashionIQ/heads_v1_20261103",
+      "relative_dir": "development/xaa_noft/seed_43",
+      "hashes": {
+        "completion.json": "cb5582ec59f7b335955cb56a8a250efc5cbc2262227def759cba660ca6923430",
+        "development_metrics.json": "198f1793282dd175100bf0b213bcaed215e2c5ad9e1c44a7a97fd0e315c57866",
+        "training_history.csv": "92f290412cb67c507a034128b2d7e69baf32d4092b324b74349b53e20ecb08e9",
+        "training_config.json": "942a2b284d57f68ff698ac42535f49763782a8ba581190bd89f39cd92f596092",
+        "best_checkpoint.pt": "bbe5e702830ff453db948ee7a00478240e0208d4fecb5e7a1b3530bf3417f820",
+        "last_checkpoint.pt": "5b9877537c1d1854e715b1160d1fa1ba9d957960f1d8fc48eac3514b80e64c7f"
+      },
+      "implementation": {
+        "usage": "completed_baseline_read_only_no_resume",
+        "logic_version": "visfit-taskb-heads-v1.0.0",
+        "shared_logic_sha256": "32af3b68e6a1e1ce23359f8c5ac1e4c8fbd52a7a9271dc05b14a3932f8f475db",
+        "semantic_contract_sha256": "3c8e8da1c46baef4946c9a7214ec0be11b4792964860f3f989e42f5ae358c029",
+        "recorded_runtime": {
+          "python": "3.13.16",
+          "torch": "2.11.0+cu130",
+          "numpy": "2.4.6",
+          "pandas": "2.2.3",
+          "dtype": "float32",
+          "amp": false,
+          "matmul_precision": "highest",
+          "tf32": false,
+          "num_workers": 0
+        },
+        "recorded_device_type": "cuda"
+      }
+    },
+    "xaa_noft/seed_44": {
+      "source_campaign": "/content/drive/MyDrive/ĐATN/data/processed/taskb_training/FashionIQ/heads_v1_20261103",
+      "relative_dir": "development/xaa_noft/seed_44",
+      "hashes": {
+        "completion.json": "51e23bc7a4fcd2e927da2614197676faa2c4356279577d83368a77f75e66a694",
+        "development_metrics.json": "be0bb3f3d4b5491503dca65c4dd697e53201eb7ed6e53c13df19c4415a2407a3",
+        "training_history.csv": "6f766be672d782b260d880cbf7cc6cee5554b31bfb5c6662d3309c4eae61b6f3",
+        "training_config.json": "0310e1a5d6826cd0064d05bb9becddb94c1fbd936718dcd65769b9ff9f5d25ff",
+        "best_checkpoint.pt": "4ffb791e0030ec064a9c64ac15f6ad451842a99f49b8c6bbaea13feb6731c3c2",
+        "last_checkpoint.pt": "e264c13ce3f732c431cfbb91b4d417abdcd1aec0b6950abdd202b4ad46f489ba"
+      },
+      "implementation": {
+        "usage": "completed_baseline_read_only_no_resume",
+        "logic_version": "visfit-taskb-heads-v1.0.0",
+        "shared_logic_sha256": "32af3b68e6a1e1ce23359f8c5ac1e4c8fbd52a7a9271dc05b14a3932f8f475db",
+        "semantic_contract_sha256": "0dae6f639228857955ed26c47a9a799bf712058c067a36b54faa69f3e873a7ba",
+        "recorded_runtime": {
+          "python": "3.13.16",
+          "torch": "2.11.0+cu130",
+          "numpy": "2.4.6",
+          "pandas": "2.2.3",
+          "dtype": "float32",
+          "amp": false,
+          "matmul_precision": "highest",
+          "tf32": false,
+          "num_workers": 0
+        },
+        "recorded_device_type": "cuda"
+      }
+    },
+    "xaa_sr/seed_42": {
+      "source_campaign": "/content/drive/MyDrive/ĐATN/data/processed/taskb_training/FashionIQ/heads_v1_20261103_ioopt_v1",
+      "relative_dir": "development/xaa_sr/seed_42",
+      "hashes": {
+        "completion.json": "1fc18549aa0baa0c65eec374d56150a7110df46b25e4637f41c33cbccebbfe50",
+        "development_metrics.json": "00a9f78c8dabb254f0d45298196657e8583a0d21f70dc7cc0d924906861c76d5",
+        "training_history.csv": "343d5d39d09f03eb444b2b434a48c2c8354406414d7ada288c14553c207a2556",
+        "training_config.json": "beac49dc3a6b35e270c055c02b74b0bad849e44ebeb9688314db985f5dc33144",
+        "best_checkpoint.pt": "70ffffc4abd29a31092f134f28618b7c8dcf670cfb50a767a667488c0640f0d2",
+        "last_checkpoint.pt": "99853d2b3c9f40175d16261acd3e56adfcb0e83472a9024e85afe2733aaa4256"
+      },
+      "implementation": {
+        "usage": "optimized_training",
+        "logic_version": "visfit-taskb-heads-v1.1.0-ioopt",
+        "shared_logic_sha256": "17cd718acb556744f5beff29d72a8f21562f25f09aecd34ef745ff760d48896c",
+        "semantic_contract_sha256": "f31db92ac0ddeb2a0db52e3d3343a6f1211c146a234ac37b45de8c5f0112a5bc"
+      }
+    },
+    "xaa_sr/seed_43": {
+      "source_campaign": "/content/drive/MyDrive/ĐATN/data/processed/taskb_training/FashionIQ/heads_v1_20261103_ioopt_v1",
+      "relative_dir": "development/xaa_sr/seed_43",
+      "hashes": {
+        "completion.json": "7bf3d052caa3c8d660543ae76695a179f573aa01ec183e455bc9b0c61c2f483c",
+        "development_metrics.json": "04e3e36e37bdc118fc4b632a0fcad8ddea31e1b88f8fa252ab841c6c2979917c",
+        "training_history.csv": "580180f9c836fd32476434a124beb145c07fb654d1911a3ea87d21bcd90782a0",
+        "training_config.json": "581a2a8ce937976532d6f8bd3745258105432ed42220b21cf5db4ee38286a8bb",
+        "best_checkpoint.pt": "bebcc2d3dc204c13ae40b31abb6eec33fd51e280dc9f7630b18aa3fdb398c344",
+        "last_checkpoint.pt": "7be674306cd774d8f84978f8914bfd33fa7dd9dc47619d86ed70a69dc345e33d"
+      },
+      "implementation": {
+        "usage": "optimized_training",
+        "logic_version": "visfit-taskb-heads-v1.1.0-ioopt",
+        "shared_logic_sha256": "17cd718acb556744f5beff29d72a8f21562f25f09aecd34ef745ff760d48896c",
+        "semantic_contract_sha256": "02e3775ccdd278a69077ee45a0edfd86c20e829e365a39c2de3dc3cac6db46c2"
+      }
+    },
+    "xaa_sr/seed_44": {
+      "source_campaign": "/content/drive/MyDrive/ĐATN/data/processed/taskb_training/FashionIQ/heads_v1_20261103_ioopt_v1",
+      "relative_dir": "development/xaa_sr/seed_44",
+      "hashes": {
+        "completion.json": "3e24c20b3db17b0b678444c78dbb166529ab4a3c93127d2858285fee9ce8c918",
+        "development_metrics.json": "226a42ef1856cd03550ba08ca51bfa929f878baad8b5f4f8d278eba7b43d35f0",
+        "training_history.csv": "400bc1e674e47916d3f9199f0a8e03a104af15b6cb38753dd5873161ef67f64d",
+        "training_config.json": "cf1da280e8a100e3d5746883f74db9868d755dc992c3b783a2c6f1212dc813ab",
+        "best_checkpoint.pt": "120985668232dbb538113b86305b0d251bf1fc3c7d382ad386a723deb12ff13b",
+        "last_checkpoint.pt": "1eb126863f44cbc44a8a80da12832a943cf74f217b74823abd3dcc798968739b"
+      },
+      "implementation": {
+        "usage": "optimized_training",
+        "logic_version": "visfit-taskb-heads-v1.1.0-ioopt",
+        "shared_logic_sha256": "17cd718acb556744f5beff29d72a8f21562f25f09aecd34ef745ff760d48896c",
+        "semantic_contract_sha256": "df1e454673e16d194b69a8921c428dcc01bbacc8ae9917319d5ea8f76f0bc0f5"
+      }
+    }
+  },
+  "official_val_metrics_used": false,
+  "warm_start": false,
+  "final_scheduler": {
+    "formula": "source LambdaLR: linear (step+1)/warmup then cosine",
+    "total_steps_rule": "E* * floor(len(official_train_queries) / train_batch_size)",
+    "warmup_steps_rule": "max(1, int(warmup_ratio * total_steps))",
+    "total_steps": 1120,
+    "warmup_ratio": 0.05,
+    "same_rule_for_all_models_and_seeds": true
+  },
+  "epoch_lock_rule_from_preparation": "At common evaluated epochs, maximize the mean development Macro Mean across all four variants and configured seeds; choose earliest tie. Freeze one common E* and chosen hyperparameters before any final training or official-val evaluation.",
+  "checkpoint_selection": "exact E* for every final model/seed; no official-val early stopping or seed selection"
+}

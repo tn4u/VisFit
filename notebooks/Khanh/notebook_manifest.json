@@ -1,0 +1,711 @@
+{
+  "schema_version": 1,
+  "scope": "Notebooks A/B của Khanh; tổng hợp bản sao, không di chuyển nguồn",
+  "source_roots": {
+    "repo": "Thư mục repository VisFit",
+    "daweek": "Workspace daweek",
+    "downloads": "Thư mục Downloads của người dùng",
+    "test": "Workspace test"
+  },
+  "week_convention": "wX là tuần công việc được xác nhận trong báo cáo/nhật ký; không phải timestamp tạo/tải file. Không đủ minh chứng thì bỏ tiền tố tuần.",
+  "notebook_content_policy": "Sao chép nguyên byte; không sửa code, output, metadata hoặc đường dẫn trong notebook.",
+  "notebooks": [
+    {
+      "notebook": "w2_A_01_ParsingCrop_and_FashionCLIP_Embeddings.ipynb",
+      "branch": "A",
+      "week": 2,
+      "purpose": "Khảo sát parsing, crop quần áo và trích xuất Fashion-CLIP Original/Cropped.",
+      "primary_source": "repo:notebooks/week2_khanh_preprocess.ipynb",
+      "equivalent_code_sources": [
+        "repo:notebooks/week2_khanh_preprocess.ipynb"
+      ],
+      "week_evidence": "repo:docs/visfit_weekly_log.md, phần Khanh tuần 2",
+      "saved_code_executions": 43,
+      "saved_outputs": 50,
+      "saved_errors": [],
+      "sha256": "1cde34ef05ffe1ec4ab68c22f2e6f3846a6205fbf30d3fe331c13e211de5bc5b",
+      "code_sha256": "88ddb3c5527e41c735d6b560022bf5f74ce61e0831ed9278d2ea2ac90a7a073e",
+      "notes": "Có output được lưu; không chạy lại trong đợt tổng hợp này."
+    },
+    {
+      "notebook": "w3_A_01_FourBaseline_ImageEmbeddings.ipynb",
+      "branch": "A",
+      "week": 3,
+      "purpose": "Trích xuất embedding ResNet50, EfficientNet-B0, VGG16 và ViT-B/16.",
+      "primary_source": "repo:notebooks/week3a_Khanh_embedding.ipynb",
+      "equivalent_code_sources": [
+        "repo:notebooks/week3a_Khanh_embedding.ipynb"
+      ],
+      "week_evidence": "repo:docs/visfit_weekly_log.md, phần Khanh tuần 3; báo cáo 37_15_523H0146_Baocaodoan.pdf",
+      "saved_code_executions": 12,
+      "saved_outputs": 20,
+      "saved_errors": [],
+      "sha256": "ede6606a8da7f26d3787cdc620430abe24d5e7eedd9e22a9c982cf26a2df9ba0",
+      "code_sha256": "be64b394bfc2df6588e3ee2ba79afe6fd9cd3cfb22dc66b499be08e600cea621",
+      "notes": "Có output được lưu; không chạy lại trong đợt tổng hợp này."
+    },
+    {
+      "notebook": "w3_A_02_InShop_GroundTruth_and_QueryGallery.ipynb",
+      "branch": "A",
+      "week": 3,
+      "purpose": "Ánh xạ In-shop, tạo query/gallery/ground truth và lọc query thiếu positive.",
+      "primary_source": "repo:notebooks/week3b_Khanh_GT.ipynb",
+      "equivalent_code_sources": [
+        "repo:notebooks/week3b_Khanh_GT.ipynb"
+      ],
+      "week_evidence": "repo:docs/visfit_weekly_log.md, phần Khanh tuần 3; báo cáo 37_15_523H0146_Baocaodoan.pdf",
+      "saved_code_executions": 10,
+      "saved_outputs": 12,
+      "saved_errors": [],
+      "sha256": "5076318167a83f15fd035df1c35b540f3365ec5b8801f0f970cc2779dc3ee71d",
+      "code_sha256": "488f9579f0bf9766aed11c9722eb28beb6dbdc6507a4fbe82a7c61d5c558b039",
+      "notes": "Có output được lưu; không chạy lại trong đợt tổng hợp này."
+    },
+    {
+      "notebook": "w4_A_01_FAISS_FiveEncoders_and_ParsingCrop_Ablation.ipynb",
+      "branch": "A",
+      "week": 4,
+      "purpose": "So sánh năm encoder bằng FAISS và ablation ảnh gốc/parsing crop.",
+      "primary_source": "repo:notebooks/week4a_Khanh_eval_5_models.ipynb",
+      "equivalent_code_sources": [
+        "repo:notebooks/week4a_Khanh_eval_5_models.ipynb"
+      ],
+      "week_evidence": "Tên notebook tuần 4; nhật ký tuần 4; báo cáo 38_14_523H0146_Baocaodoan.pdf",
+      "saved_code_executions": 19,
+      "saved_outputs": 24,
+      "saved_errors": [],
+      "sha256": "291e5a06f9c127677006309e694d53eaf74e95b560ab1a5e9fe913599e827aa9",
+      "code_sha256": "394140200d649de16aa511ec538eda80fb9f7b1e120a9da702b69e87a022b396",
+      "notes": "Có output được lưu; không chạy lại trong đợt tổng hợp này."
+    },
+    {
+      "notebook": "w4_A_02_FashionCLIP_InShop_FineTune_and_Evaluate.ipynb",
+      "branch": "A",
+      "week": 4,
+      "purpose": "Fine-tune Fashion-CLIP bằng metric learning; so pretrained/FT trên official In-shop.",
+      "primary_source": "repo:notebooks/week4b_Khanh_FC_FT.ipynb",
+      "equivalent_code_sources": [
+        "repo:notebooks/week4b_Khanh_FC_FT.ipynb"
+      ],
+      "week_evidence": "Tên notebook tuần 4; nhật ký tuần 4; báo cáo 38_14_523H0146_Baocaodoan.pdf",
+      "saved_code_executions": 28,
+      "saved_outputs": 71,
+      "saved_errors": [],
+      "sha256": "f7e2568e159b5f7a6614dcec4ceeacc67008efc5548e76421aee0996ccd13f47",
+      "code_sha256": "0530b8c152c1a2275035e1e60fbb9ab9227a38c13908431c9e0ca9cfc11f13b6",
+      "notes": "Có output được lưu; không chạy lại trong đợt tổng hợp này."
+    },
+    {
+      "notebook": "w6_A_01_InShop_BBox_FineTune_Ablation.ipynb",
+      "branch": "A",
+      "week": 6,
+      "purpose": "Thử fine-tune ảnh crop official bounding box và so với Original.",
+      "primary_source": "downloads:week6.ipynb",
+      "equivalent_code_sources": [
+        "downloads:week6.ipynb",
+        "downloads:week6 (1).ipynb"
+      ],
+      "week_evidence": "Tên week6.ipynb; báo cáo 40_12_523H0146_Baocaodoan.pdf (tuần 6)",
+      "saved_code_executions": 17,
+      "saved_outputs": 31,
+      "saved_errors": [
+        "KeyboardInterrupt: "
+      ],
+      "sha256": "70e5172ce3d70504e1f04a66ffe0e51eee10861f87fdaccc8a51087bdbd62c6d",
+      "code_sha256": "9e56c2ad792209791d0ba8f02b4e02bbd8010b7e3f2ff6ac916b2b2e60384b25",
+      "notes": "Có output được lưu; không chạy lại trong đợt tổng hợp này. Có lỗi trong output nguồn: KeyboardInterrupt: ."
+    },
+    {
+      "notebook": "w8_B_E1_01_BranchAFT_ImageFeatures_Template.ipynb",
+      "branch": "B",
+      "week": 8,
+      "purpose": "Bản chuẩn bị: trích xuất đặc trưng ảnh FashionIQ bằng encoder Branch A FT.",
+      "primary_source": "downloads:01_TaskB_BranchAFT_ImageEncoder.ipynb",
+      "equivalent_code_sources": [
+        "downloads:01_TaskB_BranchAFT_ImageEncoder.ipynb"
+      ],
+      "week_evidence": "Báo cáo đã nộp 42_10_523H0146_Baocaodoan.pdf, tiêu đề và ô Tuần thực hiện = 8; nội dung/điểm E1 khớp",
+      "saved_code_executions": 0,
+      "saved_outputs": 0,
+      "saved_errors": [],
+      "sha256": "1c97d74727441449d3ff94125f3ec872fedfbc46b796f2c3257502e4d70ab301",
+      "code_sha256": "356251fc6bc799bd0781072d60ec24268f5f830b69a09656c2133f32a939c30f",
+      "notes": "Không có output được lưu; không coi là bằng chứng đã chạy. Gán tuần 8 theo tiêu đề/ô Tuần thực hiện của PDF đã nộp; bản Word cũ ghi tuần 7 và header PDF còn ghi tuần 7."
+    },
+    {
+      "notebook": "w8_B_E1_01_BranchAFT_ImageFeatures.ipynb",
+      "branch": "B",
+      "week": 8,
+      "purpose": "Bản có output trích xuất reference patch và target embedding bằng Branch A FT.",
+      "primary_source": "downloads:branch-b-a.ipynb",
+      "equivalent_code_sources": [
+        "downloads:branch-b-a.ipynb"
+      ],
+      "week_evidence": "Báo cáo đã nộp 42_10_523H0146_Baocaodoan.pdf, tiêu đề và ô Tuần thực hiện = 8; nội dung/điểm E1 khớp",
+      "saved_code_executions": 12,
+      "saved_outputs": 19,
+      "saved_errors": [],
+      "sha256": "4fca8a4f395ac9e22fc6456d7dd4ae39dcd2142f9ac608f175b19d4bc164d620",
+      "code_sha256": "812ff3a4304231a52c535751791249a76c94ae363b15d68e31c419a9b358846e",
+      "notes": "Có output được lưu; không chạy lại trong đợt tổng hợp này. Gán tuần 8 theo tiêu đề/ô Tuần thực hiện của PDF đã nộp; bản Word cũ ghi tuần 7 và header PDF còn ghi tuần 7."
+    },
+    {
+      "notebook": "w8_B_E1_02_Protocol_and_XAA_Train_Template.ipynb",
+      "branch": "B",
+      "week": 8,
+      "purpose": "Bản chuẩn bị split theo target ID và training XAA cho E1.",
+      "primary_source": "downloads:02_TaskB_Protocol_and_XAA_Train.ipynb",
+      "equivalent_code_sources": [
+        "downloads:02_TaskB_Protocol_and_XAA_Train.ipynb"
+      ],
+      "week_evidence": "Báo cáo đã nộp 42_10_523H0146_Baocaodoan.pdf, tiêu đề và ô Tuần thực hiện = 8; nội dung/điểm E1 khớp",
+      "saved_code_executions": 0,
+      "saved_outputs": 0,
+      "saved_errors": [],
+      "sha256": "6eb0dc6d33942cce1cf1d6c19b0649c637c9abaab5c137c8f2403dd855bf3c3e",
+      "code_sha256": "0a9577810b0b18f547eff01ac6b097e21ef6d1fcab78ba977ebc28a15cb38f47",
+      "notes": "Không có output được lưu; không coi là bằng chứng đã chạy. Gán tuần 8 theo tiêu đề/ô Tuần thực hiện của PDF đã nộp; bản Word cũ ghi tuần 7 và header PDF còn ghi tuần 7."
+    },
+    {
+      "notebook": "w8_B_E1_02_Protocol_and_XAA_Train.ipynb",
+      "branch": "B",
+      "week": 8,
+      "purpose": "Bản có output split Train/Internal Val/Clean Final và train XAA E1.",
+      "primary_source": "downloads:branch-b-b.ipynb",
+      "equivalent_code_sources": [
+        "downloads:branch-b-b.ipynb"
+      ],
+      "week_evidence": "Báo cáo đã nộp 42_10_523H0146_Baocaodoan.pdf, tiêu đề và ô Tuần thực hiện = 8; nội dung/điểm E1 khớp",
+      "saved_code_executions": 18,
+      "saved_outputs": 60,
+      "saved_errors": [],
+      "sha256": "c40afce374f53e96a334d89698d47f19e3bb2b273a8094398afbdfaed4ac4726",
+      "code_sha256": "ee9b917a0a7934a85851d4b0b4e7e2a293930c5a63597613651a8e202d0e2fb0",
+      "notes": "Có output được lưu; không chạy lại trong đợt tổng hợp này. Gán tuần 8 theo tiêu đề/ô Tuần thực hiện của PDF đã nộp; bản Word cũ ghi tuần 7 và header PDF còn ghi tuần 7."
+    },
+    {
+      "notebook": "w8_B_E1_03_Clean_Final_Evaluation_Template.ipynb",
+      "branch": "B",
+      "week": 8,
+      "purpose": "Bản chuẩn bị evaluator Global/category-aware cho E1.",
+      "primary_source": "downloads:03_TaskB_Final_Evaluation.ipynb",
+      "equivalent_code_sources": [
+        "downloads:03_TaskB_Final_Evaluation.ipynb"
+      ],
+      "week_evidence": "Báo cáo đã nộp 42_10_523H0146_Baocaodoan.pdf, tiêu đề và ô Tuần thực hiện = 8; nội dung/điểm E1 khớp",
+      "saved_code_executions": 0,
+      "saved_outputs": 0,
+      "saved_errors": [],
+      "sha256": "2f2d8bc8ffe983a0426fa66d11808457445f921ff2bdf015cb99dab570d73165",
+      "code_sha256": "73ee1fe5b38e79fcecdaeb4fe02b4a7f7d316610612feec7c039aed487a676d3",
+      "notes": "Không có output được lưu; không coi là bằng chứng đã chạy. Gán tuần 8 theo tiêu đề/ô Tuần thực hiện của PDF đã nộp; bản Word cũ ghi tuần 7 và header PDF còn ghi tuần 7."
+    },
+    {
+      "notebook": "w8_B_E1_03_Clean_Final_Evaluation.ipynb",
+      "branch": "B",
+      "week": 8,
+      "purpose": "Bản có output final E1: Global R@10 khoảng 23,09%.",
+      "primary_source": "downloads:branch-b-c.ipynb",
+      "equivalent_code_sources": [
+        "downloads:branch-b-c.ipynb"
+      ],
+      "week_evidence": "Báo cáo đã nộp 42_10_523H0146_Baocaodoan.pdf, tiêu đề và ô Tuần thực hiện = 8; nội dung/điểm E1 khớp",
+      "saved_code_executions": 16,
+      "saved_outputs": 16,
+      "saved_errors": [],
+      "sha256": "efbd31966e0742561c44738ee897998b470a907d300e89bffdd1f8c962e39bf8",
+      "code_sha256": "d3903970664c6103526e66219d316c1df0409a85c8df49ead4ac7f5b6c4ab187",
+      "notes": "Có output được lưu; không chạy lại trong đợt tổng hợp này. Gán tuần 8 theo tiêu đề/ô Tuần thực hiện của PDF đã nộp; bản Word cũ ghi tuần 7 và header PDF còn ghi tuần 7."
+    },
+    {
+      "notebook": "w9_B_TextDelta_01_Prepare_VisualFeatures.ipynb",
+      "branch": "B",
+      "week": 9,
+      "purpose": "Chuẩn bị visual delta, eligibility mask và kiểm tra protocol.",
+      "primary_source": "daweek:01_TextBenchmark_PrepareVisualDelta.ipynb",
+      "equivalent_code_sources": [
+        "daweek:01_TextBenchmark_PrepareVisualDelta.ipynb"
+      ],
+      "week_evidence": "Báo cáo 43_9_523H0146_Baocaodoan.pdf, tuần 9: benchmark text-to-visual-delta; nêu textencoder và texteval",
+      "saved_code_executions": 0,
+      "saved_outputs": 0,
+      "saved_errors": [],
+      "sha256": "ae00557d2d9bbb732adebefed2b1b5174e861e1f58218e8f1d057f73ec64a9f1",
+      "code_sha256": "7f783f64fcb9f54b13e79a82552b7ad750f11c37bf50d9cd35b1d114d915a83f",
+      "notes": "Không có output được lưu; không coi là bằng chứng đã chạy."
+    },
+    {
+      "notebook": "w9_B_TextDelta_02_Frozen_and_PartialFT_Train.ipynb",
+      "branch": "B",
+      "week": 9,
+      "purpose": "Huấn luyện bốn text encoder × hai chế độ frozen/Partial FT.",
+      "primary_source": "daweek:02_TextBenchmark_Pretrained_and_Finetune.ipynb",
+      "equivalent_code_sources": [
+        "daweek:02_TextBenchmark_Pretrained_and_Finetune.ipynb"
+      ],
+      "week_evidence": "Báo cáo 43_9_523H0146_Baocaodoan.pdf, tuần 9: benchmark text-to-visual-delta; nêu textencoder và texteval",
+      "saved_code_executions": 0,
+      "saved_outputs": 0,
+      "saved_errors": [],
+      "sha256": "714165c6ff8a0df75a8626bd56a489f4e772ea177fd56ffd54e77a251d0702f0",
+      "code_sha256": "7d37cb226d9e15a6db5139dcace887264058b4f5e649256fc0ae26eccc8130c1",
+      "notes": "Không có output được lưu; không coi là bằng chứng đã chạy."
+    },
+    {
+      "notebook": "w9_B_TextDelta_03_Final_Evaluation.ipynb",
+      "branch": "B",
+      "week": 9,
+      "purpose": "Đánh giá độc lập các checkpoint text-to-delta.",
+      "primary_source": "daweek:03_TextBenchmark_FinalEvaluation.ipynb",
+      "equivalent_code_sources": [
+        "daweek:03_TextBenchmark_FinalEvaluation.ipynb"
+      ],
+      "week_evidence": "Báo cáo 43_9_523H0146_Baocaodoan.pdf, tuần 9: benchmark text-to-visual-delta; nêu textencoder và texteval",
+      "saved_code_executions": 0,
+      "saved_outputs": 0,
+      "saved_errors": [],
+      "sha256": "4be6e3d39fb3524af4d555680433ebb39a898ec7854936ae564eefb80588a990",
+      "code_sha256": "aeeb8dea375f993d5316f81ef8434ede7faf7fb087ca87c5f247df5fe2d06299",
+      "notes": "Không có output được lưu; không coi là bằng chứng đã chạy."
+    },
+    {
+      "notebook": "w9_B_TextDelta_AllInOne_Template.ipynb",
+      "branch": "B",
+      "week": 9,
+      "purpose": "Bản all-in-one chuẩn bị visual delta, training và evaluation.",
+      "primary_source": "daweek:TextBenchmark_AllInOne.ipynb",
+      "equivalent_code_sources": [
+        "daweek:TextBenchmark_AllInOne.ipynb"
+      ],
+      "week_evidence": "Báo cáo 43_9_523H0146_Baocaodoan.pdf, tuần 9: benchmark text-to-visual-delta; nêu textencoder và texteval",
+      "saved_code_executions": 0,
+      "saved_outputs": 0,
+      "saved_errors": [],
+      "sha256": "49c50f8145b7c3d614f72f351a610f4d80802fbe99dfc3f70479a621efbf7a55",
+      "code_sha256": "5a74d27728f0522d319a245c11fb87e5fd6d57fd738c1fb44abfd9c3f03b29fe",
+      "notes": "Không có output được lưu; không coi là bằng chứng đã chạy."
+    },
+    {
+      "notebook": "w9_B_TextDelta_FourEncoders_Train.ipynb",
+      "branch": "B",
+      "week": 9,
+      "purpose": "Bản textencoder có output huấn luyện và kiểm tra tám cấu hình.",
+      "primary_source": "daweek:textencoder.ipynb",
+      "equivalent_code_sources": [
+        "daweek:textencoder.ipynb",
+        "downloads:textencoder.ipynb"
+      ],
+      "week_evidence": "Báo cáo 43_9_523H0146_Baocaodoan.pdf, tuần 9: benchmark text-to-visual-delta; nêu textencoder và texteval",
+      "saved_code_executions": 28,
+      "saved_outputs": 612,
+      "saved_errors": [
+        "ValueError: GT missing from category gallery"
+      ],
+      "sha256": "25cc5feff76056d7bd6cfc25276c535061f324d0d50b560c4b998a25b63e2cf6",
+      "code_sha256": "c32200da2917fba976ab0bdad913fdceddc2910b3ad2d6ff3c70cbe8125ae90c",
+      "notes": "Có output được lưu; không chạy lại trong đợt tổng hợp này. Có lỗi trong output nguồn: ValueError: GT missing from category gallery."
+    },
+    {
+      "notebook": "w9_B_TextDelta_EvaluationOnly_Template.ipynb",
+      "branch": "B",
+      "week": 9,
+      "purpose": "Bản evaluation-only đầy đủ chú thích/đường dẫn cấu hình.",
+      "primary_source": "daweek:TextBenchmark_EvaluationOnly.ipynb",
+      "equivalent_code_sources": [
+        "daweek:TextBenchmark_EvaluationOnly.ipynb"
+      ],
+      "week_evidence": "Báo cáo 43_9_523H0146_Baocaodoan.pdf, tuần 9: benchmark text-to-visual-delta; nêu textencoder và texteval",
+      "saved_code_executions": 0,
+      "saved_outputs": 0,
+      "saved_errors": [],
+      "sha256": "ad380766f5254dd0a51b81cd580f721755ba6060cd4b8931c9f9795cf4b73946",
+      "code_sha256": "0ee113aefeb30bfa09dd641bdeea8633eefef4e4783b9f4b65a81a6641f2e441",
+      "notes": "Không có output được lưu; không coi là bằng chứng đã chạy."
+    },
+    {
+      "notebook": "w9_B_TextDelta_EvaluationOnly.ipynb",
+      "branch": "B",
+      "week": 9,
+      "purpose": "Bản texteval có output đánh giá tám checkpoint.",
+      "primary_source": "downloads:texteval.ipynb",
+      "equivalent_code_sources": [
+        "downloads:texteval.ipynb",
+        "downloads:texteval (1).ipynb"
+      ],
+      "week_evidence": "Báo cáo 43_9_523H0146_Baocaodoan.pdf, tuần 9: benchmark text-to-visual-delta; nêu textencoder và texteval",
+      "saved_code_executions": 15,
+      "saved_outputs": 22,
+      "saved_errors": [],
+      "sha256": "92329037cc3bd1da8588d01bc1ec3b0788538a88da9b1bbe68a122dc32dc0987",
+      "code_sha256": "c9fa44e0441d2f8988237ab9b3955b93565d52ba9f8bb587f2f934a2bc1b9815",
+      "notes": "Có output được lưu; không chạy lại trong đợt tổng hợp này."
+    },
+    {
+      "notebook": "w10_B_E2E3_01_PartialFT_TextFeatures_DetailedAudit.ipynb",
+      "branch": "B",
+      "week": 10,
+      "purpose": "Trích xuất text Partial FT với kiểm tra provenance/alignment chi tiết.",
+      "primary_source": "daweek:01_TaskB_TextFT_Embedding.ipynb",
+      "equivalent_code_sources": [
+        "daweek:01_TaskB_TextFT_Embedding.ipynb"
+      ],
+      "week_evidence": "Báo cáo 44_8_523H0146_Baocaodoan.pdf và 523H0146_Baocaodoan_Tuan10.docx: E2/E3, text FT và đánh giá lại E0",
+      "saved_code_executions": 0,
+      "saved_outputs": 0,
+      "saved_errors": [],
+      "sha256": "ca8df6db862fd729b9f69c38935123694686634ea377f807320844d4f25c14f7",
+      "code_sha256": "858a3e6d6a6d7d9d7fd78e79a70e41a20427e5ff3b7644e8d5bfd1ab1110dc43",
+      "notes": "Không có output được lưu; không coi là bằng chứng đã chạy."
+    },
+    {
+      "notebook": "w10_B_E2E3_01_PartialFT_TextFeatures_Lean.ipynb",
+      "branch": "B",
+      "week": 10,
+      "purpose": "Biến thể gọn của pipeline trích xuất text Partial FT, code khác bản DetailedAudit.",
+      "primary_source": "daweek:01_TaskB_TextFT_Embedding_lean.ipynb",
+      "equivalent_code_sources": [
+        "daweek:01_TaskB_TextFT_Embedding_lean.ipynb"
+      ],
+      "week_evidence": "Báo cáo 44_8_523H0146_Baocaodoan.pdf và 523H0146_Baocaodoan_Tuan10.docx: E2/E3, text FT và đánh giá lại E0",
+      "saved_code_executions": 0,
+      "saved_outputs": 0,
+      "saved_errors": [],
+      "sha256": "53aea0f759361cf8ae7174e182daa6f22cd8f99a117241fa998272d26989aa5e",
+      "code_sha256": "1c263735f830371a33898e627a4ded5a4483642b0d574b973d1749af8af3dcf2",
+      "notes": "Không có output được lưu; không coi là bằng chứng đã chạy."
+    },
+    {
+      "notebook": "w10_B_E2E3_02_XAA_Train.ipynb",
+      "branch": "B",
+      "week": 10,
+      "purpose": "Huấn luyện độc lập XAA E2/E3 trên cùng split và text Partial FT.",
+      "primary_source": "daweek:02_TaskB_E2E3_XAA_Train.ipynb",
+      "equivalent_code_sources": [
+        "daweek:02_TaskB_E2E3_XAA_Train.ipynb"
+      ],
+      "week_evidence": "Báo cáo 44_8_523H0146_Baocaodoan.pdf và 523H0146_Baocaodoan_Tuan10.docx: E2/E3, text FT và đánh giá lại E0",
+      "saved_code_executions": 0,
+      "saved_outputs": 0,
+      "saved_errors": [],
+      "sha256": "3aeb7bcdcbea95624448b8364c47194da1a1ccf1664100e056b383dd48a2b3d2",
+      "code_sha256": "62a7ea95f38f668ee854d445846d2f6ffeb9375d7a504acd09f533f983052bf5",
+      "notes": "Không có output được lưu; không coi là bằng chứng đã chạy."
+    },
+    {
+      "notebook": "w10_B_E2E3_03_Clean_Final_Evaluation_Template.ipynb",
+      "branch": "B",
+      "week": 10,
+      "purpose": "Bản evaluator E2/E3 chưa điền đường dẫn và chưa lưu output.",
+      "primary_source": "daweek:03_TaskB_E2E3_Final_Evaluation.ipynb",
+      "equivalent_code_sources": [
+        "daweek:03_TaskB_E2E3_Final_Evaluation.ipynb"
+      ],
+      "week_evidence": "Báo cáo 44_8_523H0146_Baocaodoan.pdf và 523H0146_Baocaodoan_Tuan10.docx: E2/E3, text FT và đánh giá lại E0",
+      "saved_code_executions": 0,
+      "saved_outputs": 0,
+      "saved_errors": [],
+      "sha256": "64f1ea0137c7e99e18469c9d202f971c248ef165bcf984e974ece1c0536d6d2e",
+      "code_sha256": "e71f473ff65079ff1f453255e9accd2ab20510d60bf7e8028ef7e07a3398d272",
+      "notes": "Không có output được lưu; không coi là bằng chứng đã chạy."
+    },
+    {
+      "notebook": "w10_B_E2E3_03_Clean_Final_Evaluation.ipynb",
+      "branch": "B",
+      "week": 10,
+      "purpose": "Bản evaluator E2/E3 có output; E2 Global R@10 khoảng 32,42%.",
+      "primary_source": "daweek:10/xaa-eval-3.ipynb",
+      "equivalent_code_sources": [
+        "daweek:10/xaa-eval-3.ipynb"
+      ],
+      "week_evidence": "Báo cáo 44_8_523H0146_Baocaodoan.pdf và 523H0146_Baocaodoan_Tuan10.docx: E2/E3, text FT và đánh giá lại E0",
+      "saved_code_executions": 7,
+      "saved_outputs": 7,
+      "saved_errors": [],
+      "sha256": "80cb19949571aee826857651d12f0cfc5e30e3b11ac2b07c0e45c9a733170420",
+      "code_sha256": "4361ed79ced11d07dbcff8fb49cce951417a268abcc7f6311515a5b8737741da",
+      "notes": "Có output được lưu; không chạy lại trong đợt tổng hợp này."
+    },
+    {
+      "notebook": "w10_B_E0_Clean_Final_Evaluation_Template.ipynb",
+      "branch": "B",
+      "week": 10,
+      "purpose": "Bản evaluator E0 dùng đường dẫn chuẩn bị của pipeline kiểm soát.",
+      "primary_source": "daweek:03_E0_Final_Evaluation.ipynb",
+      "equivalent_code_sources": [
+        "daweek:03_E0_Final_Evaluation.ipynb"
+      ],
+      "week_evidence": "Báo cáo 44_8_523H0146_Baocaodoan.pdf và 523H0146_Baocaodoan_Tuan10.docx: E2/E3, text FT và đánh giá lại E0",
+      "saved_code_executions": 0,
+      "saved_outputs": 0,
+      "saved_errors": [],
+      "sha256": "2a7d2a60a6c08fed01cb2e449f2cd9c9e3dff5f0ac71342be03ca9ccbb40099b",
+      "code_sha256": "f68e807cb5ff954ffd329ad686dc9cea1de11627ac14e2507154e73ad62bf400",
+      "notes": "Không có output được lưu; không coi là bằng chứng đã chạy."
+    },
+    {
+      "notebook": "w10_B_E0_Clean_Final_Evaluation.ipynb",
+      "branch": "B",
+      "week": 10,
+      "purpose": "Bản có output đánh giá lại E0; Global R@10 khoảng 32,07%.",
+      "primary_source": "daweek:10/e0-eval.ipynb",
+      "equivalent_code_sources": [
+        "daweek:10/e0-eval.ipynb",
+        "downloads:notebook690566d9c1.ipynb"
+      ],
+      "week_evidence": "Báo cáo 44_8_523H0146_Baocaodoan.pdf và 523H0146_Baocaodoan_Tuan10.docx: E2/E3, text FT và đánh giá lại E0",
+      "saved_code_executions": 17,
+      "saved_outputs": 17,
+      "saved_errors": [],
+      "sha256": "e50958b02021dc5169fad140ec084c447eefb53be206050d5118fbb40bb5cf3c",
+      "code_sha256": "fc3ff0f93f52826306f3781ecbed321ed95714f6d4dedf2590bead6e29605ffd",
+      "notes": "Có output được lưu; không chạy lại trong đợt tổng hợp này."
+    },
+    {
+      "notebook": "w12_B_E2_FullDVR_XAA_Train_and_Evaluate.ipynb",
+      "branch": "B",
+      "week": 12,
+      "purpose": "MR → SR → XAA trên E2; giữ bản đã lưu output.",
+      "primary_source": "daweek:e2-fulldvr.ipynb",
+      "equivalent_code_sources": [
+        "daweek:e2-fulldvr.ipynb",
+        "daweek:04_TaskB_E2_FullDVR.ipynb"
+      ],
+      "week_evidence": "Báo cáo 46_6_523H0146_Baocaodoan.pdf và 523H0146_Baocaodoan_Tuan12.docx: MR, Full DVR, Adapter EOS",
+      "saved_code_executions": 9,
+      "saved_outputs": 51,
+      "saved_errors": [],
+      "sha256": "35efc02bec0782c47ac71b85b3519d356143dcf0331cf70b125aec8c2f5deaef",
+      "code_sha256": "f564b13795807e1f166db8ff3fbfa787afc136324a09a0ddb70a9a0439364c1d",
+      "notes": "Có output được lưu; không chạy lại trong đợt tổng hợp này. Bản chưa chạy có code giống hệt, đã gộp vào danh sách nguồn thay vì chép trùng."
+    },
+    {
+      "notebook": "w12_B_E2_MR_Only_XAA_Train_and_Evaluate.ipynb",
+      "branch": "B",
+      "week": 12,
+      "purpose": "MR-only trước XAA trên E2; giữ bản đã lưu output.",
+      "primary_source": "daweek:e2mr.ipynb",
+      "equivalent_code_sources": [
+        "daweek:e2mr.ipynb",
+        "daweek:05_TaskB_E2_MR.ipynb"
+      ],
+      "week_evidence": "Báo cáo 46_6_523H0146_Baocaodoan.pdf và 523H0146_Baocaodoan_Tuan12.docx: MR, Full DVR, Adapter EOS",
+      "saved_code_executions": 9,
+      "saved_outputs": 56,
+      "saved_errors": [],
+      "sha256": "d1ad84e7c3a334ede56e4921733ba96276c9cbe40f607a22585af3cf1b327bfb",
+      "code_sha256": "1260e4f40f06929b9910afdf9e7c5b97deeafd8fabe9e54c6da068e40e81aaab",
+      "notes": "Có output được lưu; không chạy lại trong đợt tổng hợp này. Bản chưa chạy có code giống hệt, đã gộp vào danh sách nguồn thay vì chép trùng."
+    },
+    {
+      "notebook": "w12_B_E2_AdapterEOS_then_FullDVR_XAA_Template.ipynb",
+      "branch": "B",
+      "week": 12,
+      "purpose": "Bản chuẩn bị hai giai đoạn: train Adapter EOS, sau đó frozen adapter + Full DVR + XAA.",
+      "primary_source": "daweek:06_TaskB_E2_Adapter_FullDVR.ipynb",
+      "equivalent_code_sources": [
+        "daweek:06_TaskB_E2_Adapter_FullDVR.ipynb"
+      ],
+      "week_evidence": "Báo cáo 46_6_523H0146_Baocaodoan.pdf và 523H0146_Baocaodoan_Tuan12.docx: MR, Full DVR, Adapter EOS",
+      "saved_code_executions": 0,
+      "saved_outputs": 0,
+      "saved_errors": [],
+      "sha256": "76078100e7697ea1b4aa1ffc470f26a12965a6a680e9cdf0b328e082b087fa34",
+      "code_sha256": "9958ad972a611e6b21c3fb085fe786be2e92dcbdf7eb2f060febea0838c2c8c0",
+      "notes": "Không có output được lưu; không coi là bằng chứng đã chạy."
+    },
+    {
+      "notebook": "w12_B_E2_AdapterEOS_then_FullDVR_XAA.ipynb",
+      "branch": "B",
+      "week": 12,
+      "purpose": "Bản có output hai giai đoạn Adapter EOS rồi Adapter + Full DVR + XAA; không phải full layerwise FashionERN TME.",
+      "primary_source": "daweek:e2-tme-fulldvr.ipynb",
+      "equivalent_code_sources": [
+        "daweek:e2-tme-fulldvr.ipynb"
+      ],
+      "week_evidence": "Báo cáo 46_6_523H0146_Baocaodoan.pdf và 523H0146_Baocaodoan_Tuan12.docx: MR, Full DVR, Adapter EOS",
+      "saved_code_executions": 10,
+      "saved_outputs": 80,
+      "saved_errors": [],
+      "sha256": "2e15765c17b78e6d37d58c12f3876c41db6fa5afffd592048c4d38896f9b62ae",
+      "code_sha256": "f027b029a78cb014ffa283d51dd742e847b1638f5b8c857defd727314a19f4cd",
+      "notes": "Có output được lưu; không chạy lại trong đợt tổng hợp này."
+    },
+    {
+      "notebook": "B_E0_01_Pretrained_ImageFeatures.ipynb",
+      "branch": "B",
+      "week": "",
+      "purpose": "Đối chứng E0: trích xuất đặc trưng ảnh pretrained theo pipeline kiểm soát.",
+      "primary_source": "daweek:01_E0_Pretrained_ImageEncoder.ipynb",
+      "equivalent_code_sources": [
+        "daweek:01_E0_Pretrained_ImageEncoder.ipynb"
+      ],
+      "week_evidence": "Chưa đủ minh chứng để xác định tuần; không suy từ ngày tải hoặc số thứ tự notebook",
+      "saved_code_executions": 0,
+      "saved_outputs": 0,
+      "saved_errors": [],
+      "sha256": "8a6cbd38854993ff564e3294a9e7bcc35f9643e88fc78f143deb98a8ae502d15",
+      "code_sha256": "7fd6ab60952fb101dd60e73510e5b396ab003f28bab2476bfe9e9e969d5ef55b",
+      "notes": "Không có output được lưu; không coi là bằng chứng đã chạy."
+    },
+    {
+      "notebook": "B_E0_02_Controlled_XAA_Train.ipynb",
+      "branch": "B",
+      "week": "",
+      "purpose": "Đối chứng E0: train XAA trên split cố định; chưa xác định riêng tuần huấn luyện.",
+      "primary_source": "daweek:02_E0_XAA_Train.ipynb",
+      "equivalent_code_sources": [
+        "daweek:02_E0_XAA_Train.ipynb"
+      ],
+      "week_evidence": "Chưa đủ minh chứng để xác định tuần; không suy từ ngày tải hoặc số thứ tự notebook",
+      "saved_code_executions": 0,
+      "saved_outputs": 0,
+      "saved_errors": [],
+      "sha256": "84f590c042096e91f7cca326d149fb8d556fdb926ee943abdd474d5b72e388d0",
+      "code_sha256": "1454f9c0e01530cf830603bd1151f4addab649badd55fc2e35b1fbd47961f66b",
+      "notes": "Không có output được lưu; không coi là bằng chứng đã chạy."
+    },
+    {
+      "notebook": "B_E0_NoFT_Unified_XAA_Train_and_Evaluate.ipynb",
+      "branch": "B",
+      "week": "",
+      "purpose": "Biến thể Colab No-FT/unified có output train và final E0; khác pipeline E0 ba notebook.",
+      "primary_source": "downloads:Task B XAA Baseline No FT.ipynb",
+      "equivalent_code_sources": [
+        "downloads:Task B XAA Baseline No FT.ipynb"
+      ],
+      "week_evidence": "Chưa đủ minh chứng để xác định tuần; không suy từ ngày tải hoặc số thứ tự notebook",
+      "saved_code_executions": 15,
+      "saved_outputs": 56,
+      "saved_errors": [],
+      "sha256": "60d872ace702d1f28b0285294cde77802b56c7c32883ab13f5fa15a778b6624d",
+      "code_sha256": "9803c9c5b1768d89938fc5b7dd4532dcf973631a116f8048276879a80a3871b1",
+      "notes": "Có output được lưu; không chạy lại trong đợt tổng hợp này."
+    },
+    {
+      "notebook": "B_Legacy_XAA_Baseline_Train.ipynb",
+      "branch": "B",
+      "week": "",
+      "purpose": "XAA baseline ban đầu với protocol cũ; không trộn số liệu với Clean Final/official-val.",
+      "primary_source": "downloads:Task B XAA.ipynb",
+      "equivalent_code_sources": [
+        "downloads:Task B XAA.ipynb"
+      ],
+      "week_evidence": "Chưa đủ minh chứng để xác định tuần; không suy từ ngày tải hoặc số thứ tự notebook",
+      "saved_code_executions": 0,
+      "saved_outputs": 12,
+      "saved_errors": [],
+      "sha256": "8a7f6d447c1e9019458f3cb4c643cfa200f7368437a0f558ac47b8d2c0346374",
+      "code_sha256": "9bc5c975650d1344382fea2d1f8c169c4f29502a882e223c918b60e8a358dd66",
+      "notes": "Có output được lưu; không chạy lại trong đợt tổng hợp này."
+    },
+    {
+      "notebook": "B_Legacy_XAA_B0_Train_and_FAISS_Benchmark.ipynb",
+      "branch": "B",
+      "week": "",
+      "purpose": "Baseline B0 với split-gallery cũ và benchmark FAISS Flat/HNSW.",
+      "primary_source": "downloads:XAA Baseline B0.ipynb",
+      "equivalent_code_sources": [
+        "downloads:XAA Baseline B0.ipynb",
+        "downloads:XAA Baseline B0 (1).ipynb"
+      ],
+      "week_evidence": "Chưa đủ minh chứng để xác định tuần; không suy từ ngày tải hoặc số thứ tự notebook",
+      "saved_code_executions": 16,
+      "saved_outputs": 17,
+      "saved_errors": [],
+      "sha256": "181b665fb485a2e1292d45a54d033c88f781ea0d89c2e78ec2ea69a78009bcf3",
+      "code_sha256": "42f3fb1b09352336288498b38dc8df704fc0b12faafe403c5a4d2e4cce8185d2",
+      "notes": "Có output được lưu; không chạy lại trong đợt tổng hợp này."
+    },
+    {
+      "notebook": "B_Legacy_XAA_Interactive_Demo.ipynb",
+      "branch": "B",
+      "week": "",
+      "purpose": "Demo notebook dùng XAA baseline cũ với ảnh + mô tả.",
+      "primary_source": "downloads:Task B Demo.ipynb",
+      "equivalent_code_sources": [
+        "downloads:Task B Demo.ipynb"
+      ],
+      "week_evidence": "Chưa đủ minh chứng để xác định tuần; không suy từ ngày tải hoặc số thứ tự notebook",
+      "saved_code_executions": 0,
+      "saved_outputs": 3,
+      "saved_errors": [],
+      "sha256": "002c2493997595d3e41da4c09da32dc91a395182baa2f08bdbba0d5d566c5bcd",
+      "code_sha256": "a23f7a31b4650c20f27e6a9c1fc5d79ef0a94b1db3d80337da4240aca548040d",
+      "notes": "Có output được lưu; không chạy lại trong đợt tổng hợp này."
+    }
+  ],
+  "excluded_sources": [
+    {
+      "source": "repo:notebooks/[taskB]week5_Tuan_text_encoder.ipynb",
+      "reason": "Notebook mang tên Tuấn hoặc code trùng notebook mang tên Tuấn."
+    },
+    {
+      "source": "repo:notebooks/[taskB]week5_Tuan_image_encoder.ipynb",
+      "reason": "Notebook mang tên Tuấn hoặc code trùng notebook mang tên Tuấn."
+    },
+    {
+      "source": "repo:notebooks/week3c_Tuan_EvaluationMetric_Text-Only.ipynb",
+      "reason": "Notebook mang tên Tuấn hoặc code trùng notebook mang tên Tuấn."
+    },
+    {
+      "source": "repo:notebooks/week3b_Tuan_GroundTruth.ipynb",
+      "reason": "Notebook mang tên Tuấn hoặc code trùng notebook mang tên Tuấn."
+    },
+    {
+      "source": "repo:notebooks/week3a_Tuan_Text_Embedding.ipynb",
+      "reason": "Notebook mang tên Tuấn hoặc code trùng notebook mang tên Tuấn."
+    },
+    {
+      "source": "test:C/[ĐATN][TaskC]04_CSANet_FashionCLIP_Full.ipynb",
+      "reason": "Nhóm C/Polyvore đang ngoài phạm vi tổng hợp A/B của Khanh."
+    },
+    {
+      "source": "test:C/[ĐATN][TaskC]03_CSANet_FashionCLIP_Pilot.ipynb",
+      "reason": "Nhóm C/Polyvore đang ngoài phạm vi tổng hợp A/B của Khanh."
+    },
+    {
+      "source": "test:C/[ĐATN][TaskC]02_Benchmark_Polyvore.ipynb",
+      "reason": "Nhóm C/Polyvore đang ngoài phạm vi tổng hợp A/B của Khanh."
+    },
+    {
+      "source": "test:C/[ĐATN][TaskC]01_Prepare_Polyvore.ipynb",
+      "reason": "Nhóm C/Polyvore đang ngoài phạm vi tổng hợp A/B của Khanh."
+    },
+    {
+      "source": "test:C/07_TaskC_CIR_Recall_16.ipynb",
+      "reason": "Nhóm C/Polyvore đang ngoài phạm vi tổng hợp A/B của Khanh."
+    },
+    {
+      "source": "test:C/06_TaskC_Paper_Protocol_OCMCF.ipynb",
+      "reason": "Nhóm C/Polyvore đang ngoài phạm vi tổng hợp A/B của Khanh."
+    },
+    {
+      "source": "test:C/05_TaskC_CIR_Recall.ipynb",
+      "reason": "Nhóm C/Polyvore đang ngoài phạm vi tổng hợp A/B của Khanh."
+    },
+    {
+      "source": "daweek:C/[ĐATN][TaskC]04_CSANet_FashionCLIP_Full.ipynb",
+      "reason": "Nhóm C/Polyvore đang ngoài phạm vi tổng hợp A/B của Khanh."
+    },
+    {
+      "source": "daweek:C/[ĐATN][TaskC]03_CSANet_FashionCLIP_Pilot.ipynb",
+      "reason": "Nhóm C/Polyvore đang ngoài phạm vi tổng hợp A/B của Khanh."
+    },
+    {
+      "source": "daweek:C/[ĐATN][TaskC]02_Benchmark_Polyvore.ipynb",
+      "reason": "Nhóm C/Polyvore đang ngoài phạm vi tổng hợp A/B của Khanh."
+    },
+    {
+      "source": "daweek:C/[ĐATN][TaskC]01_Prepare_Polyvore.ipynb",
+      "reason": "Nhóm C/Polyvore đang ngoài phạm vi tổng hợp A/B của Khanh."
+    },
+    {
+      "source": "downloads:Task B Text Encoder.ipynb",
+      "reason": "Notebook mang tên Tuấn hoặc code trùng notebook mang tên Tuấn."
+    },
+    {
+      "source": "downloads:Image Encoder Task B.ipynb",
+      "reason": "Notebook mang tên Tuấn hoặc code trùng notebook mang tên Tuấn."
+    }
+  ]
+}

@@ -1,0 +1,1009 @@
+{
+  "MR_role": "ablation with marginal paired development-locked official-val change; not original TME or a SOTA claim",
+  "demo_seed": 42,
+  "evidence_output": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/validation/demo_20261120T114420_ecc65573",
+  "exact_statistics": [
+    {
+      "mean": 37.07482057051779,
+      "metric": "Mean",
+      "model": "adapter",
+      "n": 3,
+      "sample_std": 0.309344636086773
+    },
+    {
+      "mean": 37.12180209896348,
+      "metric": "Mean",
+      "model": "adapter_mr",
+      "n": 3,
+      "sample_std": 0.2521238640492047
+    },
+    {
+      "mean": 0.04698152844568663,
+      "metric": "Mean",
+      "model": "paired_delta",
+      "n": 3,
+      "sample_std": 0.07813289226249823
+    }
+  ],
+  "feature_contract": {
+    "attention_backend": "eager",
+    "autocast": false,
+    "batch_size": 32,
+    "caption_policy": "clip4cir-strip-dot-question-comma-space-capitalize-first-and-v1",
+    "cuda": "13.0",
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "dtype": "float32",
+    "encoder_id": "patrickjohncyh/fashion-clip",
+    "encoder_weight_sha256": "7b2e2766a4372167f9db95876b897dcecfe1ca5963f2bf620b3a8393f3ad6366",
+    "feature_shard_size": 256,
+    "implementation": "fashioniq-preparation-v1.0.0",
+    "libraries": {
+      "Pillow": "11.3.0",
+      "huggingface-hub": "0.36.0",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "tokenizers": "0.22.1",
+      "torch": "2.11.0+cu130",
+      "transformers": "4.57.1"
+    },
+    "processor": {
+      "_processor_class": null,
+      "crop_size": {
+        "height": 224,
+        "width": 224
+      },
+      "do_center_crop": true,
+      "do_convert_rgb": true,
+      "do_normalize": true,
+      "do_rescale": true,
+      "do_resize": true,
+      "image_mean": [
+        0.48145466,
+        0.4578275,
+        0.40821073
+      ],
+      "image_processor_type": "CLIPImageProcessor",
+      "image_std": [
+        0.26862954,
+        0.26130258,
+        0.27577711
+      ],
+      "resample": 3,
+      "rescale_factor": 0.00392156862745098,
+      "size": {
+        "shortest_edge": 224
+      }
+    },
+    "reference": "vision_model.last_hidden_state INCLUDING CLS; no projection or L2",
+    "repeat_acceptance": {
+      "atol": 6.103515625e-05,
+      "note": "Repeat same input and execution contract; not a historical feature acceptance threshold.",
+      "predeclared": true,
+      "rtol": 6.103515625e-05
+    },
+    "revision": "7e3ba62ce16b379a1ab479346b66f192e76f51b7",
+    "target": "visual_projection(vision_model.pooler_output) then L2, [512]",
+    "text": "text_model.last_hidden_state, [77,512], no projection/normalization + binary attention_mask",
+    "tf32": false,
+    "tokenizer": {
+      "class": "CLIPTokenizer",
+      "max_length": 77,
+      "special_tokens": {
+        "bos_token": "<|startoftext|>",
+        "eos_token": "<|endoftext|>",
+        "pad_token": "<|endoftext|>",
+        "unk_token": "<|endoftext|>"
+      },
+      "vocab_sha256": "f9190aead40a965a09db1ba2e556dccac0eda8423cb4926bcd994722899ec68e"
+    },
+    "truncation_policy": "error_if_over_77_preserve_all_source_rows"
+  },
+  "head_demo_sources": {
+    "XAA + DVR-MR": {
+      "checkpoint_sha": "61ebaf74c46273cd0c2b9cce1caad9f98a5a7fb918933e306befca32fe1f93d4",
+      "config_sha": "9d551961c231461b5a705d9eb1e13d91c8fbbf314a56a7d2d3675dac58990c67",
+      "folder": "/content/drive/MyDrive/ĐATN/data/processed/taskb_training/FashionIQ/heads_v1_20261103_ioopt_v1/final/xaa_mr/seed_42",
+      "model_id": "xaa_mr",
+      "pred_sha": "7b58a1b541e08bbd30d05956fcb1350c7e35676e5cea51b495766fdc2553baeb"
+    },
+    "XAA baseline": {
+      "checkpoint_sha": "a60a47c8d7fbc14d0ba785c45458dfa01d7d0c9c9095238e2e7898c126e762aa",
+      "config_sha": "dad6ad2b336ab6fdda5fc654ac521f945efc4278f475e269fcf2f707ee2afca0",
+      "folder": "/content/drive/MyDrive/ĐATN/data/processed/taskb_training/FashionIQ/heads_v1_20261103_ioopt_v1/final/xaa_noft/seed_42",
+      "model_id": "xaa_noft",
+      "pred_sha": "8b8126e0e519514216b930d60f9245984ce31ac410b45793c246860d1236546c"
+    }
+  },
+  "historical_rank_caveat": "shirt:val:000693 historical95/current94; unchanged reported hit cutoffs. New FAISS differences are reported separately.",
+  "indexes": {
+    "Conventional + Adapter + MR (TME-inspired)": {
+      "dress": {
+        "count": 3817,
+        "dimension": 512,
+        "dtype": "float32",
+        "fingerprint": "e0bb146a1a6f8b6413e24155c7fd2bd7e8184d23967eed1313a8f6b35158c3cb",
+        "folder": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/e0bb146a1a6f8b6413e24155c7fd2bd7e8184d23967eed1313a8f6b35158c3cb",
+        "mapping_sha256": "98400ef5b45bd759e9b969330da9973d9697fff615947857f22df5c3598c0fc5",
+        "metadata_path": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/e0bb146a1a6f8b6413e24155c7fd2bd7e8184d23967eed1313a8f6b35158c3cb/metadata.json",
+        "query_binding": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/e0bb146a1a6f8b6413e24155c7fd2bd7e8184d23967eed1313a8f6b35158c3cb/query_bindings/926c632d1801da7fa086338c01d26e9d1ccd5414326ac54e5679729ecbda687d.json",
+        "vectors_sha256": "c9378fc045a8ea957fef723eca3e2d6f249ad2dd70fc67beb1f8bee25f4a36e1"
+      },
+      "shirt": {
+        "count": 6346,
+        "dimension": 512,
+        "dtype": "float32",
+        "fingerprint": "f52e23716fb24c0acb9283f26b16ab850956c51b3186839f020bfdef6cc145fa",
+        "folder": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/f52e23716fb24c0acb9283f26b16ab850956c51b3186839f020bfdef6cc145fa",
+        "mapping_sha256": "20c9bbfb87e9baec64edd7c650a33e3a804c560be0730579ef3e23cf6554177c",
+        "metadata_path": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/f52e23716fb24c0acb9283f26b16ab850956c51b3186839f020bfdef6cc145fa/metadata.json",
+        "query_binding": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/f52e23716fb24c0acb9283f26b16ab850956c51b3186839f020bfdef6cc145fa/query_bindings/1893ca39fc4f43ef63438072989a99bc422f9485d3d426b8960c09ae5e6e9b37.json",
+        "vectors_sha256": "7f3a6a47e7becaf8cd444f54d48ca3c308b87cb9f10ab29af98113f62c812440"
+      },
+      "toptee": {
+        "count": 5373,
+        "dimension": 512,
+        "dtype": "float32",
+        "fingerprint": "53488b2be0ba83fa51d64dbc8f53c148fa915b19b77a9e34a62227738123b693",
+        "folder": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/53488b2be0ba83fa51d64dbc8f53c148fa915b19b77a9e34a62227738123b693",
+        "mapping_sha256": "984cadaebb22c1b0b2d72cf792e5454802385baad864de3d1fac31e54762ae7e",
+        "metadata_path": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/53488b2be0ba83fa51d64dbc8f53c148fa915b19b77a9e34a62227738123b693/metadata.json",
+        "query_binding": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/53488b2be0ba83fa51d64dbc8f53c148fa915b19b77a9e34a62227738123b693/query_bindings/494332eb9b400605a161a2780b190e134603adbb356d70760f730737f1035eca.json",
+        "vectors_sha256": "51cf06104348f3bfb32b92651632b4d8537655840611eed7576e2dc97bfe401d"
+      }
+    },
+    "Conventional + Retrieval-only Adapter (TME-inspired)": {
+      "dress": {
+        "count": 3817,
+        "dimension": 512,
+        "dtype": "float32",
+        "fingerprint": "e0bb146a1a6f8b6413e24155c7fd2bd7e8184d23967eed1313a8f6b35158c3cb",
+        "folder": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/e0bb146a1a6f8b6413e24155c7fd2bd7e8184d23967eed1313a8f6b35158c3cb",
+        "mapping_sha256": "98400ef5b45bd759e9b969330da9973d9697fff615947857f22df5c3598c0fc5",
+        "metadata_path": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/e0bb146a1a6f8b6413e24155c7fd2bd7e8184d23967eed1313a8f6b35158c3cb/metadata.json",
+        "query_binding": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/e0bb146a1a6f8b6413e24155c7fd2bd7e8184d23967eed1313a8f6b35158c3cb/query_bindings/007a8c2c34f0fbe42a0c59cc577f527d199246712719f111027dd368560f484b.json",
+        "vectors_sha256": "c9378fc045a8ea957fef723eca3e2d6f249ad2dd70fc67beb1f8bee25f4a36e1"
+      },
+      "shirt": {
+        "count": 6346,
+        "dimension": 512,
+        "dtype": "float32",
+        "fingerprint": "f52e23716fb24c0acb9283f26b16ab850956c51b3186839f020bfdef6cc145fa",
+        "folder": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/f52e23716fb24c0acb9283f26b16ab850956c51b3186839f020bfdef6cc145fa",
+        "mapping_sha256": "20c9bbfb87e9baec64edd7c650a33e3a804c560be0730579ef3e23cf6554177c",
+        "metadata_path": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/f52e23716fb24c0acb9283f26b16ab850956c51b3186839f020bfdef6cc145fa/metadata.json",
+        "query_binding": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/f52e23716fb24c0acb9283f26b16ab850956c51b3186839f020bfdef6cc145fa/query_bindings/a80e7143ae459a4d4429006b55232e24fd6f7d44bd9357008e6e70a9d0fde628.json",
+        "vectors_sha256": "7f3a6a47e7becaf8cd444f54d48ca3c308b87cb9f10ab29af98113f62c812440"
+      },
+      "toptee": {
+        "count": 5373,
+        "dimension": 512,
+        "dtype": "float32",
+        "fingerprint": "53488b2be0ba83fa51d64dbc8f53c148fa915b19b77a9e34a62227738123b693",
+        "folder": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/53488b2be0ba83fa51d64dbc8f53c148fa915b19b77a9e34a62227738123b693",
+        "mapping_sha256": "984cadaebb22c1b0b2d72cf792e5454802385baad864de3d1fac31e54762ae7e",
+        "metadata_path": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/53488b2be0ba83fa51d64dbc8f53c148fa915b19b77a9e34a62227738123b693/metadata.json",
+        "query_binding": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/53488b2be0ba83fa51d64dbc8f53c148fa915b19b77a9e34a62227738123b693/query_bindings/08c7d282d67f0025e5bc1bf70ec89bc0e85964901f1ecab642c2043e31a87e14.json",
+        "vectors_sha256": "51cf06104348f3bfb32b92651632b4d8537655840611eed7576e2dc97bfe401d"
+      }
+    },
+    "Conventional-only": {
+      "dress": {
+        "count": 3817,
+        "dimension": 512,
+        "dtype": "float32",
+        "fingerprint": "e0bb146a1a6f8b6413e24155c7fd2bd7e8184d23967eed1313a8f6b35158c3cb",
+        "folder": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/e0bb146a1a6f8b6413e24155c7fd2bd7e8184d23967eed1313a8f6b35158c3cb",
+        "mapping_sha256": "98400ef5b45bd759e9b969330da9973d9697fff615947857f22df5c3598c0fc5",
+        "metadata_path": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/e0bb146a1a6f8b6413e24155c7fd2bd7e8184d23967eed1313a8f6b35158c3cb/metadata.json",
+        "query_binding": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/e0bb146a1a6f8b6413e24155c7fd2bd7e8184d23967eed1313a8f6b35158c3cb/query_bindings/b8c342bb895cf469ad9bc60b7bbdff3e9e0bf06d6d62c6c43ed434fff9232317.json",
+        "vectors_sha256": "c9378fc045a8ea957fef723eca3e2d6f249ad2dd70fc67beb1f8bee25f4a36e1"
+      },
+      "shirt": {
+        "count": 6346,
+        "dimension": 512,
+        "dtype": "float32",
+        "fingerprint": "f52e23716fb24c0acb9283f26b16ab850956c51b3186839f020bfdef6cc145fa",
+        "folder": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/f52e23716fb24c0acb9283f26b16ab850956c51b3186839f020bfdef6cc145fa",
+        "mapping_sha256": "20c9bbfb87e9baec64edd7c650a33e3a804c560be0730579ef3e23cf6554177c",
+        "metadata_path": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/f52e23716fb24c0acb9283f26b16ab850956c51b3186839f020bfdef6cc145fa/metadata.json",
+        "query_binding": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/f52e23716fb24c0acb9283f26b16ab850956c51b3186839f020bfdef6cc145fa/query_bindings/5c62c70ed9efff1374edf5be23cfd490e83f1f7c6ac6a7cc5b1e2f4e9ad7f0fd.json",
+        "vectors_sha256": "7f3a6a47e7becaf8cd444f54d48ca3c308b87cb9f10ab29af98113f62c812440"
+      },
+      "toptee": {
+        "count": 5373,
+        "dimension": 512,
+        "dtype": "float32",
+        "fingerprint": "53488b2be0ba83fa51d64dbc8f53c148fa915b19b77a9e34a62227738123b693",
+        "folder": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/53488b2be0ba83fa51d64dbc8f53c148fa915b19b77a9e34a62227738123b693",
+        "mapping_sha256": "984cadaebb22c1b0b2d72cf792e5454802385baad864de3d1fac31e54762ae7e",
+        "metadata_path": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/53488b2be0ba83fa51d64dbc8f53c148fa915b19b77a9e34a62227738123b693/metadata.json",
+        "query_binding": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/53488b2be0ba83fa51d64dbc8f53c148fa915b19b77a9e34a62227738123b693/query_bindings/9f4a49eb1b8c2276c959f1a42cec2a1661472624277f7a85035eda46accee067.json",
+        "vectors_sha256": "51cf06104348f3bfb32b92651632b4d8537655840611eed7576e2dc97bfe401d"
+      }
+    },
+    "XAA + DVR-MR": {
+      "dress": {
+        "count": 3817,
+        "dimension": 512,
+        "dtype": "float32",
+        "fingerprint": "9614e9453a9dc7bb6211b21ebb2c1516548752807f53728bb81ade0ded821feb",
+        "folder": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/9614e9453a9dc7bb6211b21ebb2c1516548752807f53728bb81ade0ded821feb",
+        "mapping_sha256": "98400ef5b45bd759e9b969330da9973d9697fff615947857f22df5c3598c0fc5",
+        "metadata_path": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/9614e9453a9dc7bb6211b21ebb2c1516548752807f53728bb81ade0ded821feb/metadata.json",
+        "query_binding": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/9614e9453a9dc7bb6211b21ebb2c1516548752807f53728bb81ade0ded821feb/query_bindings/26a6cf27b9055cf65ba128698b2c5066a3900ecba6316b9fde6e42773971a458.json",
+        "vectors_sha256": "42680f09494d8058c647874e959011b42d582f7cc3273c76f659cfa5af53fcf4"
+      },
+      "shirt": {
+        "count": 6346,
+        "dimension": 512,
+        "dtype": "float32",
+        "fingerprint": "4481b6cb7637093f674f764a2248d0e48bfc07c4459035b8ec536e6c7a16c464",
+        "folder": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/4481b6cb7637093f674f764a2248d0e48bfc07c4459035b8ec536e6c7a16c464",
+        "mapping_sha256": "20c9bbfb87e9baec64edd7c650a33e3a804c560be0730579ef3e23cf6554177c",
+        "metadata_path": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/4481b6cb7637093f674f764a2248d0e48bfc07c4459035b8ec536e6c7a16c464/metadata.json",
+        "query_binding": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/4481b6cb7637093f674f764a2248d0e48bfc07c4459035b8ec536e6c7a16c464/query_bindings/e3009ed9ebc21565f5cdc1073fe149cc703498e4d4f83b5afe7d0dc7919e2bb3.json",
+        "vectors_sha256": "aaa76e992e323fcfee16e0d169b7d9c5db2478e2191dae69d162ea07b9e8f309"
+      },
+      "toptee": {
+        "count": 5373,
+        "dimension": 512,
+        "dtype": "float32",
+        "fingerprint": "85f299f982efcb1d452840a81ecee7fd4d8df113197c725d2d2901f7174c4b32",
+        "folder": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/85f299f982efcb1d452840a81ecee7fd4d8df113197c725d2d2901f7174c4b32",
+        "mapping_sha256": "984cadaebb22c1b0b2d72cf792e5454802385baad864de3d1fac31e54762ae7e",
+        "metadata_path": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/85f299f982efcb1d452840a81ecee7fd4d8df113197c725d2d2901f7174c4b32/metadata.json",
+        "query_binding": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/85f299f982efcb1d452840a81ecee7fd4d8df113197c725d2d2901f7174c4b32/query_bindings/85a0ae4bead436a09be655994dce0b0b3109c1ec7cfca22618c26b69a38f570d.json",
+        "vectors_sha256": "99119c46854c75eb462e9962cb51939efb5e71062d41b5b5b9e4f0270b8c001c"
+      }
+    },
+    "XAA baseline": {
+      "dress": {
+        "count": 3817,
+        "dimension": 512,
+        "dtype": "float32",
+        "fingerprint": "9614e9453a9dc7bb6211b21ebb2c1516548752807f53728bb81ade0ded821feb",
+        "folder": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/9614e9453a9dc7bb6211b21ebb2c1516548752807f53728bb81ade0ded821feb",
+        "mapping_sha256": "98400ef5b45bd759e9b969330da9973d9697fff615947857f22df5c3598c0fc5",
+        "metadata_path": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/9614e9453a9dc7bb6211b21ebb2c1516548752807f53728bb81ade0ded821feb/metadata.json",
+        "query_binding": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/9614e9453a9dc7bb6211b21ebb2c1516548752807f53728bb81ade0ded821feb/query_bindings/6473368e99a34c17e3f3b9c68d0c700b00d4eb6bcd5a0fcb6e37f2b7040a0e51.json",
+        "vectors_sha256": "42680f09494d8058c647874e959011b42d582f7cc3273c76f659cfa5af53fcf4"
+      },
+      "shirt": {
+        "count": 6346,
+        "dimension": 512,
+        "dtype": "float32",
+        "fingerprint": "4481b6cb7637093f674f764a2248d0e48bfc07c4459035b8ec536e6c7a16c464",
+        "folder": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/4481b6cb7637093f674f764a2248d0e48bfc07c4459035b8ec536e6c7a16c464",
+        "mapping_sha256": "20c9bbfb87e9baec64edd7c650a33e3a804c560be0730579ef3e23cf6554177c",
+        "metadata_path": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/4481b6cb7637093f674f764a2248d0e48bfc07c4459035b8ec536e6c7a16c464/metadata.json",
+        "query_binding": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/4481b6cb7637093f674f764a2248d0e48bfc07c4459035b8ec536e6c7a16c464/query_bindings/c64943935c177b3e56b3c68d0a4ca07a17d6ad13d03e40444f4824cd4814182d.json",
+        "vectors_sha256": "aaa76e992e323fcfee16e0d169b7d9c5db2478e2191dae69d162ea07b9e8f309"
+      },
+      "toptee": {
+        "count": 5373,
+        "dimension": 512,
+        "dtype": "float32",
+        "fingerprint": "85f299f982efcb1d452840a81ecee7fd4d8df113197c725d2d2901f7174c4b32",
+        "folder": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/85f299f982efcb1d452840a81ecee7fd4d8df113197c725d2d2901f7174c4b32",
+        "mapping_sha256": "984cadaebb22c1b0b2d72cf792e5454802385baad864de3d1fac31e54762ae7e",
+        "metadata_path": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/85f299f982efcb1d452840a81ecee7fd4d8df113197c725d2d2901f7174c4b32/metadata.json",
+        "query_binding": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/85f299f982efcb1d452840a81ecee7fd4d8df113197c725d2d2901f7174c4b32/query_bindings/c5974b83fef8507ffbf3417ae7945d231e1ccbc3c737305cd6f97a77d56f71a7.json",
+        "vectors_sha256": "99119c46854c75eb462e9962cb51939efb5e71062d41b5b5b9e4f0270b8c001c"
+      }
+    }
+  },
+  "main_model": "Conventional + Retrieval-only Adapter (TME-inspired)",
+  "manifest_sha256": {
+    "official_train_queries.csv": "539c53d61e9b3d01bf010d089ffa16cef2cd437229feee4a475884586188fd11",
+    "official_val_gallery.csv": "58e274df22b52ed5eb3dbc3428ad2966f56b2fb6202cabc0c194f53e2bb8a3d9",
+    "official_val_queries.csv": "79ea1887f7d5cfd85174754833e4fe2bb6bb74c61c5dd49563cb03b58d9b327c"
+  },
+  "private_artifacts": "Drive owner permission required; no redistribution or sharing changes",
+  "protocol": {
+    "actual_counts": {
+      "official_train": {
+        "dress": 5985,
+        "shirt": 5988,
+        "toptee": 6027
+      },
+      "official_val": {
+        "dress": 2017,
+        "shirt": 2038,
+        "toptee": 1961
+      },
+      "official_val_gallery": {
+        "dress": 3817,
+        "shirt": 6346,
+        "toptee": 5373
+      }
+    },
+    "annotation_sha256": {
+      "cap.dress.train.json": "1691bd52e5bbda755b0c1f14d1024000be2c57a0cc29511a327af1372636a946",
+      "cap.dress.val.json": "5e5117d45695df9c3ca91fac3e0bc49e6422ae9c8b3793f0ac9b3ab83adb7de9",
+      "cap.shirt.train.json": "0999ce5da01a38f0cef1547941b738f4c56e225fdd9b8e03e2a6edaf292f94c3",
+      "cap.shirt.val.json": "7b7ca3797b85dddfd83e74cdb4454cb63e3e7c09acef2590155efbacea6d7feb",
+      "cap.toptee.train.json": "6daa171a9e744823087780a3b69b8b697bd05526adb6dd55a38ee6c4904ab348",
+      "cap.toptee.val.json": "b4e09f428e6c255cc4b4ec46e77908305ab83075d82840c960be81af15cdc5eb",
+      "split.dress.val.json": "21ff91d53c23859da91bfd49f3acc139b7f3a3dc944fc4e4a80194468cf14bab",
+      "split.shirt.val.json": "b82effbf7352a6f828b38c45eb32e53d726bd4d6fd81d6290c81eeb2c68e3234",
+      "split.toptee.val.json": "ee42b2505275dd7a19b11ddb88c9264aab2d77f4e59b075fb1c7c3095d02f412"
+    },
+    "caption_policy": "clip4cir-strip-dot-question-comma-space-capitalize-first-and-v1",
+    "gallery": "all split.{category}.val.json, original order, per-category retrieval",
+    "ground_truth": "target image ID",
+    "id_order_sha256": {
+      "official_train": "dc53c9024221dbfd591eac8b3960f05042d0d778505616868c6d0bcee6e062fb",
+      "official_val": "bc33c604e301c9474e2afbc8106b7a5aafb1aa977a7c4dc99ddb9f00a43e515f",
+      "official_val_gallery": {
+        "dress": "98400ef5b45bd759e9b969330da9973d9697fff615947857f22df5c3598c0fc5",
+        "shirt": "20c9bbfb87e9baec64edd7c650a33e3a804c560be0730579ef3e23cf6554177c",
+        "toptee": "984cadaebb22c1b0b2d72cf792e5454802385baad864de3d1fac31e54762ae7e"
+      }
+    },
+    "metrics_planned": {
+      "Mean": "(Overall R@10 + Overall R@50) / 2",
+      "overall": "unweighted macro across dress/shirt/toptee",
+      "primary": [
+        10,
+        50
+      ],
+      "recall_at": [
+        1,
+        5,
+        10,
+        50
+      ],
+      "unit": "percent"
+    },
+    "name": "official validation, NOT official test",
+    "no_model_metric_computed_here": true,
+    "protocol": "FashionIQ-OfficialVal-v1",
+    "queries": "all cap.{dress,shirt,toptee}.val.json source rows; duplicates retained",
+    "ranking": "exact cosine after L2 normalization, FP32",
+    "reference": {
+      "commit": "56bb547909d57bd8b5d2ef7ba55149962f77d482",
+      "repository": "ABaldrati/CLIP4Cir",
+      "source_sha256": {
+        "data_utils.py": "bd8ecc90417b2258681a4085b3dab4098db6f2f54ec924c3d35ee9a93a57c3bd",
+        "validate.py": "bc0b3e6e88e73d56d6e8ae3b076d5ad71b357118f1e5b2b0212dacd187c4f16c"
+      }
+    },
+    "reference_policy": "retain in gallery (FashionIQ)",
+    "strip_characters": "'.?, '",
+    "tie_break": "score descending, then original gallery_index ascending for exact FP32 ties",
+    "version": 1
+  },
+  "result_lock_verified_directly": true,
+  "schema": "taskb-handover-v1",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "sources": [
+    {
+      "MR": {
+        "path": "/content/drive/MyDrive/ĐATN/data/processed/adapter_mr_final/FashionIQ/adapter_mr_final_v1/final/seed_42/final.pt",
+        "sha256": "af28786acd97f20d83a97c91fbb23587d835b7060297d46fd986fd3fafdad48b",
+        "config_binding": "/content/drive/MyDrive/ĐATN/data/processed/adapter_mr_final/FashionIQ/adapter_mr_final_v1/final/seed_42/training_binding.json"
+      },
+      "MR_final_lock": "691cff81906f08e7463e5c7c3821ccea67e98cc056fbb3c4c8b4fd239582c5c7",
+      "adapter": {
+        "encoder_checkpoint_sha256": "b63517597e4adfd0e863c75795fb675dcedd80bd64f59131a367d0d704c0e780",
+        "epochs": 9,
+        "format": "native",
+        "kind": "adapter",
+        "path": "/content/drive/MyDrive/ĐATN/data/processed/tme_adapter_full_experiment/FashionIQ/conventional_retrieval_adapter_full_v1/final/seed_42/adapter/final.pt",
+        "phase": "final",
+        "seed": 42,
+        "sha256": "03dec75cee1045f0c65fafeb880b148f85ee0769728704136142c8001a308221",
+        "signature": "f290d9066e6fcde04fd6a0d076a3d76fb78229a4a06b5e4315a8c73c8f3abfd6",
+        "config_binding": {
+          "path": "/content/drive/MyDrive/ĐATN/data/processed/tme_adapter_full_experiment/FashionIQ/conventional_retrieval_adapter_full_v1/final/seed_42/adapter/training_binding.json",
+          "signature": "f290d9066e6fcde04fd6a0d076a3d76fb78229a4a06b5e4315a8c73c8f3abfd6",
+          "verification": "Path follows inspected source schema; signature bound inside pinned checkpoint. Strict state loading only seed42 in this demo task; other-seed binaries and completion/provenance/benchmark receipts hashed/read. Separate config JSON not independently re-downloaded."
+        }
+      },
+      "benchmark": {
+        "adapter": {
+          "cache": {
+            "reduced": "61861aaf53835331c0f701036483ce7e89da46ad40b299228d20583b27163ced",
+            "text": "4f55adcf14c2eb13711f2776c6b57aedb12717ab977e093379c614f631b8ab0d",
+            "vision": "05fde21d73823eb9b7a9125da665fad9ef0b0e8d08b8ec0355777092c83558b4"
+          },
+          "metrics": {
+            "Mean": 37.12998074384155,
+            "gallery_counts": {
+              "dress": 3817,
+              "shirt": 6346,
+              "toptee": 5373
+            },
+            "n_query": 6016,
+            "overall": {
+              "R@1": 1.5962062509706552,
+              "R@10": 25.5683119048207,
+              "R@5": 17.50886660058536,
+              "R@50": 48.6916495828624
+            },
+            "per_category": {
+              "dress": {
+                "R@1": 1.7848289538919186,
+                "R@10": 25.037183936539414,
+                "R@5": 17.00545364402578,
+                "R@50": 49.18195339613287
+              },
+              "shirt": {
+                "R@1": 1.422963689892051,
+                "R@10": 23.11089303238469,
+                "R@5": 16.143277723258095,
+                "R@50": 44.062806673209025
+              },
+              "toptee": {
+                "R@1": 1.580826109127996,
+                "R@10": 28.556858745537987,
+                "R@5": 19.37786843447221,
+                "R@50": 52.83018867924528
+              }
+            },
+            "query_counts": {
+              "dress": 2017,
+              "shirt": 2038,
+              "toptee": 1961
+            },
+            "scope": "benchmark",
+            "unit": "percent"
+          },
+          "path": "/content/drive/MyDrive/ĐATN/data/processed/adapter_mr_final/FashionIQ/adapter_mr_final_v1/official_val_v2/seed_42/adapter/result.json"
+        },
+        "adapter_mr": {
+          "cache": {
+            "reduced": "61861aaf53835331c0f701036483ce7e89da46ad40b299228d20583b27163ced",
+            "text": "4f55adcf14c2eb13711f2776c6b57aedb12717ab977e093379c614f631b8ab0d",
+            "vision": "05fde21d73823eb9b7a9125da665fad9ef0b0e8d08b8ec0355777092c83558b4"
+          },
+          "metrics": {
+            "Mean": 37.11139651553539,
+            "gallery_counts": {
+              "dress": 3817,
+              "shirt": 6346,
+              "toptee": 5373
+            },
+            "n_query": 6016,
+            "overall": {
+              "R@1": 1.5631538629356196,
+              "R@10": 25.531615384396545,
+              "R@5": 17.57523409088775,
+              "R@50": 48.69117764667423
+            },
+            "per_category": {
+              "dress": {
+                "R@1": 1.685671789786812,
+                "R@10": 25.185919682697072,
+                "R@5": 16.906296479920673,
+                "R@50": 49.23153197818542
+              },
+              "shirt": {
+                "R@1": 1.422963689892051,
+                "R@10": 23.2090284592738,
+                "R@5": 16.33954857703631,
+                "R@50": 44.062806673209025
+              },
+              "toptee": {
+                "R@1": 1.580826109127996,
+                "R@10": 28.199898011218767,
+                "R@5": 19.47985721570627,
+                "R@50": 52.77919428862825
+              }
+            },
+            "query_counts": {
+              "dress": 2017,
+              "shirt": 2038,
+              "toptee": 1961
+            },
+            "scope": "benchmark",
+            "unit": "percent"
+          },
+          "path": "/content/drive/MyDrive/ĐATN/data/processed/adapter_mr_final/FashionIQ/adapter_mr_final_v1/official_val_v2/seed_42/adapter_mr/result.json"
+        }
+      },
+      "encoder": {
+        "encoder_checkpoint_sha256": null,
+        "epochs": 3,
+        "format": "native",
+        "kind": "encoder",
+        "path": "/content/drive/MyDrive/ĐATN/data/processed/tme_adapter_full_experiment/FashionIQ/conventional_retrieval_adapter_full_v1/final/seed_42/encoder/final.pt",
+        "phase": "final",
+        "seed": 42,
+        "sha256": "b63517597e4adfd0e863c75795fb675dcedd80bd64f59131a367d0d704c0e780",
+        "signature": "2e4215e5c984b0ea50330759e1da760adf50cace67e86de46715a73a983010fe",
+        "config_binding": {
+          "path": "/content/drive/MyDrive/ĐATN/data/processed/tme_adapter_full_experiment/FashionIQ/conventional_retrieval_adapter_full_v1/final/seed_42/encoder/training_binding.json",
+          "signature": "2e4215e5c984b0ea50330759e1da760adf50cace67e86de46715a73a983010fe",
+          "verification": "Path follows inspected source schema; signature bound inside pinned checkpoint. Strict state loading only seed42 in this demo task; other-seed binaries and completion/provenance/benchmark receipts hashed/read. Separate config JSON not independently re-downloaded."
+        }
+      },
+      "recipe": {
+        "alpha": 1.0,
+        "architecture": "pilot ResidualMRCore/ModifierGuidedRefinement unchanged",
+        "caption_policy": "clip4cir-strip-dot-question-comma-space-capitalize-first-and-v1",
+        "hidden": 256,
+        "hp": {
+          "batch_size": 32,
+          "checkpoint_every_steps": 64,
+          "gradient_clip": 1.0,
+          "learning_rate": 0.0001,
+          "retrieval_temperature": 0.07,
+          "weight_decay": 0.01
+        },
+        "loss": "pilot symmetric multi-positive InfoNCE by target image ID",
+        "model_definition_sha256": "6f91b9db044a476182267d3055e74dda9d0eb20fe48c514fb53acb427f30d668",
+        "optimizer": {
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "name": "AdamW"
+        },
+        "precision": "float32",
+        "query": "unit(text_embedding + unit(reference_pool + mean(MR(V,guidance)-V)))",
+        "reference_policy": "retain in gallery (FashionIQ)",
+        "runner_definition_sha256": "001f14211d046d048b33d2977279918c5d3f71ad942eb998118b2203eaccebe3",
+        "scaler": null,
+        "scheduler": null,
+        "seed_scope": [
+          42,
+          43,
+          44
+        ],
+        "trainable_parameters": 262913
+      },
+      "seed": 42,
+      "source_final_lock": "44489b7638dbb8c05c78e49840c4153115b8753305dde4be32a641f26ae00fc4",
+      "training_data": {
+        "gallery_sha256": null,
+        "phase": "final",
+        "train_sha256": "539c53d61e9b3d01bf010d089ffa16cef2cd437229feee4a475884586188fd11",
+        "validation_sha256": null
+      },
+      "verification": "direct binary SHA and receipts; strict state loading seed42 only in this demo task"
+    },
+    {
+      "MR": {
+        "path": "/content/drive/MyDrive/ĐATN/data/processed/adapter_mr_final/FashionIQ/adapter_mr_final_v1/final/seed_43/final.pt",
+        "sha256": "05da364f45f98c34adbded9d86810ae8ddd018e3c520cde6a115b737d8c2d4cd",
+        "config_binding": "/content/drive/MyDrive/ĐATN/data/processed/adapter_mr_final/FashionIQ/adapter_mr_final_v1/final/seed_43/training_binding.json"
+      },
+      "MR_final_lock": "691cff81906f08e7463e5c7c3821ccea67e98cc056fbb3c4c8b4fd239582c5c7",
+      "adapter": {
+        "encoder_checkpoint_sha256": "3ec938e0c6056cb9f074a4d4d431d2f22417d4435973eb9684351e07d2adc643",
+        "epochs": 9,
+        "format": "native",
+        "kind": "adapter",
+        "path": "/content/drive/MyDrive/ĐATN/data/processed/tme_adapter_full_experiment/FashionIQ/conventional_retrieval_adapter_full_v1/final/seed_43/adapter/final.pt",
+        "phase": "final",
+        "seed": 43,
+        "sha256": "518854f70ecf4fc6f3761519100b2b93e6e100d5e46e8b4ab445c2a1d35bc860",
+        "signature": "90c6153152d4f24a2aa793376f997c49837223cb4b03bd8b52c0e2988ac1ca6a",
+        "config_binding": {
+          "path": "/content/drive/MyDrive/ĐATN/data/processed/tme_adapter_full_experiment/FashionIQ/conventional_retrieval_adapter_full_v1/final/seed_43/adapter/training_binding.json",
+          "signature": "90c6153152d4f24a2aa793376f997c49837223cb4b03bd8b52c0e2988ac1ca6a",
+          "verification": "Path follows inspected source schema; signature bound inside pinned checkpoint. Strict state loading only seed42 in this demo task; other-seed binaries and completion/provenance/benchmark receipts hashed/read. Separate config JSON not independently re-downloaded."
+        }
+      },
+      "benchmark": {
+        "adapter": {
+          "cache": {
+            "reduced": "0995344ca38e0b250df60578ced486798e59aa4496bfab04f97024b74ebe41e3",
+            "text": "d1abe30c129240ec0d0a642b90c717a180cf1c39c49df9e2a6d6e6a80f7bf670",
+            "vision": "05fde21d73823eb9b7a9125da665fad9ef0b0e8d08b8ec0355777092c83558b4"
+          },
+          "metrics": {
+            "Mean": 36.74160651922693,
+            "gallery_counts": {
+              "dress": 3817,
+              "shirt": 6346,
+              "toptee": 5373
+            },
+            "n_query": 6016,
+            "overall": {
+              "R@1": 1.4323990517797967,
+              "R@10": 25.267155962421793,
+              "R@5": 17.73956671854325,
+              "R@50": 48.216057076032065
+            },
+            "per_category": {
+              "dress": {
+                "R@1": 1.338621715418939,
+                "R@10": 24.293505205751114,
+                "R@5": 16.757560733763015,
+                "R@50": 48.53743182944968
+              },
+              "shirt": {
+                "R@1": 1.2757605495583906,
+                "R@10": 24.582924435721296,
+                "R@5": 16.8792934249264,
+                "R@50": 44.50441609421001
+              },
+              "toptee": {
+                "R@1": 1.6828148903620603,
+                "R@10": 26.925038245792965,
+                "R@5": 19.581845996940338,
+                "R@50": 51.60632330443651
+              }
+            },
+            "query_counts": {
+              "dress": 2017,
+              "shirt": 2038,
+              "toptee": 1961
+            },
+            "scope": "benchmark",
+            "unit": "percent"
+          },
+          "path": "/content/drive/MyDrive/ĐATN/data/processed/adapter_mr_final/FashionIQ/adapter_mr_final_v1/official_val_v2/seed_43/adapter/result.json"
+        },
+        "adapter_mr": {
+          "cache": {
+            "reduced": "0995344ca38e0b250df60578ced486798e59aa4496bfab04f97024b74ebe41e3",
+            "text": "d1abe30c129240ec0d0a642b90c717a180cf1c39c49df9e2a6d6e6a80f7bf670",
+            "vision": "05fde21d73823eb9b7a9125da665fad9ef0b0e8d08b8ec0355777092c83558b4"
+          },
+          "metrics": {
+            "Mean": 36.87504212418563,
+            "gallery_counts": {
+              "dress": 3817,
+              "shirt": 6346,
+              "toptee": 5373
+            },
+            "n_query": 6016,
+            "overall": {
+              "R@1": 1.5326314453773822,
+              "R@10": 25.399628228794253,
+              "R@5": 17.80627478791764,
+              "R@50": 48.35045601957702
+            },
+            "per_category": {
+              "dress": {
+                "R@1": 1.3882002974714922,
+                "R@10": 24.39266236985622,
+                "R@5": 16.757560733763015,
+                "R@50": 48.63658899355479
+              },
+              "shirt": {
+                "R@1": 1.3738959764474974,
+                "R@10": 24.77919528949951,
+                "R@5": 16.977428851815503,
+                "R@50": 44.553483807654565
+              },
+              "toptee": {
+                "R@1": 1.8357980622131564,
+                "R@10": 27.027027027027028,
+                "R@5": 19.6838347781744,
+                "R@50": 51.861295257521675
+              }
+            },
+            "query_counts": {
+              "dress": 2017,
+              "shirt": 2038,
+              "toptee": 1961
+            },
+            "scope": "benchmark",
+            "unit": "percent"
+          },
+          "path": "/content/drive/MyDrive/ĐATN/data/processed/adapter_mr_final/FashionIQ/adapter_mr_final_v1/official_val_v2/seed_43/adapter_mr/result.json"
+        }
+      },
+      "encoder": {
+        "encoder_checkpoint_sha256": null,
+        "epochs": 3,
+        "format": "native",
+        "kind": "encoder",
+        "path": "/content/drive/MyDrive/ĐATN/data/processed/tme_adapter_full_experiment/FashionIQ/conventional_retrieval_adapter_full_v1/final/seed_43/encoder/final.pt",
+        "phase": "final",
+        "seed": 43,
+        "sha256": "3ec938e0c6056cb9f074a4d4d431d2f22417d4435973eb9684351e07d2adc643",
+        "signature": "15d25f0898cbf42cd4b0820b8fcc91547c81a37940af5cee00ddb9b11c762e56",
+        "config_binding": {
+          "path": "/content/drive/MyDrive/ĐATN/data/processed/tme_adapter_full_experiment/FashionIQ/conventional_retrieval_adapter_full_v1/final/seed_43/encoder/training_binding.json",
+          "signature": "15d25f0898cbf42cd4b0820b8fcc91547c81a37940af5cee00ddb9b11c762e56",
+          "verification": "Path follows inspected source schema; signature bound inside pinned checkpoint. Strict state loading only seed42 in this demo task; other-seed binaries and completion/provenance/benchmark receipts hashed/read. Separate config JSON not independently re-downloaded."
+        }
+      },
+      "recipe": {
+        "alpha": 1.0,
+        "architecture": "pilot ResidualMRCore/ModifierGuidedRefinement unchanged",
+        "caption_policy": "clip4cir-strip-dot-question-comma-space-capitalize-first-and-v1",
+        "hidden": 256,
+        "hp": {
+          "batch_size": 32,
+          "checkpoint_every_steps": 64,
+          "gradient_clip": 1.0,
+          "learning_rate": 0.0001,
+          "retrieval_temperature": 0.07,
+          "weight_decay": 0.01
+        },
+        "loss": "pilot symmetric multi-positive InfoNCE by target image ID",
+        "model_definition_sha256": "6f91b9db044a476182267d3055e74dda9d0eb20fe48c514fb53acb427f30d668",
+        "optimizer": {
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "name": "AdamW"
+        },
+        "precision": "float32",
+        "query": "unit(text_embedding + unit(reference_pool + mean(MR(V,guidance)-V)))",
+        "reference_policy": "retain in gallery (FashionIQ)",
+        "runner_definition_sha256": "001f14211d046d048b33d2977279918c5d3f71ad942eb998118b2203eaccebe3",
+        "scaler": null,
+        "scheduler": null,
+        "seed_scope": [
+          42,
+          43,
+          44
+        ],
+        "trainable_parameters": 262913
+      },
+      "seed": 43,
+      "source_final_lock": "44489b7638dbb8c05c78e49840c4153115b8753305dde4be32a641f26ae00fc4",
+      "training_data": {
+        "gallery_sha256": null,
+        "phase": "final",
+        "train_sha256": "539c53d61e9b3d01bf010d089ffa16cef2cd437229feee4a475884586188fd11",
+        "validation_sha256": null
+      },
+      "verification": "direct binary SHA and receipts; strict state loading seed42 only in this demo task"
+    },
+    {
+      "MR": {
+        "path": "/content/drive/MyDrive/ĐATN/data/processed/adapter_mr_final/FashionIQ/adapter_mr_final_v1/final/seed_44/final.pt",
+        "sha256": "cc7cf431b1ae6e5e7d86643c5fc5db63708b4257f0295fe21c723b93381e59ca",
+        "config_binding": "/content/drive/MyDrive/ĐATN/data/processed/adapter_mr_final/FashionIQ/adapter_mr_final_v1/final/seed_44/training_binding.json"
+      },
+      "MR_final_lock": "691cff81906f08e7463e5c7c3821ccea67e98cc056fbb3c4c8b4fd239582c5c7",
+      "adapter": {
+        "encoder_checkpoint_sha256": "4d0dd01483f5c76e2250a5b03e0c814e05502318fc9fbf28ef286318ae4ccb96",
+        "epochs": 9,
+        "format": "native",
+        "kind": "adapter",
+        "path": "/content/drive/MyDrive/ĐATN/data/processed/tme_adapter_full_experiment/FashionIQ/conventional_retrieval_adapter_full_v1/final/seed_44/adapter/final.pt",
+        "phase": "final",
+        "seed": 44,
+        "sha256": "e878ba94685120b7d3dc024c8ac1918ab590f13c47eb730b472b6a6e9d93a5b3",
+        "signature": "5c77c353ca0aa0f462494da5127a27de771660533a2f3cb52de984edb810e2cb",
+        "config_binding": {
+          "path": "/content/drive/MyDrive/ĐATN/data/processed/tme_adapter_full_experiment/FashionIQ/conventional_retrieval_adapter_full_v1/final/seed_44/adapter/training_binding.json",
+          "signature": "5c77c353ca0aa0f462494da5127a27de771660533a2f3cb52de984edb810e2cb",
+          "verification": "Path follows inspected source schema; signature bound inside pinned checkpoint. Strict state loading only seed42 in this demo task; other-seed binaries and completion/provenance/benchmark receipts hashed/read. Separate config JSON not independently re-downloaded."
+        }
+      },
+      "benchmark": {
+        "adapter": {
+          "cache": {
+            "reduced": "668e57d30f2fad39da77033bdcbaf02328c2f6d8b2a175a871969a8be16ee306",
+            "text": "6aa15254d5cfe9b1ac51aabeca7743b746dc9c0f2aa76ad492b9e929450e65db",
+            "vision": "05fde21d73823eb9b7a9125da665fad9ef0b0e8d08b8ec0355777092c83558b4"
+          },
+          "metrics": {
+            "Mean": 37.35287444848488,
+            "gallery_counts": {
+              "dress": 3817,
+              "shirt": 6346,
+              "toptee": 5373
+            },
+            "n_query": 6016,
+            "overall": {
+              "R@1": 1.6138466069004922,
+              "R@10": 26.242100557327092,
+              "R@5": 18.113944026979834,
+              "R@50": 48.463648339642674
+            },
+            "per_category": {
+              "dress": {
+                "R@1": 1.7848289538919186,
+                "R@10": 25.780862667327714,
+                "R@5": 17.253346554288548,
+                "R@50": 49.380267724343085
+              },
+              "shirt": {
+                "R@1": 1.3738959764474974,
+                "R@10": 24.33758586849853,
+                "R@5": 16.48675171736997,
+                "R@50": 44.45534838076546
+              },
+              "toptee": {
+                "R@1": 1.6828148903620603,
+                "R@10": 28.607853136155022,
+                "R@5": 20.60173380928098,
+                "R@50": 51.55532891381947
+              }
+            },
+            "query_counts": {
+              "dress": 2017,
+              "shirt": 2038,
+              "toptee": 1961
+            },
+            "scope": "benchmark",
+            "unit": "percent"
+          },
+          "path": "/content/drive/MyDrive/ĐATN/data/processed/adapter_mr_final/FashionIQ/adapter_mr_final_v1/official_val_v2/seed_44/adapter/result.json"
+        },
+        "adapter_mr": {
+          "cache": {
+            "reduced": "668e57d30f2fad39da77033bdcbaf02328c2f6d8b2a175a871969a8be16ee306",
+            "text": "6aa15254d5cfe9b1ac51aabeca7743b746dc9c0f2aa76ad492b9e929450e65db",
+            "vision": "05fde21d73823eb9b7a9125da665fad9ef0b0e8d08b8ec0355777092c83558b4"
+          },
+          "metrics": {
+            "Mean": 37.3789676571694,
+            "gallery_counts": {
+              "dress": 3817,
+              "shirt": 6346,
+              "toptee": 5373
+            },
+            "n_query": 6016,
+            "overall": {
+              "R@1": 1.5974907024189742,
+              "R@10": 26.326658204587158,
+              "R@5": 18.26277219783381,
+              "R@50": 48.43127710975164
+            },
+            "per_category": {
+              "dress": {
+                "R@1": 1.7848289538919186,
+                "R@10": 26.02875557759048,
+                "R@5": 17.352503718393653,
+                "R@50": 49.47942488844819
+              },
+              "shirt": {
+                "R@1": 1.324828263002944,
+                "R@10": 24.190382728164867,
+                "R@5": 16.732090284592736,
+                "R@50": 44.25907752698725
+              },
+              "toptee": {
+                "R@1": 1.6828148903620603,
+                "R@10": 28.76083630800612,
+                "R@5": 20.703722590515046,
+                "R@50": 51.55532891381947
+              }
+            },
+            "query_counts": {
+              "dress": 2017,
+              "shirt": 2038,
+              "toptee": 1961
+            },
+            "scope": "benchmark",
+            "unit": "percent"
+          },
+          "path": "/content/drive/MyDrive/ĐATN/data/processed/adapter_mr_final/FashionIQ/adapter_mr_final_v1/official_val_v2/seed_44/adapter_mr/result.json"
+        }
+      },
+      "encoder": {
+        "encoder_checkpoint_sha256": null,
+        "epochs": 3,
+        "format": "native",
+        "kind": "encoder",
+        "path": "/content/drive/MyDrive/ĐATN/data/processed/tme_adapter_full_experiment/FashionIQ/conventional_retrieval_adapter_full_v1/final/seed_44/encoder/final.pt",
+        "phase": "final",
+        "seed": 44,
+        "sha256": "4d0dd01483f5c76e2250a5b03e0c814e05502318fc9fbf28ef286318ae4ccb96",
+        "signature": "7c3a5dc28224f5dbf2cfeb3a0e373f8d3a3f2d0d5c5e5b880c5e2b2b7483955d",
+        "config_binding": {
+          "path": "/content/drive/MyDrive/ĐATN/data/processed/tme_adapter_full_experiment/FashionIQ/conventional_retrieval_adapter_full_v1/final/seed_44/encoder/training_binding.json",
+          "signature": "7c3a5dc28224f5dbf2cfeb3a0e373f8d3a3f2d0d5c5e5b880c5e2b2b7483955d",
+          "verification": "Path follows inspected source schema; signature bound inside pinned checkpoint. Strict state loading only seed42 in this demo task; other-seed binaries and completion/provenance/benchmark receipts hashed/read. Separate config JSON not independently re-downloaded."
+        }
+      },
+      "recipe": {
+        "alpha": 1.0,
+        "architecture": "pilot ResidualMRCore/ModifierGuidedRefinement unchanged",
+        "caption_policy": "clip4cir-strip-dot-question-comma-space-capitalize-first-and-v1",
+        "hidden": 256,
+        "hp": {
+          "batch_size": 32,
+          "checkpoint_every_steps": 64,
+          "gradient_clip": 1.0,
+          "learning_rate": 0.0001,
+          "retrieval_temperature": 0.07,
+          "weight_decay": 0.01
+        },
+        "loss": "pilot symmetric multi-positive InfoNCE by target image ID",
+        "model_definition_sha256": "6f91b9db044a476182267d3055e74dda9d0eb20fe48c514fb53acb427f30d668",
+        "optimizer": {
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "name": "AdamW"
+        },
+        "precision": "float32",
+        "query": "unit(text_embedding + unit(reference_pool + mean(MR(V,guidance)-V)))",
+        "reference_policy": "retain in gallery (FashionIQ)",
+        "runner_definition_sha256": "001f14211d046d048b33d2977279918c5d3f71ad942eb998118b2203eaccebe3",
+        "scaler": null,
+        "scheduler": null,
+        "seed_scope": [
+          42,
+          43,
+          44
+        ],
+        "trainable_parameters": 262913
+      },
+      "seed": 44,
+      "source_final_lock": "44489b7638dbb8c05c78e49840c4153115b8753305dde4be32a641f26ae00fc4",
+      "training_data": {
+        "gallery_sha256": null,
+        "phase": "final",
+        "train_sha256": "539c53d61e9b3d01bf010d089ffa16cef2cd437229feee4a475884586188fd11",
+        "validation_sha256": null
+      },
+      "verification": "direct binary SHA and receipts; strict state loading seed42 only in this demo task"
+    }
+  ],
+  "verification": "checkpoint byte hashes and strict state loading seed42; metadata/binary hashes and benchmark receipts other seeds; no training in this demo task",
+  "local_delivery": {
+    "notebook": "/Users/tuankhong/Downloads/taskb_demo.ipynb",
+    "sha256": "630d7b932fede24c6203096414dad7c5f50414c1a9ecf753d47f9cf029324a5f",
+    "Colab_url": "https://colab.research.google.com/drive/1WegdJdz7YhCHzrcvYh7vNZchwZLMlj_L",
+    "source_manifest_sha256": "c780ede6d134e6d3c9379055f83fd53b80d20645fca9c2c601849f89367954e1",
+    "source_manifest_url": "https://drive.google.com/file/d/1GhBt_WIHiC_xZPhoMZoI-Wdf-BBFMPKd/view",
+    "test_report": "taskb_demo_test_report.json",
+    "README": "taskb_demo_README.md"
+  },
+  "preparation": {
+    "root": "/content/drive/MyDrive/ĐATN/data/processed/benchmark_preparation/FashionIQ/fashioniq_prep_v1_20261103",
+    "feature_fingerprint": "1e86518f73f1640b6907474749b86e5d175b64c343b4de9f2f2e2e71af926037",
+    "protocol": {
+      "path": "/content/drive/MyDrive/ĐATN/data/processed/benchmark_preparation/FashionIQ/fashioniq_prep_v1_20261103/protocol_config.json",
+      "sha256": "2fa2322dee2ebe9964e4ce63ebf0cd8dabad83392a39e288d0e43334e40faffb"
+    },
+    "metadata": {
+      "path": "/content/drive/MyDrive/ĐATN/data/processed/benchmark_preparation/FashionIQ/fashioniq_prep_v1_20261103/feature_metadata.json",
+      "sha256": "48ee1866dc22f07fa588ea815318ddc9995cfa8734ffd0f2acc88c430f855342"
+    },
+    "manifests": {
+      "official_train_queries.csv": {
+        "path": "/content/drive/MyDrive/ĐATN/data/processed/benchmark_preparation/FashionIQ/fashioniq_prep_v1_20261103/official_train_queries.csv",
+        "sha256": "539c53d61e9b3d01bf010d089ffa16cef2cd437229feee4a475884586188fd11"
+      },
+      "official_val_queries.csv": {
+        "path": "/content/drive/MyDrive/ĐATN/data/processed/benchmark_preparation/FashionIQ/fashioniq_prep_v1_20261103/official_val_queries.csv",
+        "sha256": "79ea1887f7d5cfd85174754833e4fe2bb6bb74c61c5dd49563cb03b58d9b327c"
+      },
+      "official_val_gallery.csv": {
+        "path": "/content/drive/MyDrive/ĐATN/data/processed/benchmark_preparation/FashionIQ/fashioniq_prep_v1_20261103/official_val_gallery.csv",
+        "sha256": "58e274df22b52ed5eb3dbc3428ad2966f56b2fb6202cabc0c194f53e2bb8a3d9"
+      }
+    },
+    "feature_mappings": {
+      "reference": {
+        "index": "/content/drive/MyDrive/ĐATN/data/processed/benchmark_preparation/FashionIQ/fashioniq_prep_v1_20261103/features/1e86518f73f1640b6907474749b86e5d175b64c343b4de9f2f2e2e71af926037/reference/index.json",
+        "ID_to_row": "/content/drive/MyDrive/ĐATN/data/processed/benchmark_preparation/FashionIQ/fashioniq_prep_v1_20261103/features/1e86518f73f1640b6907474749b86e5d175b64c343b4de9f2f2e2e71af926037/reference_id2idx.json"
+      },
+      "target": {
+        "index": "/content/drive/MyDrive/ĐATN/data/processed/benchmark_preparation/FashionIQ/fashioniq_prep_v1_20261103/features/1e86518f73f1640b6907474749b86e5d175b64c343b4de9f2f2e2e71af926037/target/index.json",
+        "ID_to_row": "/content/drive/MyDrive/ĐATN/data/processed/benchmark_preparation/FashionIQ/fashioniq_prep_v1_20261103/features/1e86518f73f1640b6907474749b86e5d175b64c343b4de9f2f2e2e71af926037/target_id2idx.json"
+      }
+    },
+    "verification": "Paths derived from executed notebook CFG and pinned metadata; mapping/index/shard checks actually performed on Colab. Raw mapping arrays were not downloaded to local or put in Git."
+  },
+  "locks": {
+    "encoder_adapter": {
+      "path": "/content/drive/MyDrive/ĐATN/data/processed/tme_adapter_full_experiment/FashionIQ/conventional_retrieval_adapter_full_v1/final_training_lock.json",
+      "fingerprint": "44489b7638dbb8c05c78e49840c4153115b8753305dde4be32a641f26ae00fc4",
+      "encoder_epochs": 3,
+      "adapter_epochs": 9,
+      "verified": "Read and checked on Colab; official_val_metric_used=False"
+    },
+    "MR": {
+      "path": "/content/drive/MyDrive/ĐATN/data/processed/adapter_mr_final/FashionIQ/adapter_mr_final_v1/final_mr_lock.json",
+      "fingerprint": "691cff81906f08e7463e5c7c3821ccea67e98cc056fbb3c4c8b4fd239582c5c7",
+      "epochs": 1,
+      "verified": "Pinned JSON and final completion records read/checked on Colab; selection only development"
+    }
+  }
+}

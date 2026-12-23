@@ -1,0 +1,13 @@
+model_id,model,seed,status,best_epoch,best_development_Mean,epochs_trained,reason,implementation,source_campaign
+xaa_noft,XAA No-FT,42,development_complete,10,71.32321055344936,20,,visfit-taskb-heads-v1.0.0,/content/drive/MyDrive/ĐATN/data/processed/taskb_training/FashionIQ/heads_v1_20261103
+xaa_noft,XAA No-FT,43,development_complete,12,71.51858448584878,22,,visfit-taskb-heads-v1.0.0,/content/drive/MyDrive/ĐATN/data/processed/taskb_training/FashionIQ/heads_v1_20261103
+xaa_noft,XAA No-FT,44,development_complete,12,71.63002067734593,22,,visfit-taskb-heads-v1.0.0,/content/drive/MyDrive/ĐATN/data/processed/taskb_training/FashionIQ/heads_v1_20261103
+xaa_mr,XAA + MR,42,development_complete,8,70.90547605354892,18,,visfit-taskb-heads-v1.1.0-ioopt,/content/drive/MyDrive/ĐATN/data/processed/taskb_training/FashionIQ/heads_v1_20261103_ioopt_v1
+xaa_mr,XAA + MR,43,development_complete,10,71.76886226207559,20,,visfit-taskb-heads-v1.1.0-ioopt,/content/drive/MyDrive/ĐATN/data/processed/taskb_training/FashionIQ/heads_v1_20261103_ioopt_v1
+xaa_mr,XAA + MR,44,development_complete,10,72.35368125619995,20,,visfit-taskb-heads-v1.1.0-ioopt,/content/drive/MyDrive/ĐATN/data/processed/taskb_training/FashionIQ/heads_v1_20261103_ioopt_v1
+xaa_sr,XAA + SR,42,development_complete,8,71.6847384064485,18,,visfit-taskb-heads-v1.1.0-ioopt,/content/drive/MyDrive/ĐATN/data/processed/taskb_training/FashionIQ/heads_v1_20261103_ioopt_v1
+xaa_sr,XAA + SR,43,development_complete,14,71.57339527231376,24,,visfit-taskb-heads-v1.1.0-ioopt,/content/drive/MyDrive/ĐATN/data/processed/taskb_training/FashionIQ/heads_v1_20261103_ioopt_v1
+xaa_sr,XAA + SR,44,development_complete,10,72.24205894997795,20,,visfit-taskb-heads-v1.1.0-ioopt,/content/drive/MyDrive/ĐATN/data/processed/taskb_training/FashionIQ/heads_v1_20261103_ioopt_v1
+xaa_full_dvr,XAA + Full DVR,42,development_complete,8,71.07260707645406,18,,visfit-taskb-heads-v1.1.0-ioopt,/content/drive/MyDrive/ĐATN/data/processed/taskb_training/FashionIQ/heads_v1_20261103_ioopt_v1
+xaa_full_dvr,XAA + Full DVR,43,development_complete,6,71.51821225639908,16,,visfit-taskb-heads-v1.1.0-ioopt,/content/drive/MyDrive/ĐATN/data/processed/taskb_training/FashionIQ/heads_v1_20261103_ioopt_v1
+xaa_full_dvr,XAA + Full DVR,44,development_complete,8,72.38099359207003,18,,visfit-taskb-heads-v1.1.0-ioopt,/content/drive/MyDrive/ĐATN/data/processed/taskb_training/FashionIQ/heads_v1_20261103_ioopt_v1

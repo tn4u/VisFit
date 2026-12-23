@@ -1,0 +1,1 @@
+{"best_sha256":"c682faf5a4b2f684cae9fe14f1d4e5e364dcddd0de4cf8fb69c9e6d119d4741a","criterion":"max validation FITB accuracy, earliest exact tie","run_sha256":"ba3f24ed46027c817d330e0ceeb465d6befaabbbd8f0de3e5a5535d1c419e14d","scope":"full","selected_epoch":10,"selected_validation_fitb":0.5763333333333334}

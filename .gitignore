@@ -43,3 +43,28 @@ wandb/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Web runtime artifacts (install separately; source and instructions remain tracked)
+/data/demo/*
+!/data/demo/.gitkeep
+!/data/demo/README.md
+/indexes/fashioniq/*
+!/indexes/fashioniq/.gitkeep
+!/indexes/fashioniq/README.md
+/models/branch_a/
+/models/branch_b/
+/models/branch_c/
+.env
+.pytest_cache/
+artifacts/
+
+# Runtime bundle distributed separately from Git
+/artifact.zip
+/artifact.zip.partial
+/artifact.zip.sha256
+/artifact_manifest.json
+/ARTIFACT_README.md
+
+# Generated artifacts of the historical In-shop demo
+/indexes/inshop/
+/data/processed/metadata/inshop.csv

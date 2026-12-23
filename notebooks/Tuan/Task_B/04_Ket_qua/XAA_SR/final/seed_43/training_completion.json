@@ -1,0 +1,9 @@
+{
+  "signature": "25ac8359d989e4bedd73fcaeee6ed2fc834d9fb0b6d2c542de2aa227d3965079",
+  "epoch": 8,
+  "outputs": {
+    "last_checkpoint.pt": "b0099d2966a3d91d9d8db0f68481c4e29041c1f5e4cddee25f61804383ff20b9",
+    "final_checkpoint.pt": "b0099d2966a3d91d9d8db0f68481c4e29041c1f5e4cddee25f61804383ff20b9",
+    "training_history.csv": "43f1b6e16fc4124c1c95af2b58db3391949fff99320199ae542b468b2cf5fd82"
+  }
+}

@@ -1,0 +1,4 @@
+seed,encoder_seed,adapter_seed,seed_scope,status,encoder_Dev_Mean,adapter_Dev_Mean,adapter_best_epoch
+42,42,42,full_pipeline,verified_complete,72.6305734380787,74.88558597290542,10
+43,43,43,full_pipeline,verified_complete,71.43339047055386,73.93895995369465,9
+44,44,44,full_pipeline,verified_complete,72.49229019752354,73.32659598029417,9

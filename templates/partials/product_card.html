@@ -1,0 +1,14 @@
+<div class="col-6 col-md-4 col-lg-3">
+  <article class="product-card">
+    <a href="{{ url_for('product_detail', product_id=product.id) }}">
+      <div class="product-image">
+        <img src="{{ url_for('catalog_image', product_id=product.id) }}" alt="{{ product.display_name }}" loading="lazy" decoding="async" width="300" height="400">
+      </div>
+      <div class="product-meta">
+        <span>{% for key in product.categories %}{{ categories[key] }}{% if not loop.last %} · {% endif %}{% endfor %}</span>
+        <span>{{ product.id }}</span>
+      </div>
+      <h3>{{ product.display_name }}</h3>
+    </a>
+  </article>
+</div>

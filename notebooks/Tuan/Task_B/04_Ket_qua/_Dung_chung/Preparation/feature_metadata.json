@@ -1,0 +1,144 @@
+{
+  "fingerprint": "1e86518f73f1640b6907474749b86e5d175b64c343b4de9f2f2e2e71af926037",
+  "contract": {
+    "implementation": "fashioniq-preparation-v1.0.0",
+    "encoder_id": "patrickjohncyh/fashion-clip",
+    "revision": "7e3ba62ce16b379a1ab479346b66f192e76f51b7",
+    "encoder_weight_sha256": "7b2e2766a4372167f9db95876b897dcecfe1ca5963f2bf620b3a8393f3ad6366",
+    "processor": {
+      "_processor_class": null,
+      "do_resize": true,
+      "size": {
+        "shortest_edge": 224
+      },
+      "resample": 3,
+      "do_center_crop": true,
+      "crop_size": {
+        "height": 224,
+        "width": 224
+      },
+      "do_rescale": true,
+      "rescale_factor": 0.00392156862745098,
+      "do_normalize": true,
+      "image_mean": [
+        0.48145466,
+        0.4578275,
+        0.40821073
+      ],
+      "image_std": [
+        0.26862954,
+        0.26130258,
+        0.27577711
+      ],
+      "do_convert_rgb": true,
+      "image_processor_type": "CLIPImageProcessor"
+    },
+    "tokenizer": {
+      "class": "CLIPTokenizer",
+      "vocab_sha256": "f9190aead40a965a09db1ba2e556dccac0eda8423cb4926bcd994722899ec68e",
+      "special_tokens": {
+        "bos_token": "<|startoftext|>",
+        "eos_token": "<|endoftext|>",
+        "unk_token": "<|endoftext|>",
+        "pad_token": "<|endoftext|>"
+      },
+      "max_length": 77
+    },
+    "caption_policy": "clip4cir-strip-dot-question-comma-space-capitalize-first-and-v1",
+    "truncation_policy": "error_if_over_77_preserve_all_source_rows",
+    "dtype": "float32",
+    "attention_backend": "eager",
+    "autocast": false,
+    "tf32": false,
+    "libraries": {
+      "torch": "2.11.0+cu130",
+      "transformers": "4.57.1",
+      "tokenizers": "0.22.1",
+      "huggingface-hub": "0.36.0",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "Pillow": "11.3.0"
+    },
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "cuda": "13.0",
+    "batch_size": 32,
+    "feature_shard_size": 256,
+    "reference": "vision_model.last_hidden_state INCLUDING CLS; no projection or L2",
+    "text": "text_model.last_hidden_state, [77,512], no projection/normalization + binary attention_mask",
+    "target": "visual_projection(vision_model.pooler_output) then L2, [512]",
+    "repeat_acceptance": {
+      "atol": 6.103515625e-05,
+      "rtol": 6.103515625e-05,
+      "predeclared": true,
+      "note": "Repeat same input and execution contract; not a historical feature acceptance threshold."
+    }
+  },
+  "query_order_sha256": "437980898cfe6ee3e60fa6cc7f53091d77ed9881c3dcebdd5b719913a72912bc",
+  "reference_order_sha256": "c733bb5d36cbc48aa86fa9b299cc250610aae97da86fa13dc5103694cb42e02d",
+  "target_order_sha256": "49d4e5746cecf10de33677b16eb91e4fd4f0d9f2d30bb2e3483472931b0c3c9d",
+  "counts": {
+    "text": 24016,
+    "reference": 16787,
+    "target": 32980
+  },
+  "estimated_npy_payload_bytes": 6448047232,
+  "scope": "official train + official val; all required references, official train targets, full official-val galleries",
+  "legacy_arrays_mixed": false,
+  "status": "complete",
+  "mapping_files": {
+    "text": "text_id2idx.json",
+    "mask": "mask_id2idx.json",
+    "reference": "reference_id2idx.json",
+    "target": "target_id2idx.json"
+  },
+  "triplet_mapping": "triplet_key_to_query_ids.json",
+  "sharded_npy_layout": "<kind>/<start>_<stop>.npy + SHA256/ID/fingerprint commit JSON; indices in <kind>/index.json",
+  "feature_views": {
+    "official_train_queries": {
+      "path": "feature_views/official_train_queries.csv",
+      "sha256": "cb89454d83bbc71005898f56d5f00d519befc6ee56f59d2a9e5829595c0f56b0",
+      "rows": 18000,
+      "fingerprint": "1e86518f73f1640b6907474749b86e5d175b64c343b4de9f2f2e2e71af926037"
+    },
+    "official_val_queries": {
+      "path": "feature_views/official_val_queries.csv",
+      "sha256": "2f2ae8a923c7224bd8328caf69a0a75b5586023dc3aac3d8802dbbfee965588e",
+      "rows": 6016,
+      "fingerprint": "1e86518f73f1640b6907474749b86e5d175b64c343b4de9f2f2e2e71af926037"
+    },
+    "official_val_gallery": {
+      "path": "feature_views/official_val_gallery.csv",
+      "sha256": "3182b827b387e07c42c192d3136d036470c60227ad8ffc6da07fda2639a8405a",
+      "rows": 15536,
+      "fingerprint": "1e86518f73f1640b6907474749b86e5d175b64c343b4de9f2f2e2e71af926037"
+    },
+    "development_train": {
+      "path": "feature_views/development_train.csv",
+      "sha256": "6f7a5e6ab8792dd8fd08d6fea8c472a9d9b56b59af38ba146467d797f8a98ff0",
+      "rows": 16204,
+      "fingerprint": "1e86518f73f1640b6907474749b86e5d175b64c343b4de9f2f2e2e71af926037"
+    },
+    "development_val": {
+      "path": "feature_views/development_val.csv",
+      "sha256": "cbd8d7b72fa7fb4e3c38d64f3bb8ceeeba73be946e9918c5a77c856a42217619",
+      "rows": 1796,
+      "fingerprint": "1e86518f73f1640b6907474749b86e5d175b64c343b4de9f2f2e2e71af926037"
+    },
+    "development_gallery": {
+      "path": "feature_views/development_gallery.csv",
+      "sha256": "283199425c5fc88fb8e063ea28be629e611e44513689e97f22ee3d0ec5a33927",
+      "rows": 1796,
+      "fingerprint": "1e86518f73f1640b6907474749b86e5d175b64c343b4de9f2f2e2e71af926037"
+    }
+  },
+  "store_index_sha256": {
+    "text": "fcd5a5eae8c9af651b30aabb049403d4bf539ef3d61318ff9db896e1abc3362a",
+    "mask": "cda8c6db218d714c514b4b1dcd90a32e1e6300db29988176adad1bbe5378674d",
+    "reference": "b0391ce423bb89b335aec95d9b2c752bd146d6e79bb6f4d1319ccd6898e5ad4b",
+    "target": "71a80c213d06a0605451c354386a9d41614d4a8f281e52aaddaa167bc046c1fb"
+  },
+  "feature_audit_sha256": "a4ceb9b4352762891315eb2f3f92d5e351631546292a9a1ac7e22b589693581b",
+  "intended_usage": "new heads initialized from scratch; do not substitute these into unverifiable legacy checkpoints",
+  "historical_reproduction": "unknown; diagnostic only, not an allclose gate for the new consistent pipeline"
+}

@@ -1,0 +1,14 @@
+{
+  "signature": "94c338647765420ee57c58c1622bfba8d3044ecf5750379a7351a3d0e0af542f",
+  "phase": "development",
+  "outputs": {
+    "training_config.json": "942a2b284d57f68ff698ac42535f49763782a8ba581190bd89f39cd92f596092",
+    "training_history.csv": "92f290412cb67c507a034128b2d7e69baf32d4092b324b74349b53e20ecb08e9",
+    "scheduler_policy.json": "bb3b186e549251612db7584c1a9d2ab3908e5460c79a372e6ddee0ffdf71bed9",
+    "best_checkpoint.pt": "bbe5e702830ff453db948ee7a00478240e0208d4fecb5e7a1b3530bf3417f820",
+    "last_checkpoint.pt": "5b9877537c1d1854e715b1160d1fa1ba9d957960f1d8fc48eac3514b80e64c7f",
+    "best_checkpoint_integrity.json": "e00c659c79e21884d987e4563339729e571aa3442d76e930ba10199340cfea83",
+    "development_metrics.json": "198f1793282dd175100bf0b213bcaed215e2c5ad9e1c44a7a97fd0e315c57866",
+    "provenance.json": "23e2d50ad82e40609cf26e503ef605628364e8dd8b1350c7442a71bd6e2a1422"
+  }
+}

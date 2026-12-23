@@ -1,0 +1,1 @@
+"""VisFit demo web application."""

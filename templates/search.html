@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block head %}<script src="{{ url_for('static', path='js/search.js') }}?v=5" defer></script>{% endblock %}
+{% block content %}
+<div class="container">
+  <section class="search-intro">
+    <div><p class="eyebrow"><span></span> KHÁM PHÁ PHONG CÁCH CỦA BẠN</p><h1>Bắt đầu từ một bức ảnh.<br><span>Tìm thấy điều bạn muốn.</span></h1><p class="intro-copy">Tìm trang phục tương tự hoặc mô tả thay đổi bạn mong muốn từ một bức ảnh.</p></div>
+    <div class="intro-art" aria-hidden="true"><img src="{{ url_for('static', path='img/fashion-line.svg') }}" alt=""><span>IMAGE + LANGUAGE</span></div>
+  </section>
+  <section class="search-workspace" aria-label="Tìm kiếm thời trang">
+    <form id="search-form" class="search-panel" novalidate data-mode="{{ mode }}"
+          data-search-url="{{ url_for('search_api') }}" {% if reference %}data-reference-id="{{ reference.id }}"{% endif %}>
+      <div class="panel-heading"><h2>Tìm kiếm của bạn</h2><span class="small-label">VisFit</span></div>
+      {% include 'partials/search_modes.html' %}
+      <p class="mode-help" id="mode-help">{% if mode == 'b' %}Kết hợp ảnh tham chiếu với điều bạn muốn thay đổi.{% else %}Chọn ảnh để tìm trang phục có phong cách tương tự.{% endif %}</p>
+      <label class="field-label" for="image-input">Ảnh tham chiếu <span class="required-mark">*</span></label>
+      <div class="upload-zone" id="drop-zone">
+        <input type="file" id="image-input" accept="image/jpeg,image/png,image/webp" class="file-input" aria-describedby="upload-hint image-error">
+        <label for="image-input" class="upload-prompt" id="upload-prompt" {% if reference %}hidden{% endif %}>
+          <span class="upload-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg></span>
+          <strong>Kéo và thả ảnh vào đây</strong><span>hoặc <span class="upload-link">chọn ảnh từ thiết bị</span></span>
+          <small id="upload-hint">JPG, PNG, WEBP · Tối đa 10 MB</small>
+        </label>
+        <div class="image-preview" id="image-preview" {% if not reference %}hidden{% endif %}>
+          <img id="preview-image" {% if reference %}src="{{ url_for('catalog_image', product_id=reference.id) }}"{% endif %} alt="{{ reference.display_name if reference else 'Ảnh tham chiếu đã chọn' }}">
+          <div class="preview-info"><span id="file-name">{{ reference.display_name if reference else '' }}</span><div class="preview-actions"><button type="button" id="change-image" class="text-button">Đổi ảnh</button><button type="button" id="remove-image" class="text-button danger">Xóa ảnh</button></div></div>
+        </div>
+      </div>
+      <p id="image-error" class="field-error" role="alert" hidden></p>
+      {% for branch, title, examples in [('a', 'Thử với ảnh mẫu', image_examples), ('b', 'Thử với ảnh mẫu', description_examples)] if examples %}
+        <div class="image-examples" data-example-mode="{{ branch }}" role="group" aria-labelledby="image-examples-{{ branch }}-label" {% if mode != branch %}hidden{% endif %}>
+          <span id="image-examples-{{ branch }}-label" class="field-label">{{ title }}</span>
+          <div class="image-example-list">
+            {% for category, (product, sample_description) in examples.items() %}
+              <button type="button" class="image-example" data-reference-id="{{ product.id }}"
+                      data-name="{{ product.display_name }}"
+                      {% if sample_description %}data-description="{{ sample_description }}"{% endif %}
+                      aria-pressed="{{ 'true' if reference and reference.id == product.id and (not sample_description or description == sample_description) else 'false' }}">
+                <img src="{{ url_for('catalog_image', product_id=product.id) }}" alt="" loading="lazy">
+                <span>{{ categories[category] }}</span>
+              </button>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+      <div id="description-group" class="description-group" {% if mode != 'b' %}hidden{% endif %}>
+        <label class="field-label" for="description">Bạn muốn thay đổi điều gì? <span class="required-mark">*</span></label>
+        <textarea id="description" name="description" rows="3" maxlength="{{ max_description }}" placeholder="Ví dụ: Make it black and with long sleeves" aria-describedby="description-hint description-error" {% if mode == 'b' %}required{% endif %}>{{ description }}</textarea>
+        <p id="description-hint" class="field-hint">Mô tả bằng tiếng Anh về màu sắc, kiểu dáng hoặc chi tiết bạn muốn thay đổi.</p>
+        <p id="description-error" class="field-error" role="alert" hidden></p>
+        <span class="field-label">Thử một gợi ý</span>
+        <div class="sample-list"><button type="button" class="sample-button">Make it black</button><button type="button" class="sample-button">With long sleeves</button><button type="button" class="sample-button">More casual and without patterns</button></div>
+      </div>
+      <div class="search-controls"><div class="top-control"><label for="top-k">Số kết quả</label><select id="top-k" name="top_k"><option value="5">Top 5</option><option value="10" selected>Top 10</option><option value="20">Top 20</option></select></div><button type="submit" id="search-button" class="button button-primary"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>Tìm kiếm</button></div>
+
+      <noscript><p class="field-error">Vui lòng bật JavaScript để chọn ảnh và sử dụng giao diện tìm kiếm.</p></noscript>
+    </form>
+    <section class="results-panel" aria-labelledby="results-heading" id="results-panel" aria-busy="false">
+      <div class="panel-heading"><h2 id="results-heading">Kết quả tìm kiếm</h2><span id="result-count" class="small-label" role="status">Chưa có kết quả</span></div>
+      <div id="results-state" class="results-state" data-state="empty" role="status" aria-live="polite" aria-atomic="true">
+        <div class="state-visual" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="12" y="17" width="44" height="50" rx="7"/><path d="m17 53 12-14 10 10 8-7 9 9"/><circle cx="43" cy="31" r="4"/><circle cx="58" cy="25" r="13" fill="var(--panel)"/><path d="m67 35 8 8M53 25h10m-5-5v10"/></svg></div>
+        <h3 id="state-title">Một bức ảnh, nhiều cảm hứng</h3><p id="state-message">Chọn ảnh tham chiếu và chế độ tìm kiếm.<br>Những trang phục phù hợp sẽ xuất hiện tại đây.</p>
+        <span class="state-tag" id="state-tag">Sẵn sàng để khám phá</span>
+      </div>
+      <div id="results-grid" class="row g-3 product-grid" hidden></div>
+      <template id="result-card-template">
+        <div class="col-6 col-lg-4">
+          <article class="product-card">
+            <a data-product-link>
+              <div class="product-image"><img data-product-image loading="lazy" alt=""></div>
+              <div class="product-meta"><span data-product-rank></span><span data-product-id></span></div>
+              <h3 data-product-name></h3>
+              <p class="small-label mb-0" data-product-score></p>
+            </a>
+          </article>
+        </div>
+      </template>
+      <div class="results-footnote"><span aria-hidden="true">✧</span> Tìm kiếm bằng hình ảnh · Hiểu ý tưởng qua ngôn ngữ</div>
+    </section>
+  </section>
+  <section class="how-it-works" aria-label="Cách sử dụng"><div><span class="step-icon" aria-hidden="true">▧</span><div><h3>Chọn ảnh bạn thích</h3><p>Một ảnh trang phục để bắt đầu.</p></div></div><div><span class="step-icon" aria-hidden="true">✧</span><div><h3>Thêm ý tưởng của bạn</h3><p>Giữ phong cách, đổi một chi tiết.</p></div></div><div><span class="step-icon" aria-hidden="true">⌕</span><div><h3>Khám phá trang phục</h3><p>Tìm những lựa chọn phù hợp hơn.</p></div></div></section>
+</div>
+{% endblock %}

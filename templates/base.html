@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="VisFit — Tìm kiếm thời trang bằng hình ảnh và ngôn ngữ tự nhiên.">
+  <title>{% block title %}Tìm kiếm{% endblock %} · VisFit</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', path='img/visfit.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='vendor/bootstrap/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/visfit.css') }}?v=5">
+  <script src="{{ url_for('static', path='js/site.js') }}" defer></script>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Đến nội dung chính</a>
+  <header class="site-header">
+    <nav class="container nav-shell" aria-label="Điều hướng chính">
+      <a class="brand" href="{{ url_for('collection') }}" aria-label="VisFit — Trang chủ"><img src="{{ url_for('static', path='img/visfit.svg') }}" alt="" width="34" height="34">VisFit<span class="brand-dot">.</span></a>
+      <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Mở menu">☰</button>
+      <div class="main-nav" id="main-nav">
+        {% for key, endpoint, label in [('collection','collection','Bộ sưu tập'), ('search','search','Tìm kiếm'), ('about','about','Giới thiệu')] %}
+        <a href="{{ url_for(endpoint) }}" class="nav-item-link {{ 'active' if active_page == key else '' }}" {% if active_page == key %}aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+      </div>
+      <span class="header-note">FASHION RETRIEVAL DEMO</span>
+    </nav>
+  </header>
+  <main id="main">{% block content %}{% endblock %}</main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><a class="brand footer-brand" href="{{ url_for('collection') }}">VisFit<span class="brand-dot">.</span></a><p>Tìm kiếm thời trang bằng hình ảnh<br>và ngôn ngữ tự nhiên.</p></div>
+      <div class="school"><strong>Khoa Công nghệ thông tin, Trường Đại học Tôn Đức Thắng.</strong><p>19 Nguyễn Hữu Thọ, phường Tân Hưng,<br>Thành phố Hồ Chí Minh.</p></div>
+      <a class="github-link" href="https://github.com/tn4u/VisFit" target="_blank" rel="noopener noreferrer">GitHub · tn4u/VisFit</a>
+    </div>
+    <div class="container footer-bottom">VisFit · Đồ án tốt nghiệp <span>Hình ảnh kết nối ý tưởng.</span></div>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

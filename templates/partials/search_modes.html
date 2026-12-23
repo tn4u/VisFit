@@ -1,0 +1,18 @@
+<div class="mode-switch" role="group" aria-label="Chế độ tìm kiếm">
+  {% for branch, label in [('a', 'Tìm ảnh tương tự'), ('b', 'Tìm theo thay đổi'), ('c', 'Gợi ý phối đồ')] %}
+    {% if mode == 'c' or branch == 'c' %}
+      {% set mode_url = url_for('search').include_query_params(mode=branch) %}
+      {% if reference %}{% set mode_url = mode_url.include_query_params(reference_id=reference.id) %}{% endif %}
+      <a class="mode-button {{ 'selected' if mode == branch else '' }}"
+         href="{{ mode_url }}" {% if mode == branch %}aria-current="page"{% endif %}
+         {% if branch == 'c' %}data-outfit-mode-link{% endif %}>
+        <span class="branch-label">{{ branch|upper }}</span><span>{{ label }}</span>
+      </a>
+    {% else %}
+      <button type="button" class="mode-button {{ 'selected' if mode == branch else '' }}"
+              data-mode="{{ branch }}" aria-pressed="{{ 'true' if mode == branch else 'false' }}">
+        <span class="branch-label">{{ branch|upper }}</span><span>{{ label }}</span>
+      </button>
+    {% endif %}
+  {% endfor %}
+</div>

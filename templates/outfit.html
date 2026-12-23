@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% block title %}Gợi ý phối đồ{% endblock %}
+{% block head %}{% if not outfit_error %}<script src="{{ url_for('static', path='js/outfit.js') }}?v=3" defer></script>{% endif %}{% endblock %}
+{% block content %}
+<div class="container">
+  <section class="search-intro">
+    <div>
+      <h1>Gợi ý phối đồ</h1>
+      <p class="intro-copy">Chọn những món bạn đang có để tìm trang phục và phụ kiện phối cùng.</p>
+    </div>
+    <div class="intro-art" aria-hidden="true"><img src="{{ url_for('static', path='img/fashion-line.svg') }}" alt=""></div>
+  </section>
+  <section class="search-workspace" aria-label="Gợi ý món phối cùng">
+    <form id="outfit-form" class="search-panel" data-search-url="{{ url_for('outfit_api') }}" data-max-items="{{ max_items }}">
+      {% include 'partials/search_modes.html' %}
+      {% if outfit_error %}
+        <p class="field-error mt-3" role="alert">{{ outfit_error }}</p>
+      {% else %}
+        <p class="mode-help">{% if fashioniq_reference %}Ảnh từ Bộ sưu tập đã được chọn. Bạn có thể thêm món và chọn danh mục muốn tìm trong Polyvore.{% else %}Chọn tối đa {{ max_items }} món từ kho Polyvore hoặc tải ảnh JPG, PNG, WEBP từ máy, tối đa 10 MB mỗi ảnh.{% endif %}</p>
+        {% if example_ids %}
+          <button type="button" class="button button-secondary outfit-example" id="outfit-example">
+            <span class="outfit-example-images" aria-hidden="true">
+              {% for item_id in example_ids %}<img src="{{ outfit_items[item_id].image_url }}" alt="">{% endfor %}
+            </span>
+            <span>Dùng bộ mẫu · Tìm {{ category_names[example_target]|lower }}</span>
+          </button>
+        {% endif %}
+        <div class="outfit-items-heading">
+          <h2 class="field-label mb-0">Món đang có</h2>
+          <button type="button" class="text-button" id="outfit-add">+ Thêm món</button>
+        </div>
+        <div class="outfit-items" id="outfit-items"></div>
+        <p class="field-error" id="outfit-error" role="alert" hidden></p>
+        <div class="outfit-settings">
+          <label><span class="field-label">Danh mục cần tìm</span>
+            <select id="outfit-target">
+              <option value="all" selected>Tất cả danh mục ({{ category_counts.values()|sum }} món)</option>
+              {% for key, category in target_categories.items() %}<option value="{{ key }}">{{ category }} ({{ category_counts.get(key, 0) }} món)</option>{% endfor %}
+            </select>
+          </label>
+          <label><span class="field-label">Phương pháp</span>
+            <select id="outfit-model">
+              {% for key, model in outfit_models.items() %}<option value="{{ key }}" {% if key == default_model %}selected{% endif %}>{{ model }}</option>{% endfor %}
+            </select>
+          </label>
+        </div>
+        <div class="search-controls">
+          <div class="top-control"><label for="outfit-top-k">Số kết quả</label><select id="outfit-top-k"><option value="5">Top 5</option><option value="10">Top 10</option><option value="20">Top 20</option></select></div>
+          <button type="submit" class="button button-primary" id="outfit-submit">Tìm món phối cùng</button>
+        </div>
+        <noscript><p class="field-error">Vui lòng bật JavaScript để sử dụng gợi ý phối đồ.</p></noscript>
+      {% endif %}
+    </form>
+    <section class="results-panel" aria-labelledby="outfit-results-title" id="outfit-results" aria-busy="false">
+      <div class="panel-heading"><h2 id="outfit-results-title">Món phối cùng</h2><span class="small-label" id="outfit-count" role="status">Chưa có kết quả</span></div>
+      <div class="results-state" id="outfit-state" data-state="empty" role="status" aria-live="polite">
+        <h3 id="outfit-state-title">{{ 'Kho Polyvore chưa sẵn sàng' if outfit_error else 'Hoàn thiện bộ đồ của bạn' }}</h3>
+        <p id="outfit-state-message">{{ 'Gợi ý sẽ xuất hiện khi dữ liệu Branch C được cài.' if outfit_error else 'Chọn món đang có và danh mục bạn muốn phối cùng.' }}</p>
+      </div>
+      <div class="row g-3 product-grid" id="outfit-grid" hidden></div>
+    </section>
+  </section>
+</div>
+{% if not outfit_error %}
+  <script type="application/json" id="outfit-data">{{ {'items': outfit_items, 'example': example_ids, 'target': example_target, 'categories': category_names, 'fashioniq': fashioniq_reference}|tojson }}</script>
+  <template id="outfit-item-template">
+    <fieldset class="outfit-item" data-outfit-item>
+      <legend data-item-title></legend>
+      <div class="outfit-item-body">
+        <div class="outfit-preview"><img data-preview alt="" hidden></div>
+        <div class="outfit-fields">
+          <select aria-label="Nguồn ảnh" data-source>
+            <option value="catalog">Chọn từ kho Polyvore</option>
+            {% if fashioniq_reference %}<option value="fashioniq">Ảnh từ Bộ sưu tập FashionIQ</option>{% endif %}
+            <option value="upload">Tải ảnh từ máy</option>
+          </select>
+          <div data-catalog-fields>
+            {% if outfit_items|length > 100 %}
+              <input type="search" class="form-control form-control-sm mb-1" aria-label="Lọc món Polyvore theo tên, danh mục hoặc ID"
+                     placeholder="Nhập tên, danh mục hoặc ID" autocomplete="off" data-catalog-search>
+            {% endif %}
+            <select aria-label="Món trong kho Polyvore" data-catalog-item>
+              <option value="">Chọn một món</option>
+              {% if outfit_items|length <= 100 %}
+                {% for key, category in category_names.items() %}
+                  <optgroup label="{{ category }}">
+                    {% for item_id, item in outfit_items.items() if item.category == key %}<option value="{{ item_id }}">{{ item.label }}</option>{% endfor %}
+                  </optgroup>
+                {% endfor %}
+              {% endif %}
+            </select>
+          </div>
+          {% if fashioniq_reference %}
+            <div data-fashioniq-fields hidden>
+              <small class="d-block mb-1">{{ fashioniq_reference.label }}</small>
+              <select aria-label="Danh mục ảnh FashionIQ" data-fashioniq-category>
+                {% for key in fashioniq_reference.categories %}<option value="{{ key }}">{{ category_names[key] }}</option>{% endfor %}
+              </select>
+            </div>
+          {% endif %}
+          <div class="outfit-upload" data-upload-fields hidden>
+            <input aria-label="Ảnh món tải lên" data-file type="file" accept="image/jpeg,image/png,image/webp">
+            <select aria-label="Danh mục món tải lên" data-upload-category>
+              <option value="">Chọn danh mục của món</option>
+              {% for key, category in category_names.items() %}<option value="{{ key }}">{{ category }}</option>{% endfor %}
+            </select>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="text-button danger" data-remove>Xóa món</button>
+    </fieldset>
+  </template>
+  <template id="outfit-card-template">
+    <div class="col-6 col-lg-4">
+      <article class="product-card">
+        <div class="product-image"><img data-image loading="lazy" alt=""></div>
+        <div class="product-meta"><span data-rank></span><span data-category></span></div>
+        <h3 data-name></h3>
+        <p class="small-label mb-0" data-score></p>
+      </article>
+    </div>
+  </template>
+{% endif %}
+{% endblock %}

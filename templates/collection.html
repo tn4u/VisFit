@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Bộ sưu tập{% endblock %}
+{% block content %}
+<div class="container page-content">
+  <header class="page-intro"><p class="eyebrow">FASHIONIQ COLLECTION</p><h1>Kho cảm hứng thời trang.</h1><p>Khám phá trang phục và chọn một bức ảnh để bắt đầu tìm kiếm.</p></header>
+  <section class="collection-panel" aria-label="Bộ sưu tập FashionIQ">
+    <div class="collection-toolbar">
+      <nav class="filter-list" aria-label="Lọc loại trang phục">
+        {% for key, label in categories.items() %}
+          <a href="{{ url_for('collection').include_query_params(category=key) }}" class="filter-chip {{ 'selected' if category == key else '' }}" {% if category == key %}aria-current="true"{% endif %}>{{ label }}</a>
+        {% endfor %}
+      </nav>
+      <span class="small-label">{{ '{:,}'.format(catalog.total).replace(',', '.') }} trang phục</span>
+    </div>
+    {% if catalog.items %}
+      <div class="row g-3 product-grid">
+        {% for product in catalog.items %}{% include 'partials/product_card.html' %}{% endfor %}
+      </div>
+    {% else %}
+      <div class="collection-empty">
+        {% if not catalog.ready %}
+          <h2>Bộ sưu tập đang chờ nhập dữ liệu FashionIQ</h2>
+          <p>Chạy <code>scripts/prepare_catalog.py</code> theo hướng dẫn trong README để chuẩn bị ảnh và catalog.</p>
+        {% else %}
+          <h2>Chưa có trang phục trong nhóm này</h2>
+          <a href="{{ url_for('collection') }}" class="button button-secondary">Xem tất cả</a>
+        {% endif %}
+      </div>
+    {% endif %}
+    <nav class="pagination-bar" aria-label="Phân trang bộ sưu tập">
+      <span>{{ 'Trang ' ~ catalog.page ~ ' / ' ~ catalog.total_pages if catalog.total_pages else 'Chưa có trang dữ liệu' }}</span>
+      <div>
+        {% if catalog.page > 1 %}
+          <a class="page-button" rel="prev" href="{{ url_for('collection').include_query_params(category=category, page=catalog.page - 1) }}">Trước</a>
+        {% else %}
+          <button class="page-button" disabled>Trước</button>
+        {% endif %}
+        {% if catalog.page < catalog.total_pages %}
+          <a class="page-button" rel="next" href="{{ url_for('collection').include_query_params(category=category, page=catalog.page + 1) }}">Sau</a>
+        {% else %}
+          <button class="page-button" disabled>Sau</button>
+        {% endif %}
+      </div>
+    </nav>
+  </section>
+</div>
+{% endblock %}

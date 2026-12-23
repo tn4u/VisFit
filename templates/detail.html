@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.display_name }}{% endblock %}
+{% block content %}
+<div class="container page-content">
+  <nav class="breadcrumbs" aria-label="Đường dẫn"><a href="{{ url_for('collection') }}">Bộ sưu tập</a><span>/</span><span>{{ product.display_name }}</span></nav>
+  <article class="row g-5 detail-layout">
+    <div class="col-md-6">
+      <div class="detail-image"><img src="{{ url_for('catalog_image', product_id=product.id) }}" alt="{{ product.display_name }}"></div>
+    </div>
+    <div class="col-md-6 detail-copy">
+      <h1>{{ product.display_name }}</h1>
+      <dl class="product-facts">
+        <div><dt>ID</dt><dd>{{ product.id }}</dd></div>
+        <div><dt>Phân loại</dt><dd>{% for category in product.categories %}{{ categories[category] }}{% if not loop.last %} · {% endif %}{% endfor %}</dd></div>
+        <div><dt>Nguồn dữ liệu</dt><dd>{{ product.source }}</dd></div>
+      </dl>
+      <div class="detail-actions">
+        <a href="{{ url_for('search').include_query_params(mode='a', reference_id=product.id) }}" class="button button-primary">Tìm ảnh tương tự</a>
+        <a href="{{ url_for('search').include_query_params(mode='b', reference_id=product.id) }}" class="button button-secondary">Dùng ảnh này để mô tả thay đổi</a>
+        <a href="{{ url_for('search').include_query_params(mode='c', reference_id=product.id) }}" class="button button-secondary">Dùng ảnh này để phối đồ</a>
+      </div>
+    </div>
+  </article>
+</div>
+{% endblock %}

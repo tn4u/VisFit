@@ -31,7 +31,7 @@ Mở **http://127.0.0.1:8000**. Máy NVIDIA có thể dùng bộ PyTorch CUDA 12
 | `models/branch_a/`, `branch_b/`, `branch_c/` | Gói model đã chọn |
 | `notebooks/`, các file `src/` khác | Mã và notebook nghiên cứu |
 
-`src/models/` là code định nghĩa model nghiên cứu; `models/` là trọng số và cấu hình runtime. `app.py`, `models/a/` và `indexes/inshop/` thuộc demo Streamlit A cũ, được giữ riêng; web FastAPI khởi động qua `run.py`.
+`src/models/` là code định nghĩa model nghiên cứu; `models/` là trọng số và cấu hình runtime. Web FastAPI khởi động qua `run.py`. `models/a/` và `indexes/inshop/` là artifact lịch sử của demo A cũ.
 
 A dùng vision Fashion-CLIP fine-tuned In-shop. B dùng vision pretrained, text Partial FT và Residual Adapter EOS bản official-train; không nối thêm XAA/DVR. C dùng Fashion-CLIP frozen và các bộ chấm Category Subspace, CSA-Net hoặc cosine. Mỗi nhánh giữ đúng model, preprocessing và gallery của mình.
 

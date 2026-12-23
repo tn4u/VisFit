@@ -21,7 +21,7 @@ Expand-Archive -LiteralPath .\artifact.zip -DestinationPath .
 
 `artifact_manifest.json` trong ZIP ghi kích thước và SHA-256 của từng file; công cụ kiểm tra không cần các thư viện suy luận. Có thể dùng Python hệ thống để chạy `python scripts/verify_artifacts.py` trước khi tạo `.venv`. Dừng server trước khi cài gói; nếu đã có artifact cũ, sao lưu các thư mục tương ứng trước khi thay thế. Lệnh trên dành cho clone chưa cài artifact.
 
-Không đóng gói `.venv`, thư viện Python, cache, log, poster hoặc dữ liệu huấn luyện. Gói này phục vụ `run.py` FastAPI; không chứa toàn bộ dữ liệu thực nghiệm hay gallery In-shop của `app.py` Streamlit cũ. Máy khác vẫn cần cài dependency và PyTorch CPU/CUDA phù hợp theo README. File ZIP và dữ liệu giải nén được Git bỏ qua.
+Không đóng gói `.venv`, thư viện Python, cache, log, poster hoặc dữ liệu huấn luyện. Gói này phục vụ `run.py` FastAPI; không chứa toàn bộ dữ liệu thực nghiệm hay gallery In-shop lịch sử. Máy khác vẫn cần cài dependency và PyTorch CPU/CUDA phù hợp theo README. File ZIP và dữ liệu giải nén được Git bỏ qua.
 
 ## Thư mục runtime
 

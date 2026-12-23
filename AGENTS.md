@@ -2,7 +2,7 @@
 
 ## Mục tiêu và phạm vi
 
-- Các hướng dẫn ứng dụng web áp dụng cho src/visfit/, scripts/, templates/, static/ và run.py. Giữ nguyên mã nghiên cứu, notebook và app.py Streamlit cũ nếu không có yêu cầu riêng.
+- Các hướng dẫn ứng dụng web áp dụng cho src/visfit/, scripts/, templates/, static/ và run.py. Giữ nguyên mã nghiên cứu và notebook nếu không có yêu cầu riêng. Web hiện tại khởi động qua run.py.
 
 - Xây dựng demo tìm kiếm thời trang bằng ảnh và ảnh kết hợp mô tả thay đổi.
 - Dùng FastAPI, Jinja2, HTML/CSS/JavaScript, Bootstrap và SQLite. Giao diện tiếng Việt, asset giao diện phục vụ tại local.

@@ -1,0 +1,562 @@
+{
+  "signature": "0965b69e19207e6ba4c5e55e221acbefc8de7541405a5dc5d9d507fe0102d190",
+  "source": "development_val",
+  "selection_metric": "Macro Mean = mean_category((R@10_category + R@50_category)/2), percent",
+  "seed": 44,
+  "model": "xaa_sr",
+  "phase": "development",
+  "best_epoch": 10,
+  "best_Mean": 72.24205894997795,
+  "epochs_trained": 20,
+  "termination_reason": "early_stopping",
+  "per_epoch": [
+    {
+      "epoch": 2,
+      "metrics": {
+        "protocol": "development-internal-per-category-v1",
+        "unit": "percent",
+        "query_role": "development_val",
+        "gallery_role": "development_gallery",
+        "per_category": {
+          "dress": {
+            "R@1": 12.54180602006689,
+            "R@5": 31.77257525083612,
+            "R@10": 43.47826086956522,
+            "R@50": 71.23745819397993
+          },
+          "shirt": {
+            "R@1": 17.529215358931552,
+            "R@5": 38.898163606010016,
+            "R@10": 47.91318864774624,
+            "R@50": 73.62270450751252
+          },
+          "toptee": {
+            "R@1": 15.692821368948248,
+            "R@5": 35.89315525876461,
+            "R@10": 46.57762938230384,
+            "R@50": 78.63105175292154
+          }
+        },
+        "overall": {
+          "R@1": 15.254614249315564,
+          "R@5": 35.52129803853691,
+          "R@10": 45.98969296653843,
+          "R@50": 74.49707148480466
+        },
+        "Mean": 60.243382225671546,
+        "n_query": 1796,
+        "query_counts": {
+          "dress": 598,
+          "shirt": 599,
+          "toptee": 599
+        },
+        "gallery_counts": {
+          "dress": 598,
+          "shirt": 599,
+          "toptee": 599
+        },
+        "search": "exact cosine numpy FP32 matmul, reference retained",
+        "tie_break": "score desc, original gallery_index asc for exact FP32 equality"
+      }
+    },
+    {
+      "epoch": 4,
+      "metrics": {
+        "protocol": "development-internal-per-category-v1",
+        "unit": "percent",
+        "query_role": "development_val",
+        "gallery_role": "development_gallery",
+        "per_category": {
+          "dress": {
+            "R@1": 18.561872909698995,
+            "R@5": 37.45819397993311,
+            "R@10": 50.668896321070235,
+            "R@50": 77.59197324414716
+          },
+          "shirt": {
+            "R@1": 25.542570951585976,
+            "R@5": 49.08180300500835,
+            "R@10": 59.432387312186975,
+            "R@50": 80.63439065108514
+          },
+          "toptee": {
+            "R@1": 21.702838063439064,
+            "R@5": 46.57762938230384,
+            "R@10": 59.432387312186975,
+            "R@50": 85.64273789649415
+          }
+        },
+        "overall": {
+          "R@1": 21.935760641574678,
+          "R@5": 44.3725421224151,
+          "R@10": 56.5112236484814,
+          "R@50": 81.28970059724215
+        },
+        "Mean": 68.90046212286177,
+        "n_query": 1796,
+        "query_counts": {
+          "dress": 598,
+          "shirt": 599,
+          "toptee": 599
+        },
+        "gallery_counts": {
+          "dress": 598,
+          "shirt": 599,
+          "toptee": 599
+        },
+        "search": "exact cosine numpy FP32 matmul, reference retained",
+        "tie_break": "score desc, original gallery_index asc for exact FP32 equality"
+      }
+    },
+    {
+      "epoch": 6,
+      "metrics": {
+        "protocol": "development-internal-per-category-v1",
+        "unit": "percent",
+        "query_role": "development_val",
+        "gallery_role": "development_gallery",
+        "per_category": {
+          "dress": {
+            "R@1": 19.899665551839465,
+            "R@5": 43.64548494983278,
+            "R@10": 54.347826086956516,
+            "R@50": 80.43478260869566
+          },
+          "shirt": {
+            "R@1": 26.54424040066778,
+            "R@5": 53.08848080133556,
+            "R@10": 63.939899833055094,
+            "R@50": 83.47245409015025
+          },
+          "toptee": {
+            "R@1": 23.03839732888147,
+            "R@5": 50.75125208681135,
+            "R@10": 61.26878130217028,
+            "R@50": 85.97662771285476
+          }
+        },
+        "overall": {
+          "R@1": 23.160767760462903,
+          "R@5": 49.16173927932656,
+          "R@10": 59.85216907406063,
+          "R@50": 83.2946214705669
+        },
+        "Mean": 71.57339527231376,
+        "n_query": 1796,
+        "query_counts": {
+          "dress": 598,
+          "shirt": 599,
+          "toptee": 599
+        },
+        "gallery_counts": {
+          "dress": 598,
+          "shirt": 599,
+          "toptee": 599
+        },
+        "search": "exact cosine numpy FP32 matmul, reference retained",
+        "tie_break": "score desc, original gallery_index asc for exact FP32 equality"
+      }
+    },
+    {
+      "epoch": 8,
+      "metrics": {
+        "protocol": "development-internal-per-category-v1",
+        "unit": "percent",
+        "query_role": "development_val",
+        "gallery_role": "development_gallery",
+        "per_category": {
+          "dress": {
+            "R@1": 19.230769230769234,
+            "R@5": 42.642140468227424,
+            "R@10": 54.0133779264214,
+            "R@50": 82.44147157190636
+          },
+          "shirt": {
+            "R@1": 26.71118530884808,
+            "R@5": 54.42404006677797,
+            "R@10": 63.10517529215359,
+            "R@50": 82.97161936560936
+          },
+          "toptee": {
+            "R@1": 25.041736227045075,
+            "R@5": 52.25375626043406,
+            "R@10": 62.604340567612695,
+            "R@50": 86.97829716193655
+          }
+        },
+        "overall": {
+          "R@1": 23.66123025555413,
+          "R@5": 49.77331226514648,
+          "R@10": 59.90763126206256,
+          "R@50": 84.13046269981743
+        },
+        "Mean": 72.01904698093999,
+        "n_query": 1796,
+        "query_counts": {
+          "dress": 598,
+          "shirt": 599,
+          "toptee": 599
+        },
+        "gallery_counts": {
+          "dress": 598,
+          "shirt": 599,
+          "toptee": 599
+        },
+        "search": "exact cosine numpy FP32 matmul, reference retained",
+        "tie_break": "score desc, original gallery_index asc for exact FP32 equality"
+      }
+    },
+    {
+      "epoch": 10,
+      "metrics": {
+        "protocol": "development-internal-per-category-v1",
+        "unit": "percent",
+        "query_role": "development_val",
+        "gallery_role": "development_gallery",
+        "per_category": {
+          "dress": {
+            "R@1": 19.899665551839465,
+            "R@5": 43.31103678929766,
+            "R@10": 55.852842809364546,
+            "R@50": 82.10702341137124
+          },
+          "shirt": {
+            "R@1": 27.378964941569283,
+            "R@5": 54.257095158597664,
+            "R@10": 63.60601001669449,
+            "R@50": 83.13856427378965
+          },
+          "toptee": {
+            "R@1": 26.37729549248748,
+            "R@5": 52.42070116861436,
+            "R@10": 62.43739565943238,
+            "R@50": 86.31051752921536
+          }
+        },
+        "overall": {
+          "R@1": 24.55197532863208,
+          "R@5": 49.996277705503225,
+          "R@10": 60.63208282849714,
+          "R@50": 83.85203507145876
+        },
+        "Mean": 72.24205894997795,
+        "n_query": 1796,
+        "query_counts": {
+          "dress": 598,
+          "shirt": 599,
+          "toptee": 599
+        },
+        "gallery_counts": {
+          "dress": 598,
+          "shirt": 599,
+          "toptee": 599
+        },
+        "search": "exact cosine numpy FP32 matmul, reference retained",
+        "tie_break": "score desc, original gallery_index asc for exact FP32 equality"
+      }
+    },
+    {
+      "epoch": 12,
+      "metrics": {
+        "protocol": "development-internal-per-category-v1",
+        "unit": "percent",
+        "query_role": "development_val",
+        "gallery_role": "development_gallery",
+        "per_category": {
+          "dress": {
+            "R@1": 20.066889632107024,
+            "R@5": 43.31103678929766,
+            "R@10": 53.67892976588629,
+            "R@50": 80.2675585284281
+          },
+          "shirt": {
+            "R@1": 27.545909849749584,
+            "R@5": 54.42404006677797,
+            "R@10": 63.77295492487479,
+            "R@50": 84.64106844741235
+          },
+          "toptee": {
+            "R@1": 23.87312186978297,
+            "R@5": 49.91652754590985,
+            "R@10": 61.602671118530886,
+            "R@50": 86.31051752921536
+          }
+        },
+        "overall": {
+          "R@1": 23.828640450546526,
+          "R@5": 49.21720146732849,
+          "R@10": 59.684851936430654,
+          "R@50": 83.7397148350186
+        },
+        "Mean": 71.71228338572463,
+        "n_query": 1796,
+        "query_counts": {
+          "dress": 598,
+          "shirt": 599,
+          "toptee": 599
+        },
+        "gallery_counts": {
+          "dress": 598,
+          "shirt": 599,
+          "toptee": 599
+        },
+        "search": "exact cosine numpy FP32 matmul, reference retained",
+        "tie_break": "score desc, original gallery_index asc for exact FP32 equality"
+      }
+    },
+    {
+      "epoch": 14,
+      "metrics": {
+        "protocol": "development-internal-per-category-v1",
+        "unit": "percent",
+        "query_role": "development_val",
+        "gallery_role": "development_gallery",
+        "per_category": {
+          "dress": {
+            "R@1": 21.237458193979933,
+            "R@5": 43.31103678929766,
+            "R@10": 53.84615384615385,
+            "R@50": 80.76923076923077
+          },
+          "shirt": {
+            "R@1": 28.213689482470784,
+            "R@5": 55.425709515859765,
+            "R@10": 63.939899833055094,
+            "R@50": 83.13856427378965
+          },
+          "toptee": {
+            "R@1": 25.70951585976628,
+            "R@5": 50.08347245409015,
+            "R@10": 63.60601001669449,
+            "R@50": 85.80968280467445
+          }
+        },
+        "overall": {
+          "R@1": 25.053554512072335,
+          "R@5": 49.60673958641586,
+          "R@10": 60.46402123196781,
+          "R@50": 83.23915928256496
+        },
+        "Mean": 71.85159025726638,
+        "n_query": 1796,
+        "query_counts": {
+          "dress": 598,
+          "shirt": 599,
+          "toptee": 599
+        },
+        "gallery_counts": {
+          "dress": 598,
+          "shirt": 599,
+          "toptee": 599
+        },
+        "search": "exact cosine numpy FP32 matmul, reference retained",
+        "tie_break": "score desc, original gallery_index asc for exact FP32 equality"
+      }
+    },
+    {
+      "epoch": 16,
+      "metrics": {
+        "protocol": "development-internal-per-category-v1",
+        "unit": "percent",
+        "query_role": "development_val",
+        "gallery_role": "development_gallery",
+        "per_category": {
+          "dress": {
+            "R@1": 20.735785953177256,
+            "R@5": 42.80936454849498,
+            "R@10": 52.508361204013376,
+            "R@50": 80.2675585284281
+          },
+          "shirt": {
+            "R@1": 28.046744574290482,
+            "R@5": 53.08848080133556,
+            "R@10": 63.77295492487479,
+            "R@50": 82.13689482470785
+          },
+          "toptee": {
+            "R@1": 26.71118530884808,
+            "R@5": 49.91652754590985,
+            "R@10": 62.604340567612695,
+            "R@50": 84.80801335559266
+          }
+        },
+        "overall": {
+          "R@1": 25.16457194543861,
+          "R@5": 48.60479096524679,
+          "R@10": 59.62855223216695,
+          "R@50": 82.4041555695762
+        },
+        "Mean": 71.01635390087158,
+        "n_query": 1796,
+        "query_counts": {
+          "dress": 598,
+          "shirt": 599,
+          "toptee": 599
+        },
+        "gallery_counts": {
+          "dress": 598,
+          "shirt": 599,
+          "toptee": 599
+        },
+        "search": "exact cosine numpy FP32 matmul, reference retained",
+        "tie_break": "score desc, original gallery_index asc for exact FP32 equality"
+      }
+    },
+    {
+      "epoch": 18,
+      "metrics": {
+        "protocol": "development-internal-per-category-v1",
+        "unit": "percent",
+        "query_role": "development_val",
+        "gallery_role": "development_gallery",
+        "per_category": {
+          "dress": {
+            "R@1": 18.394648829431436,
+            "R@5": 42.97658862876254,
+            "R@10": 53.51170568561873,
+            "R@50": 80.43478260869566
+          },
+          "shirt": {
+            "R@1": 27.212020033388985,
+            "R@5": 53.756260434056756,
+            "R@10": 63.43906510851419,
+            "R@50": 82.13689482470785
+          },
+          "toptee": {
+            "R@1": 25.208681135225376,
+            "R@5": 52.25375626043406,
+            "R@10": 62.93823038397329,
+            "R@50": 84.97495826377296
+          }
+        },
+        "overall": {
+          "R@1": 23.605116666015267,
+          "R@5": 49.66220177441778,
+          "R@10": 59.96300039270207,
+          "R@50": 82.51554523239217
+        },
+        "Mean": 71.23927281254711,
+        "n_query": 1796,
+        "query_counts": {
+          "dress": 598,
+          "shirt": 599,
+          "toptee": 599
+        },
+        "gallery_counts": {
+          "dress": 598,
+          "shirt": 599,
+          "toptee": 599
+        },
+        "search": "exact cosine numpy FP32 matmul, reference retained",
+        "tie_break": "score desc, original gallery_index asc for exact FP32 equality"
+      }
+    },
+    {
+      "epoch": 20,
+      "metrics": {
+        "protocol": "development-internal-per-category-v1",
+        "unit": "percent",
+        "query_role": "development_val",
+        "gallery_role": "development_gallery",
+        "per_category": {
+          "dress": {
+            "R@1": 20.735785953177256,
+            "R@5": 42.80936454849498,
+            "R@10": 52.17391304347826,
+            "R@50": 78.92976588628763
+          },
+          "shirt": {
+            "R@1": 28.380634390651082,
+            "R@5": 53.255425709515855,
+            "R@10": 62.10350584307178,
+            "R@50": 81.96994991652755
+          },
+          "toptee": {
+            "R@1": 25.041736227045075,
+            "R@5": 51.75292153589316,
+            "R@10": 62.10350584307178,
+            "R@50": 83.80634390651085
+          }
+        },
+        "overall": {
+          "R@1": 24.71938552362447,
+          "R@5": 49.272570597968006,
+          "R@10": 58.79364157654061,
+          "R@50": 81.56868656977535
+        },
+        "Mean": 70.18116407315799,
+        "n_query": 1796,
+        "query_counts": {
+          "dress": 598,
+          "shirt": 599,
+          "toptee": 599
+        },
+        "gallery_counts": {
+          "dress": 598,
+          "shirt": 599,
+          "toptee": 599
+        },
+        "search": "exact cosine numpy FP32 matmul, reference retained",
+        "tie_break": "score desc, original gallery_index asc for exact FP32 equality"
+      }
+    }
+  ],
+  "binding": {
+    "feature_fingerprint": "1e86518f73f1640b6907474749b86e5d175b64c343b4de9f2f2e2e71af926037",
+    "protocol_sha256": "2fa2322dee2ebe9964e4ce63ebf0cd8dabad83392a39e288d0e43334e40faffb",
+    "training_plan_sha256": "e5496feae33ab0e9dc832e29a1a9097b2d7fed6c2683bd9d4314d6e4973bdc21",
+    "feature_metadata_sha256": "48ee1866dc22f07fa588ea815318ddc9995cfa8734ffd0f2acc88c430f855342",
+    "architecture_version": "95c34dd8e3d1e55b8b77214dfae8bdeb9b2305ead8804a8c2a94a9b6a15e59e9",
+    "manifest_hashes": {
+      "official_train_queries": {
+        "canonical": "539c53d61e9b3d01bf010d089ffa16cef2cd437229feee4a475884586188fd11",
+        "feature_view": "cb89454d83bbc71005898f56d5f00d519befc6ee56f59d2a9e5829595c0f56b0"
+      },
+      "official_val_queries": {
+        "canonical": "79ea1887f7d5cfd85174754833e4fe2bb6bb74c61c5dd49563cb03b58d9b327c",
+        "feature_view": "2f2ae8a923c7224bd8328caf69a0a75b5586023dc3aac3d8802dbbfee965588e"
+      },
+      "official_val_gallery": {
+        "canonical": "58e274df22b52ed5eb3dbc3428ad2966f56b2fb6202cabc0c194f53e2bb8a3d9",
+        "feature_view": "3182b827b387e07c42c192d3136d036470c60227ad8ffc6da07fda2639a8405a"
+      },
+      "development_train": {
+        "canonical": "465f758604249e2005cc58c0dfa79edf236081613e908c1e5942fd61abf17086",
+        "feature_view": "6f7a5e6ab8792dd8fd08d6fea8c472a9d9b56b59af38ba146467d797f8a98ff0"
+      },
+      "development_val": {
+        "canonical": "ace52e94935adacfd19aeaea7a99314602954bce9bff43458ceb564fdf05a8b5",
+        "feature_view": "cbd8d7b72fa7fb4e3c38d64f3bb8ceeeba73be946e9918c5a77c856a42217619"
+      },
+      "development_gallery": {
+        "canonical": "83c08f14b606227c1a406b5074163ef70e42eb025144d19e2b1de4f38d234dc5",
+        "feature_view": "283199425c5fc88fb8e063ea28be629e611e44513689e97f22ee3d0ec5a33927"
+      }
+    }
+  },
+  "epoch_budget": 40,
+  "hyperparameters": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.0003,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "train_batch_size": 128,
+    "max_development_epochs": 40,
+    "eval_every_epochs": 2,
+    "patience_evaluations": 5,
+    "gradient_clip_norm": 1.0,
+    "scheduler": "5% linear warmup then cosine decay",
+    "warmup_ratio": 0.05,
+    "drop_last_train": true,
+    "logit_scale_init": "ln(1/0.07)",
+    "logit_scale_clamp": [
+      0.0,
+      4.605170185988092
+    ]
+  },
+  "official_val_used": false
+}

@@ -1,0 +1,645 @@
+{
+  "schema": "visfit.adapter_mr_pilot.seed44.status.v2",
+  "status": "completed_and_verified_on_Colab_T4",
+  "saved_at_utc": "2026-11-18T16:46:31.915344+00:00",
+  "colab_url": "https://colab.research.google.com/drive/1y1wzAkKTIyaaOIXi99T54Y9zKsCG5Qde",
+  "artifact_folder": "https://drive.google.com/drive/folders/1C8bQc5njslAw0zzSMv1tIRcVK0iAtIOl",
+  "artifact_root": "MyDrive/ĐATN/data/processed/adapter_mr_pilot/FashionIQ/adapter_mr_pilot_v1_seed44",
+  "notebook_sha256": "c69d471dbc18ca824f1ec637d19e69fb83d70665c2c7cc3a2adf62dd8201bc71",
+  "training_default": false,
+  "blockers": [],
+  "final_verification": {
+    "frozen_source_weights_unchanged": true,
+    "gallery_rows": 1796,
+    "historical_42_43_readonly_compatibility": [
+      {
+        "checks": {
+          "C": {
+            "initial_sha256_preserved": "c24cad0320bd1f3299b0c578243738c92b961952d0714fd11d696f0dd3da7cc3",
+            "original_implementation_sha256": "888c37db44b4717d61d8b480e31d2aa682f083941063e93bffee28baa809f421",
+            "original_signature": "1ae93f511d6c634d5553b312e5b418b3c10744131555497f74275ce71253b6bb",
+            "resume_across_refactor": "not attempted or permitted",
+            "semantic_compatibility": "read-only compatible recipe/data/source/model schema/ranking"
+          },
+          "D": {
+            "initial_sha256_preserved": "c24cad0320bd1f3299b0c578243738c92b961952d0714fd11d696f0dd3da7cc3",
+            "original_implementation_sha256": "888c37db44b4717d61d8b480e31d2aa682f083941063e93bffee28baa809f421",
+            "original_signature": "07be9460fbf9530335f4937b069e3046705bbe16b5a0d5faba3e272983a54284",
+            "resume_across_refactor": "not attempted or permitted",
+            "semantic_compatibility": "read-only compatible recipe/data/source/model schema/ranking"
+          }
+        },
+        "read_only": true,
+        "seed": 42
+      },
+      {
+        "checks": {
+          "C": {
+            "initial_sha256_preserved": "0c0039d3b59a2d0ce3ae9ea0d05d4455d2d6c45d87fafb4e3134c73d00ba4ae3",
+            "original_implementation_sha256": "c76363948d1cfd11c01d507018f2647a82ccabf3af88e684f49dcfb14075162a",
+            "original_signature": "d054a25fc02ebdc8cb6879b28f707da042b3de55cf5765440e867a425ea46b3e",
+            "resume_across_refactor": "not attempted or permitted",
+            "semantic_compatibility": "read-only compatible recipe/data/source/model schema/ranking"
+          },
+          "D": {
+            "initial_sha256_preserved": "0c0039d3b59a2d0ce3ae9ea0d05d4455d2d6c45d87fafb4e3134c73d00ba4ae3",
+            "original_implementation_sha256": "c76363948d1cfd11c01d507018f2647a82ccabf3af88e684f49dcfb14075162a",
+            "original_signature": "0fdecbf75136b955a4e07b979ef8ad81b595f01e812ac1c8bfc6323b1142cbf7",
+            "resume_across_refactor": "not attempted or permitted",
+            "semantic_compatibility": "read-only compatible recipe/data/source/model schema/ranking"
+          }
+        },
+        "read_only": true,
+        "seed": 43
+      },
+      {
+        "checks": {
+          "C": {
+            "initial_sha256_preserved": "5595917f396cd0931c0036d4ab8315d7ff5c41c3c7f688cf7cb24e8779c9966d",
+            "original_implementation_sha256": "a14c96979f29c29ca76b20855ffeba04e46e8cbb1b585c76227e479574aa9dce",
+            "original_signature": "246db58871cd5086951b7b08c79f1962ebe90355fceb9775d3b1e7a15707a8e8",
+            "resume_across_refactor": "not attempted or permitted",
+            "semantic_compatibility": "read-only compatible recipe/data/source/model schema/ranking"
+          },
+          "D": {
+            "initial_sha256_preserved": "5595917f396cd0931c0036d4ab8315d7ff5c41c3c7f688cf7cb24e8779c9966d",
+            "original_implementation_sha256": "a14c96979f29c29ca76b20855ffeba04e46e8cbb1b585c76227e479574aa9dce",
+            "original_signature": "453d12cde60d77315a4c415d6aae54a06e5a09f87c8f04a10c6c2d2e19165df4",
+            "resume_across_refactor": "not attempted or permitted",
+            "semantic_compatibility": "read-only compatible recipe/data/source/model schema/ranking"
+          }
+        },
+        "read_only": false,
+        "seed": 44
+      }
+    ],
+    "passed": true,
+    "phase": "development-pilot",
+    "preflight_attempt": "/content/drive/MyDrive/ĐATN/data/processed/adapter_mr_pilot/FashionIQ/adapter_mr_pilot_v1_seed44/preflight_runs/20261118T161444/cb126b12",
+    "scope": "MR-only incremental training cost; excludes frozen encoder/Adapter training and preflight/cache/evaluation costs",
+    "seed": 44,
+    "seed44": {
+      "C": {
+        "Mean": 72.1860384178015,
+        "best_epoch": 1,
+        "epochs": 3,
+        "receipt_readback": true,
+        "steps": 1521,
+        "training_wall_seconds": 83.61982185400007
+      },
+      "D": {
+        "Mean": 73.52150462588148,
+        "best_epoch": 3,
+        "epochs": 3,
+        "receipt_readback": true,
+        "steps": 1521,
+        "training_wall_seconds": 76.80987010600074
+      }
+    },
+    "source_training_cost_included_in_MR_seconds": false,
+    "three_seed_statistics": {
+      "complete_three_seeds": true,
+      "scope": "development pilot, per-seed best epochs, not final benchmark or significance evidence",
+      "statistics": [
+        {
+          "mean": 74.05038063563141,
+          "measure": "Adapter_Mean",
+          "n": 3,
+          "sample_std": 0.7854446992232761,
+          "scope": "development pilot; best epoch selected separately per seed, not final benchmark"
+        },
+        {
+          "mean": 74.25453297921904,
+          "measure": "Adapter_MR_Mean",
+          "n": 3,
+          "sample_std": 0.7240213701492636,
+          "scope": "development pilot; best epoch selected separately per seed, not final benchmark"
+        },
+        {
+          "mean": 0.20415234358762765,
+          "measure": "D_minus_B_pp",
+          "n": 3,
+          "sample_std": 0.12541789693446254,
+          "scope": "development pilot; best epoch selected separately per seed, not final benchmark"
+        },
+        {
+          "mean": 82.0337307789958,
+          "measure": "additional_training_seconds",
+          "n": 3,
+          "sample_std": 5.896986407458265,
+          "scope": "development pilot; best epoch selected separately per seed, not final benchmark"
+        }
+      ]
+    },
+    "train_rows": 16204,
+    "training_enabled": false,
+    "validation_rows": 1796
+  },
+  "actual_Colab_preflight": {
+    "attempt": "/content/drive/MyDrive/ĐATN/data/processed/adapter_mr_pilot/FashionIQ/adapter_mr_pilot_v1_seed44/preflight_runs/20261118T161444/cb126b12",
+    "cache": "cd460fc65a295dc49373ce5e4b1e14dc3158ddac320c0dc4aab7345767ebb1d5",
+    "config": {
+      "adapter": {
+        "heads": 4,
+        "width": 128
+      },
+      "campaign_id": "adapter_mr_pilot_v1_seed44",
+      "epochs": 3,
+      "eval_batch_size": 32,
+      "export_top_k": 50,
+      "hp": {
+        "batch_size": 32,
+        "checkpoint_every_steps": 64,
+        "gradient_clip": 1.0,
+        "learning_rate": 0.0001,
+        "retrieval_temperature": 0.07,
+        "weight_decay": 0.01
+      },
+      "legacy_adapter_root": "/content/drive/MyDrive/ĐATN/data/processed/tme_adapter_development/FashionIQ/retrieval_only_dev_v1_base42_adapter42_checked_v2_storagefix",
+      "legacy_conventional_root": "/content/drive/MyDrive/ĐATN/data/processed/tme_development/FashionIQ/tme_dev_v1_seed42",
+      "local_root": "/content/visfit_adapter_mr_pilot",
+      "min_drive_free_gib": 4,
+      "min_local_free_gib": 15,
+      "output_root": "/content/drive/MyDrive/ĐATN/data/processed/adapter_mr_pilot/FashionIQ",
+      "preparation_root": "/content/drive/MyDrive/ĐATN/data/processed/benchmark_preparation/FashionIQ/fashioniq_prep_v1_20261103",
+      "seed": 44
+    },
+    "frozen_hashes": {
+      "adapter": "4887a9369b9034076cc0cb811d1d1f5d71e722b21fc0846da4fdca2ba2921748",
+      "base": "7b2e2766a4372167f9db95876b897dcecfe1ca5963f2bf620b3a8393f3ad6366",
+      "encoder": "0832743747747b89857ed111f008b2f54cbd5d326808008810c8c8460188ec04"
+    },
+    "implementation_sha256": "a14c96979f29c29ca76b20855ffeba04e46e8cbb1b585c76227e479574aa9dce",
+    "initial_mr_sha256": "5595917f396cd0931c0036d4ab8315d7ff5c41c3c7f688cf7cb24e8779c9966d",
+    "native_cache_sample_checks": [
+      {
+        "category": "dress",
+        "max_abs": 0.0
+      },
+      {
+        "category": "shirt",
+        "max_abs": 0.0
+      },
+      {
+        "category": "toptee",
+        "max_abs": 0.0
+      }
+    ],
+    "parity": {
+      "C": [
+        {
+          "batch1": {
+            "cache_native_max_abs": 2.9802322387695312e-08,
+            "mr_off_max_abs": 2.9802322387695312e-08
+          },
+          "batch32": {
+            "cache_native_max_abs": 0.0,
+            "mr_off_max_abs": 0.0
+          },
+          "category": "dress"
+        },
+        {
+          "batch1": {
+            "cache_native_max_abs": 4.470348358154297e-08,
+            "mr_off_max_abs": 4.470348358154297e-08
+          },
+          "batch32": {
+            "cache_native_max_abs": 0.0,
+            "mr_off_max_abs": 0.0
+          },
+          "category": "shirt"
+        },
+        {
+          "batch1": {
+            "cache_native_max_abs": 5.960464477539063e-08,
+            "mr_off_max_abs": 5.960464477539063e-08
+          },
+          "batch32": {
+            "cache_native_max_abs": 0.0,
+            "mr_off_max_abs": 0.0
+          },
+          "category": "toptee"
+        }
+      ],
+      "D": [
+        {
+          "batch1": {
+            "cache_native_max_abs": 2.2351741790771484e-08,
+            "mr_off_max_abs": 2.2351741790771484e-08
+          },
+          "batch32": {
+            "cache_native_max_abs": 0.0,
+            "mr_off_max_abs": 0.0
+          },
+          "category": "dress"
+        },
+        {
+          "batch1": {
+            "cache_native_max_abs": 2.9802322387695312e-08,
+            "mr_off_max_abs": 2.9802322387695312e-08
+          },
+          "batch32": {
+            "cache_native_max_abs": 0.0,
+            "mr_off_max_abs": 0.0
+          },
+          "category": "shirt"
+        },
+        {
+          "batch1": {
+            "cache_native_max_abs": 2.9802322387695312e-08,
+            "mr_off_max_abs": 2.9802322387695312e-08
+          },
+          "batch32": {
+            "cache_native_max_abs": 0.0,
+            "mr_off_max_abs": 0.0
+          },
+          "category": "toptee"
+        }
+      ]
+    },
+    "passed": true,
+    "preflight_wall_seconds": 1509.273198827,
+    "ready_for_pilot": true,
+    "reproduction": {
+      "A": {
+        "metric_deviation_pp": {
+          "Mean": 0.0,
+          "dress/1": 0.0,
+          "dress/10": 0.0,
+          "dress/5": 0.0,
+          "dress/50": 0.0,
+          "shirt/1": 0.0,
+          "shirt/10": 0.0,
+          "shirt/5": 0.0,
+          "shirt/50": 0.0,
+          "toptee/1": 0.0,
+          "toptee/10": 0.0,
+          "toptee/5": 0.0,
+          "toptee/50": 0.0
+        },
+        "metric_tolerance_pp": 0.01,
+        "note": "A source audit already had one rank difference with identical metrics; B has no relaxed rerun tolerance",
+        "passed": true,
+        "rank_difference_count": 0
+      },
+      "B": {
+        "metric_deviation_pp": {
+          "Mean": 0.0,
+          "dress/1": 0.0,
+          "dress/10": 0.0,
+          "dress/5": 0.0,
+          "dress/50": 0.0,
+          "shirt/1": 0.0,
+          "shirt/10": 0.0,
+          "shirt/5": 0.0,
+          "shirt/50": 0.0,
+          "toptee/1": 0.0,
+          "toptee/10": 0.0,
+          "toptee/5": 0.0,
+          "toptee/50": 0.0
+        },
+        "metric_tolerance_pp": 1e-10,
+        "note": "A source audit already had one rank difference with identical metrics; B has no relaxed rerun tolerance",
+        "passed": true,
+        "rank_difference_count": 0
+      }
+    },
+    "runtime": {
+      "amp": false,
+      "attention": "eager",
+      "cuda": "13.0",
+      "device": "cuda",
+      "dtype": "float32",
+      "gpu": "Tesla T4",
+      "packages": {
+        "Pillow": "11.3.0",
+        "huggingface-hub": "0.36.0",
+        "numpy": "2.4.6",
+        "pandas": "2.2.3",
+        "tokenizers": "0.22.1",
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.1"
+      },
+      "python": "3.13.16",
+      "tf32": false
+    },
+    "smoke": {
+      "C": {
+        "batch1": true,
+        "evaluator_csv_json_readback": true,
+        "gradient_initial_out_then_hidden": {
+          "mr.out.bias": [
+            0.0036894010845571756,
+            0.004935609642416239,
+            0.03695116564631462
+          ],
+          "mr.out.weight": [
+            1.4259510040283203,
+            2.2748825550079346,
+            3.6599199771881104
+          ],
+          "mr.t_proj.bias": [
+            0.0,
+            3.004224424785207e-08,
+            1.1665427734897094e-07
+          ],
+          "mr.t_proj.weight": [
+            0.0,
+            4.929158603772521e-05,
+            0.0001357962901238352
+          ],
+          "mr.v_proj.bias": [
+            0.0,
+            3.004224780056575e-08,
+            1.1665429155982565e-07
+          ],
+          "mr.v_proj.weight": [
+            0.0,
+            1.4566395520887454e-06,
+            5.795267043140484e-06
+          ]
+        },
+        "interruption_cursor": 2,
+        "optimizer_steps_per_pass": 3,
+        "passed": true,
+        "query_target_independent": true,
+        "resume_exact_model_optimizer_rng_order": true,
+        "scope": "temporary real-data production-runner smoke",
+        "source_model_and_rng_unchanged": true,
+        "teacher_detached": true,
+        "train_rows": 96,
+        "validation_rows": 1796
+      },
+      "D": {
+        "batch1": true,
+        "evaluator_csv_json_readback": true,
+        "gradient_initial_out_then_hidden": {
+          "mr.out.bias": [
+            6.23942196398275e-06,
+            0.0019046959932893515,
+            5.728516771341674e-05
+          ],
+          "mr.out.weight": [
+            0.7369195222854614,
+            1.4086328744888306,
+            1.171900749206543
+          ],
+          "mr.t_proj.bias": [
+            0.0,
+            1.3183951708128916e-08,
+            2.4226398664950466e-08
+          ],
+          "mr.t_proj.weight": [
+            0.0,
+            2.715547088882886e-05,
+            4.821553739020601e-05
+          ],
+          "mr.v_proj.bias": [
+            0.0,
+            1.3183953484485755e-08,
+            2.4226398664950466e-08
+          ],
+          "mr.v_proj.weight": [
+            0.0,
+            9.048392257682281e-07,
+            1.9033979015148361e-06
+          ]
+        },
+        "interruption_cursor": 2,
+        "optimizer_steps_per_pass": 3,
+        "passed": true,
+        "query_target_independent": true,
+        "resume_exact_model_optimizer_rng_order": true,
+        "scope": "temporary real-data production-runner smoke",
+        "source_model_and_rng_unchanged": true,
+        "teacher_detached": true,
+        "train_rows": 96,
+        "validation_rows": 1796
+      },
+      "fixtures": {
+        "duplicate_target_loss": "passed",
+        "macro_mean": "passed",
+        "metrics_are_fixture_only": true,
+        "ranking_ties": "passed"
+      }
+    }
+  },
+  "all_seed_ABCD": [
+    {
+      "seed": "42",
+      "variant": "A",
+      "R@10": "61.020876488685154",
+      "R@50": "84.24027038747225",
+      "Mean": "72.6305734380787",
+      "best_epoch": "",
+      "additional_training_seconds": "0.0",
+      "cost_scope": "no retraining in MR pilot; excludes historical encoder/adapter cost"
+    },
+    {
+      "seed": "42",
+      "variant": "B",
+      "R@10": "63.47107684118644",
+      "R@50": "86.3000951046244",
+      "Mean": "74.88558597290542",
+      "best_epoch": "",
+      "additional_training_seconds": "0.0",
+      "cost_scope": "no retraining in MR pilot; excludes historical encoder/adapter cost"
+    },
+    {
+      "seed": "42",
+      "variant": "C",
+      "R@10": "60.96522818595838",
+      "R@50": "84.35156699292578",
+      "Mean": "72.65839758944207",
+      "best_epoch": "1.0",
+      "additional_training_seconds": "95.51509752799893",
+      "cost_scope": "MR pilot training only; excludes frozen source training and cache/evaluation"
+    },
+    {
+      "seed": "42",
+      "variant": "D",
+      "R@10": "63.58265261872723",
+      "R@50": "86.35574340735116",
+      "Mean": "74.96919801303919",
+      "best_epoch": "3.0",
+      "additional_training_seconds": "80.86308151400453",
+      "cost_scope": "MR pilot training only; excludes frozen source training and cache/evaluation"
+    },
+    {
+      "seed": "43",
+      "variant": "A",
+      "R@10": "59.351706578969406",
+      "R@50": "83.51507436213831",
+      "Mean": "71.43339047055386",
+      "best_epoch": "",
+      "additional_training_seconds": "0.0",
+      "cost_scope": "no retraining in MR pilot; excludes historical encoder/adapter cost"
+    },
+    {
+      "seed": "43",
+      "variant": "B",
+      "R@10": "62.24625583702306",
+      "R@50": "85.63166407036626",
+      "Mean": "73.93895995369465",
+      "best_epoch": "",
+      "additional_training_seconds": "0.0",
+      "cost_scope": "no retraining in MR pilot; excludes historical encoder/adapter cost"
+    },
+    {
+      "seed": "43",
+      "variant": "C",
+      "R@10": "59.74077941124468",
+      "R@50": "83.62646402495426",
+      "Mean": "71.68362171809947",
+      "best_epoch": "2.0",
+      "additional_training_seconds": "85.33800847998737",
+      "cost_scope": "MR pilot training only; excludes frozen source training and cache/evaluation"
+    },
+    {
+      "seed": "43",
+      "variant": "D",
+      "R@10": "62.52440429329446",
+      "R@50": "86.02138830417846",
+      "Mean": "74.27289629873646",
+      "best_epoch": "1.0",
+      "additional_training_seconds": "88.42824071698215",
+      "cost_scope": "MR pilot training only; excludes frozen source training and cache/evaluation"
+    },
+    {
+      "seed": "44",
+      "variant": "A",
+      "R@10": "61.0225515212087",
+      "R@50": "83.9620288738384",
+      "Mean": "72.49229019752354",
+      "best_epoch": "",
+      "additional_training_seconds": "0.0",
+      "cost_scope": "no retraining in MR pilot; excludes historical encoder/adapter cost"
+    },
+    {
+      "seed": "44",
+      "variant": "B",
+      "R@10": "61.96810738075164",
+      "R@50": "84.6850845798367",
+      "Mean": "73.32659598029417",
+      "best_epoch": "",
+      "additional_training_seconds": "0.0",
+      "cost_scope": "no retraining in MR pilot; excludes historical encoder/adapter cost"
+    },
+    {
+      "seed": "44",
+      "variant": "C",
+      "R@10": "60.354306601675404",
+      "R@50": "84.01777023392759",
+      "Mean": "72.1860384178015",
+      "best_epoch": "1.0",
+      "additional_training_seconds": "83.61982185400007",
+      "cost_scope": "MR pilot training only; excludes frozen source training and cache/evaluation"
+    },
+    {
+      "seed": "44",
+      "variant": "D",
+      "R@10": "62.190886706383544",
+      "R@50": "84.85212254537942",
+      "Mean": "73.52150462588148",
+      "best_epoch": "3.0",
+      "additional_training_seconds": "76.80987010600074",
+      "cost_scope": "MR pilot training only; excludes frozen source training and cache/evaluation"
+    }
+  ],
+  "paired_seeds": [
+    {
+      "seed": "42",
+      "Adapter_Mean": "74.88558597290542",
+      "Adapter_MR_Mean": "74.96919801303919",
+      "D_minus_B_pp": "0.08361204013377233",
+      "best_epoch_D": "3",
+      "additional_training_seconds": "80.86308151400453"
+    },
+    {
+      "seed": "43",
+      "Adapter_Mean": "73.93895995369465",
+      "Adapter_MR_Mean": "74.27289629873646",
+      "D_minus_B_pp": "0.33393634504180625",
+      "best_epoch_D": "1",
+      "additional_training_seconds": "88.42824071698215"
+    },
+    {
+      "seed": "44",
+      "Adapter_Mean": "73.32659598029417",
+      "Adapter_MR_Mean": "73.52150462588148",
+      "D_minus_B_pp": "0.19490864558730436",
+      "best_epoch_D": "3",
+      "additional_training_seconds": "76.80987010600074"
+    }
+  ],
+  "three_seed_statistics": {
+    "complete_three_seeds": true,
+    "scope": "development pilot, per-seed best epochs, not final benchmark or significance evidence",
+    "statistics": [
+      {
+        "mean": 74.05038063563141,
+        "measure": "Adapter_Mean",
+        "n": 3,
+        "sample_std": 0.7854446992232761,
+        "scope": "development pilot; best epoch selected separately per seed, not final benchmark"
+      },
+      {
+        "mean": 74.25453297921904,
+        "measure": "Adapter_MR_Mean",
+        "n": 3,
+        "sample_std": 0.7240213701492636,
+        "scope": "development pilot; best epoch selected separately per seed, not final benchmark"
+      },
+      {
+        "mean": 0.20415234358762765,
+        "measure": "D_minus_B_pp",
+        "n": 3,
+        "sample_std": 0.12541789693446254,
+        "scope": "development pilot; best epoch selected separately per seed, not final benchmark"
+      },
+      {
+        "mean": 82.0337307789958,
+        "measure": "additional_training_seconds",
+        "n": 3,
+        "sample_std": 5.896986407458265,
+        "scope": "development pilot; best epoch selected separately per seed, not final benchmark"
+      }
+    ]
+  },
+  "ABCD_statistics": {
+    "scope": "development pilot; independently selected best epoch per seed; sample std ddof=1; not final benchmark",
+    "statistics": [
+      {
+        "mean": 72.18541803538537,
+        "n": 3,
+        "sample_std": 0.6549348497021779,
+        "variant": "A"
+      },
+      {
+        "mean": 74.05038063563141,
+        "n": 3,
+        "sample_std": 0.7854446992232761,
+        "variant": "B"
+      },
+      {
+        "mean": 72.17601924178102,
+        "n": 3,
+        "sample_std": 0.48746516568266574,
+        "variant": "C"
+      },
+      {
+        "mean": 74.25453297921904,
+        "n": 3,
+        "sample_std": 0.7240213701492636,
+        "variant": "D"
+      }
+    ]
+  },
+  "verification_scope": {
+    "actual_Colab": "Real source encoder44 and Adapter44 strict loading, all source shard checks and 18000 token/mask/EOS rows, A/B full validation reproduction, MR-off full validation, temporary real-data forward/backward and exact interrupted resume, main C/D each 16204 train x3 epochs and1796 validation per epoch, best checkpoint/receipt readback, frozen hashes unchanged, 42/43/44 readonly semantic verification and artifact aggregation.",
+    "native_reencoding": "Sample native text reconstruction16 queries/category; not full native feature re-encoding. Max abs0 for these samples.",
+    "local": "Downloaded saved notebook matches core implementation; JSON/nbformat and all code AST passed; original historical42/43 outputs unchanged. Statistics recomputed from downloaded actual artifact CSV.",
+    "historical": "42/43 reused read-only after recipe/data/source/model schema/ranking/receipt checks, not retrained or re-evaluated by current model."
+  },
+  "preservation": "No original Drive artifact mutation, no encoder/Adapter training, no final/official-val run, no local training, no git commit/push."
+}

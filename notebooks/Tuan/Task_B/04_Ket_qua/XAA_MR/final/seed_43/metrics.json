@@ -1,0 +1,46 @@
+{
+  "protocol": "FashionIQ-OfficialVal-v1",
+  "unit": "percent",
+  "query_role": "official_val_queries",
+  "gallery_role": "official_val_gallery",
+  "per_category": {
+    "dress": {
+      "R@1": 5.304908279623203,
+      "R@5": 17.055032226078335,
+      "R@10": 23.40109072880516,
+      "R@50": 47.3475458601884
+    },
+    "shirt": {
+      "R@1": 4.710500490677134,
+      "R@5": 13.24828263002944,
+      "R@10": 19.774288518155053,
+      "R@50": 41.46221786064769
+    },
+    "toptee": {
+      "R@1": 5.4563997960224375,
+      "R@5": 16.9811320754717,
+      "R@10": 24.528301886792452,
+      "R@50": 48.54665986741458
+    }
+  },
+  "overall": {
+    "R@1": 5.157269522107591,
+    "R@5": 15.76148231052649,
+    "R@10": 22.56789371125089,
+    "R@50": 45.78547452941689
+  },
+  "Mean": 34.17668412033389,
+  "n_query": 6016,
+  "query_counts": {
+    "dress": 2017,
+    "shirt": 2038,
+    "toptee": 1961
+  },
+  "gallery_counts": {
+    "dress": 3817,
+    "shirt": 6346,
+    "toptee": 5373
+  },
+  "search": "exact cosine numpy FP32 matmul, reference retained",
+  "tie_break": "score desc, original gallery_index asc for exact FP32 equality"
+}

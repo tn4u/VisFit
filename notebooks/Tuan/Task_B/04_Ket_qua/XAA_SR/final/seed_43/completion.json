@@ -1,0 +1,20 @@
+{
+  "signature": "25ac8359d989e4bedd73fcaeee6ed2fc834d9fb0b6d2c542de2aa227d3965079",
+  "phase": "final",
+  "outputs": {
+    "finalization_timing.json": "5872dbd0846f67531a5ebc07b289a309a2e820eebec41f81e0e79e652ad6b545",
+    "training_config.json": "9eaa854f0d1332072d60cd03b21acb1107172babb26fd95e4016a7bf77c8a6c1",
+    "training_history.csv": "43f1b6e16fc4124c1c95af2b58db3391949fff99320199ae542b468b2cf5fd82",
+    "scheduler_policy.json": "3a377de7883a8407e2d94141fb6d82146eefe5b478d7af20514a4852203e9095",
+    "last_checkpoint.pt": "b0099d2966a3d91d9d8db0f68481c4e29041c1f5e4cddee25f61804383ff20b9",
+    "final_checkpoint.pt": "b0099d2966a3d91d9d8db0f68481c4e29041c1f5e4cddee25f61804383ff20b9",
+    "training_completion.json": "c3b15d673166afb6a6b874a13745869d37247a3e218ef88bc3e1fe700f992375",
+    "metrics.json": "d2b060b8e12b88df311987fbffe24d7841c78ad97a599001d440b98e4e19b4d3",
+    "per_query_results.csv": "9c881c789c99ea25bb9a0806032503a62ae1227935064e2027d05d77cb15f60f",
+    "per_category_metrics.csv": "c4e5518f4258e40f7f59ee340d96e701d9c816f5e0963016eced13d8bccbd6f9",
+    "topk_predictions.jsonl": "14794f367cee57ba8251dcbb2611f4e1285964918735d306e4add66eaa082eff",
+    "provenance.json": "a97dfe8d8789a76391b6cf86d00cd919b1a8c4298005fd6c1a4eb225766d7f43",
+    "timing_history.json": "147725c29ac855b4b518ed320196304a0813c5ae19ec7afc070de8adc2154e3d",
+    "timing_history.csv": "775c8887a6e1befafceb76d12f937529f09b8b94f3319a3102e7fec3da536808"
+  }
+}

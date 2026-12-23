@@ -1,0 +1,168 @@
+{
+  "schema_version": "preparation-data-audit-v1",
+  "counts": {
+    "official_train": {
+      "dress": 5985,
+      "shirt": 5988,
+      "toptee": 6027
+    },
+    "official_val": {
+      "dress": 2017,
+      "shirt": 2038,
+      "toptee": 1961
+    },
+    "official_val_gallery": {
+      "dress": 3817,
+      "shirt": 6346,
+      "toptee": 5373
+    }
+  },
+  "schema_error_count": 0,
+  "both_empty_captions_count": 0,
+  "single_empty_caption_count": 16,
+  "query_or_gallery_errors": [],
+  "caption_warnings": [
+    {
+      "query_id": "dress:train:001039",
+      "official_split": "train",
+      "category": "dress",
+      "source_file": "cap.dress.train.json",
+      "source_row": 1039,
+      "reason": "single_empty_caption"
+    },
+    {
+      "query_id": "toptee:train:000698",
+      "official_split": "train",
+      "category": "toptee",
+      "source_file": "cap.toptee.train.json",
+      "source_row": 698,
+      "reason": "single_empty_caption"
+    },
+    {
+      "query_id": "toptee:train:000939",
+      "official_split": "train",
+      "category": "toptee",
+      "source_file": "cap.toptee.train.json",
+      "source_row": 939,
+      "reason": "single_empty_caption"
+    },
+    {
+      "query_id": "toptee:train:000944",
+      "official_split": "train",
+      "category": "toptee",
+      "source_file": "cap.toptee.train.json",
+      "source_row": 944,
+      "reason": "single_empty_caption"
+    },
+    {
+      "query_id": "toptee:train:001572",
+      "official_split": "train",
+      "category": "toptee",
+      "source_file": "cap.toptee.train.json",
+      "source_row": 1572,
+      "reason": "single_empty_caption"
+    },
+    {
+      "query_id": "toptee:train:001635",
+      "official_split": "train",
+      "category": "toptee",
+      "source_file": "cap.toptee.train.json",
+      "source_row": 1635,
+      "reason": "single_empty_caption"
+    },
+    {
+      "query_id": "toptee:train:003274",
+      "official_split": "train",
+      "category": "toptee",
+      "source_file": "cap.toptee.train.json",
+      "source_row": 3274,
+      "reason": "single_empty_caption"
+    },
+    {
+      "query_id": "toptee:train:003999",
+      "official_split": "train",
+      "category": "toptee",
+      "source_file": "cap.toptee.train.json",
+      "source_row": 3999,
+      "reason": "single_empty_caption"
+    },
+    {
+      "query_id": "toptee:train:004194",
+      "official_split": "train",
+      "category": "toptee",
+      "source_file": "cap.toptee.train.json",
+      "source_row": 4194,
+      "reason": "single_empty_caption"
+    },
+    {
+      "query_id": "toptee:train:004520",
+      "official_split": "train",
+      "category": "toptee",
+      "source_file": "cap.toptee.train.json",
+      "source_row": 4520,
+      "reason": "single_empty_caption"
+    },
+    {
+      "query_id": "toptee:train:004712",
+      "official_split": "train",
+      "category": "toptee",
+      "source_file": "cap.toptee.train.json",
+      "source_row": 4712,
+      "reason": "single_empty_caption"
+    },
+    {
+      "query_id": "toptee:train:005441",
+      "official_split": "train",
+      "category": "toptee",
+      "source_file": "cap.toptee.train.json",
+      "source_row": 5441,
+      "reason": "single_empty_caption"
+    },
+    {
+      "query_id": "toptee:train:005675",
+      "official_split": "train",
+      "category": "toptee",
+      "source_file": "cap.toptee.train.json",
+      "source_row": 5675,
+      "reason": "single_empty_caption"
+    },
+    {
+      "query_id": "shirt:val:001928",
+      "official_split": "val",
+      "category": "shirt",
+      "source_file": "cap.shirt.val.json",
+      "source_row": 1928,
+      "reason": "single_empty_caption"
+    },
+    {
+      "query_id": "toptee:val:000676",
+      "official_split": "val",
+      "category": "toptee",
+      "source_file": "cap.toptee.val.json",
+      "source_row": 676,
+      "reason": "single_empty_caption"
+    },
+    {
+      "query_id": "toptee:val:001076",
+      "official_split": "val",
+      "category": "toptee",
+      "source_file": "cap.toptee.val.json",
+      "source_row": 1076,
+      "reason": "single_empty_caption"
+    }
+  ],
+  "missing_or_corrupt_image_count": 0,
+  "invalid_images": [],
+  "required_image_count": 40151,
+  "audited_required_images": 40151,
+  "required_images_all_decoded": true,
+  "image_content_order_sha256": "7754bd9b1e2952d758e6aa9870848d1324c35e1255cd6fd27d78c01718525d75",
+  "dataset_jpg_count": 74381,
+  "ignored_junk_jpg_count": 0,
+  "audit_scope": "All images required by official train/val references, train targets and complete val galleries; not a claim about unused dataset images.",
+  "duplicate_queries_retained": true,
+  "partial_mode": false,
+  "passed": true,
+  "token_count_max": 37,
+  "would_truncate_count": 0
+}

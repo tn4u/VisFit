@@ -1,0 +1,130 @@
+{
+  "logic_version": "visfit-taskb-heads-v1.1.0-ioopt",
+  "shared_logic_sha256": "17cd718acb556744f5beff29d72a8f21562f25f09aecd34ef745ff760d48896c",
+  "phase": "development",
+  "model": "xaa_sr",
+  "model_spec": {
+    "label": "XAA + SR",
+    "use_mr": false,
+    "use_sr": true
+  },
+  "seed": 42,
+  "preparation": {
+    "feature_fingerprint": "1e86518f73f1640b6907474749b86e5d175b64c343b4de9f2f2e2e71af926037",
+    "protocol_sha256": "2fa2322dee2ebe9964e4ce63ebf0cd8dabad83392a39e288d0e43334e40faffb",
+    "training_plan_sha256": "e5496feae33ab0e9dc832e29a1a9097b2d7fed6c2683bd9d4314d6e4973bdc21",
+    "feature_metadata_sha256": "48ee1866dc22f07fa588ea815318ddc9995cfa8734ffd0f2acc88c430f855342",
+    "architecture_version": "95c34dd8e3d1e55b8b77214dfae8bdeb9b2305ead8804a8c2a94a9b6a15e59e9",
+    "manifest_hashes": {
+      "official_train_queries": {
+        "canonical": "539c53d61e9b3d01bf010d089ffa16cef2cd437229feee4a475884586188fd11",
+        "feature_view": "cb89454d83bbc71005898f56d5f00d519befc6ee56f59d2a9e5829595c0f56b0"
+      },
+      "official_val_queries": {
+        "canonical": "79ea1887f7d5cfd85174754833e4fe2bb6bb74c61c5dd49563cb03b58d9b327c",
+        "feature_view": "2f2ae8a923c7224bd8328caf69a0a75b5586023dc3aac3d8802dbbfee965588e"
+      },
+      "official_val_gallery": {
+        "canonical": "58e274df22b52ed5eb3dbc3428ad2966f56b2fb6202cabc0c194f53e2bb8a3d9",
+        "feature_view": "3182b827b387e07c42c192d3136d036470c60227ad8ffc6da07fda2639a8405a"
+      },
+      "development_train": {
+        "canonical": "465f758604249e2005cc58c0dfa79edf236081613e908c1e5942fd61abf17086",
+        "feature_view": "6f7a5e6ab8792dd8fd08d6fea8c472a9d9b56b59af38ba146467d797f8a98ff0"
+      },
+      "development_val": {
+        "canonical": "ace52e94935adacfd19aeaea7a99314602954bce9bff43458ceb564fdf05a8b5",
+        "feature_view": "cbd8d7b72fa7fb4e3c38d64f3bb8ceeeba73be946e9918c5a77c856a42217619"
+      },
+      "development_gallery": {
+        "canonical": "83c08f14b606227c1a406b5074163ef70e42eb025144d19e2b1de4f38d234dc5",
+        "feature_view": "283199425c5fc88fb8e063ea28be629e611e44513689e97f22ee3d0ec5a33927"
+      }
+    }
+  },
+  "architecture": {
+    "text_dim": 512,
+    "reference_dim": 768,
+    "embed_dim": 512,
+    "num_heads": 8,
+    "attention_dropout": 0.1,
+    "dvr_hidden": 256,
+    "dvr_alpha": 1.0,
+    "mr_then_sr": true,
+    "source_sha256": {
+      "XAAFusionModule": {
+        "notebook_sha256": "f8b584942a6d3aaf7ac0c485b84043df71000dc6a194488f8cf5831693f15daa",
+        "cell_index": 15,
+        "class_source_sha256": "e8fd37e457a80f88f5812f36ff1bf4f8effeecdd7e3ba7d587ee07c7aae86659"
+      },
+      "ModifierGuidedRefinement": {
+        "notebook_sha256": "f8b584942a6d3aaf7ac0c485b84043df71000dc6a194488f8cf5831693f15daa",
+        "cell_index": 17,
+        "class_source_sha256": "3af4f48aec472e41b87a84c4642ea9ac1151f140737d0233f1b25db9a55d9c4f"
+      },
+      "SelfGuidedRefinement": {
+        "notebook_sha256": "f8b584942a6d3aaf7ac0c485b84043df71000dc6a194488f8cf5831693f15daa",
+        "cell_index": 19,
+        "class_source_sha256": "d5c4c475dd4876b34dca889e464ed3f6f709cfae52d5ff7fd0ef76260edeef1c"
+      },
+      "XAADVR": {
+        "notebook_sha256": "f8b584942a6d3aaf7ac0c485b84043df71000dc6a194488f8cf5831693f15daa",
+        "cell_index": 21,
+        "class_source_sha256": "13d61b06383efd13f27b536b2fe5184708aa431827731ee4aa3dae68e2f484af"
+      }
+    }
+  },
+  "hyperparameters": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.0003,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "train_batch_size": 128,
+    "max_development_epochs": 40,
+    "eval_every_epochs": 2,
+    "patience_evaluations": 5,
+    "gradient_clip_norm": 1.0,
+    "scheduler": "5% linear warmup then cosine decay",
+    "warmup_ratio": 0.05,
+    "drop_last_train": true,
+    "logit_scale_init": "ln(1/0.07)",
+    "logit_scale_clamp": [
+      0.0,
+      4.605170185988092
+    ]
+  },
+  "epoch_budget": 40,
+  "training_role": "development_train",
+  "dataset_rows": 16204,
+  "samples_per_epoch": 16128,
+  "drop_last_train": true,
+  "runtime_contract": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "dtype": "float32",
+    "amp": false,
+    "matmul_precision": "highest",
+    "tf32": false,
+    "num_workers": 0
+  },
+  "device_type": "cuda",
+  "num_workers": 0,
+  "amp_enabled": false,
+  "checkpoint_selection": "development per-category Macro Mean, strict improvement / earliest tie",
+  "final_lock_sha256": null,
+  "initialization": "fresh head for each seed/config; no baseline/development checkpoint warm-start",
+  "no_encoder_loaded_or_trained": true,
+  "query_forward_inputs": [
+    "reference_hidden",
+    "text_hidden",
+    "text_mask"
+  ],
+  "semantic_contract_version": "visfit-taskb-head-training-semantics-v1",
+  "semantic_contract_sha256": "f31db92ac0ddeb2a0db52e3d3343a6f1211c146a234ac37b45de8c5f0112a5bc"
+}

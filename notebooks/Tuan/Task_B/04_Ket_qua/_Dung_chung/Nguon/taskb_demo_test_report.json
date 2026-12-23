@@ -1,0 +1,1625 @@
+{
+  "browser_UI": {
+    "actual_picker_observed": true,
+    "benchmark_cases": [
+      {
+        "TopK": 5,
+        "models": [
+          "XAA baseline",
+          "XAA + DVR-MR",
+          "Conventional-only",
+          "Conventional + Retrieval-only Adapter (TME-inspired)",
+          "Conventional + Adapter + MR (TME-inspired)"
+        ],
+        "observed_ranks": [
+          18,
+          28,
+          70,
+          37,
+          38
+        ],
+        "query_id": "dress:val:000000"
+      },
+      {
+        "TopK": 10,
+        "models": [
+          "Conventional + Retrieval-only Adapter (TME-inspired)",
+          "Conventional + Adapter + MR (TME-inspired)"
+        ],
+        "observed_ranks": [
+          28,
+          28
+        ],
+        "query_id": "shirt:val:000000"
+      },
+      {
+        "TopK": 10,
+        "models": [
+          "XAA baseline",
+          "Conventional-only",
+          "Conventional + Retrieval-only Adapter (TME-inspired)"
+        ],
+        "observed_ranks": [
+          1420,
+          909,
+          516
+        ],
+        "query_id": "toptee:val:000001"
+      }
+    ],
+    "custom_mode": "Observed actual file uploaded through UI and new modifier, native results for XAA/Conventional/Adapter; no target/accuracy displayed; all5 models separately passed decoder/native helper test",
+    "not_hardcoded_for_inference": "These are observed test evidence only; inference and ranking always compute from model and gallery",
+    "passed": true
+  },
+  "clean_namespace": {
+    "full_FAISS_6016_per_model": "previous complete validation retained; not rerun in this namespace test",
+    "native_custom_models": [
+      "XAA baseline",
+      "XAA + DVR-MR",
+      "Conventional-only",
+      "Conventional + Retrieval-only Adapter (TME-inspired)",
+      "Conventional + Adapter + MR (TME-inspired)"
+    ],
+    "notebook_source_cells": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ],
+    "passed": true,
+    "query_checks": [
+      {
+        "Top10_matches_existing_verified_run": true,
+        "category": "dress",
+        "query_id": "dress:val:000000",
+        "rank": 37
+      },
+      {
+        "Top10_matches_existing_verified_run": true,
+        "category": "shirt",
+        "query_id": "shirt:val:000000",
+        "rank": 28
+      },
+      {
+        "Top10_matches_existing_verified_run": true,
+        "category": "toptee",
+        "query_id": "toptee:val:000000",
+        "rank": 11
+      }
+    ],
+    "scope": "new isolated user-variable namespace, same actual T4/runtime dependencies and validated filesystem caches; no kernel restart",
+    "source_config_EOS_fix_executed": true,
+    "trained_encoder_eos": 49407,
+    "training": false
+  },
+  "evidence_output": "/content/drive/MyDrive/ĐATN/data/processed/taskb_demo/faiss_flatip_v1/validation/demo_20261120T114420_ecc65573",
+  "fixed_issues": [
+    {
+      "fix": "Use tokenizer EOS in constructor and reconstruct source final seed42 encoder with strict loading; state hash matches benchmark text cache; no checkpoint, architecture, evaluator or tolerance change.",
+      "issue": "native custom-query EOS absent from unpadded tokens",
+      "observed_config_eos": 2,
+      "observed_old_wrapper_eos": 2,
+      "observed_tokenizer_and_active_eos": 49407,
+      "root_cause": "Demo wrapper constructor used legacy CLIPConfig EOS2; Adapter Full source build uses tokenizer.eos_token_id. Cached benchmark path did not execute encode_text.",
+      "source_evidence": "VisFit taskb_adapter_full ConventionalOnly(base.text_model,base.text_projection,tokenizer.eos_token_id)"
+    }
+  ],
+  "full_faiss_validation": {
+    "Conventional + Adapter + MR (TME-inspired)": {
+      "Mean": 37.11139651553539,
+      "all_ranks_identical": true,
+      "category_metrics": {
+        "dress": {
+          "faiss": {
+            "R@1": 1.685671789786812,
+            "R@10": 25.185919682697072,
+            "R@5": 16.906296479920673,
+            "R@50": 49.23153197818542
+          },
+          "numpy": {
+            "R@1": 1.685671789786812,
+            "R@10": 25.185919682697072,
+            "R@5": 16.906296479920673,
+            "R@50": 49.23153197818542
+          }
+        },
+        "shirt": {
+          "faiss": {
+            "R@1": 1.422963689892051,
+            "R@10": 23.2090284592738,
+            "R@5": 16.33954857703631,
+            "R@50": 44.062806673209025
+          },
+          "numpy": {
+            "R@1": 1.422963689892051,
+            "R@10": 23.2090284592738,
+            "R@5": 16.33954857703631,
+            "R@50": 44.062806673209025
+          }
+        },
+        "toptee": {
+          "faiss": {
+            "R@1": 1.580826109127996,
+            "R@10": 28.199898011218767,
+            "R@5": 19.47985721570627,
+            "R@50": 52.77919428862825
+          },
+          "numpy": {
+            "R@1": 1.580826109127996,
+            "R@10": 28.199898011218767,
+            "R@5": 19.47985721570627,
+            "R@50": 52.77919428862825
+          }
+        }
+      },
+      "historical_hit_differences": {
+        "1": 0,
+        "10": 0,
+        "5": 0,
+        "50": 0
+      },
+      "historical_rank_differences": [],
+      "historical_reported_hits_equal": true,
+      "macro": {
+        "R@1": 1.5631538629356196,
+        "R@10": 25.531615384396545,
+        "R@5": 17.57523409088775,
+        "R@50": 48.69117764667423
+      },
+      "metric_hit_differences": {
+        "1": 0,
+        "10": 0,
+        "5": 0,
+        "50": 0
+      },
+      "numpy_seconds": 1.381412679999812,
+      "passed": true,
+      "queries": 6016,
+      "rank_differences": [],
+      "reported_hits_equal": true,
+      "score_max_abs": 2.384185791015625e-07,
+      "search_seconds": 34.66842863799934,
+      "top10_differences": [],
+      "top10_identical": true
+    },
+    "Conventional + Retrieval-only Adapter (TME-inspired)": {
+      "Mean": 37.12998074384155,
+      "all_ranks_identical": true,
+      "category_metrics": {
+        "dress": {
+          "faiss": {
+            "R@1": 1.7848289538919186,
+            "R@10": 25.037183936539414,
+            "R@5": 17.00545364402578,
+            "R@50": 49.18195339613287
+          },
+          "numpy": {
+            "R@1": 1.7848289538919186,
+            "R@10": 25.037183936539414,
+            "R@5": 17.00545364402578,
+            "R@50": 49.18195339613287
+          }
+        },
+        "shirt": {
+          "faiss": {
+            "R@1": 1.422963689892051,
+            "R@10": 23.11089303238469,
+            "R@5": 16.143277723258095,
+            "R@50": 44.062806673209025
+          },
+          "numpy": {
+            "R@1": 1.422963689892051,
+            "R@10": 23.11089303238469,
+            "R@5": 16.143277723258095,
+            "R@50": 44.062806673209025
+          }
+        },
+        "toptee": {
+          "faiss": {
+            "R@1": 1.580826109127996,
+            "R@10": 28.556858745537987,
+            "R@5": 19.37786843447221,
+            "R@50": 52.83018867924528
+          },
+          "numpy": {
+            "R@1": 1.580826109127996,
+            "R@10": 28.556858745537987,
+            "R@5": 19.37786843447221,
+            "R@50": 52.83018867924528
+          }
+        }
+      },
+      "historical_hit_differences": {
+        "1": 0,
+        "10": 0,
+        "5": 0,
+        "50": 0
+      },
+      "historical_rank_differences": [
+        {
+          "category": "shirt",
+          "faiss_rank": 94,
+          "historical_rank": 95,
+          "numpy_rank": 94,
+          "query_id": "shirt:val:000693"
+        }
+      ],
+      "historical_reported_hits_equal": true,
+      "macro": {
+        "R@1": 1.5962062509706552,
+        "R@10": 25.5683119048207,
+        "R@5": 17.50886660058536,
+        "R@50": 48.6916495828624
+      },
+      "metric_hit_differences": {
+        "1": 0,
+        "10": 0,
+        "5": 0,
+        "50": 0
+      },
+      "numpy_seconds": 1.4709400919985,
+      "passed": true,
+      "queries": 6016,
+      "rank_differences": [],
+      "reported_hits_equal": true,
+      "score_max_abs": 2.384185791015625e-07,
+      "search_seconds": 35.277132665000636,
+      "top10_differences": [],
+      "top10_identical": true
+    },
+    "Conventional-only": {
+      "Mean": 35.057703462561406,
+      "all_ranks_identical": true,
+      "category_metrics": {
+        "dress": {
+          "faiss": {
+            "R@1": 1.983143282102132,
+            "R@10": 23.450669310857712,
+            "R@5": 15.91472483886961,
+            "R@50": 46.653445711452655
+          },
+          "numpy": {
+            "R@1": 1.983143282102132,
+            "R@10": 23.450669310857712,
+            "R@5": 15.91472483886961,
+            "R@50": 46.653445711452655
+          }
+        },
+        "shirt": {
+          "faiss": {
+            "R@1": 1.1776251226692835,
+            "R@10": 21.736997055937195,
+            "R@5": 15.112855740922473,
+            "R@50": 41.707556427870465
+          },
+          "numpy": {
+            "R@1": 1.1776251226692835,
+            "R@10": 21.736997055937195,
+            "R@5": 15.112855740922473,
+            "R@50": 41.707556427870465
+          }
+        },
+        "toptee": {
+          "faiss": {
+            "R@1": 1.8867924528301887,
+            "R@10": 26.36409994900561,
+            "R@5": 17.74604793472718,
+            "R@50": 50.433452320244776
+          },
+          "numpy": {
+            "R@1": 1.8867924528301887,
+            "R@10": 26.36409994900561,
+            "R@5": 17.74604793472718,
+            "R@50": 50.433452320244776
+          }
+        }
+      },
+      "historical_hit_differences": {
+        "1": 0,
+        "10": 0,
+        "5": 0,
+        "50": 0
+      },
+      "historical_rank_differences": [],
+      "historical_reported_hits_equal": true,
+      "macro": {
+        "R@1": 1.6825202858672015,
+        "R@10": 23.850588771933506,
+        "R@5": 16.25787617150642,
+        "R@50": 46.2648181531893
+      },
+      "metric_hit_differences": {
+        "1": 0,
+        "10": 0,
+        "5": 0,
+        "50": 0
+      },
+      "numpy_seconds": 1.4019149019986799,
+      "passed": true,
+      "queries": 6016,
+      "rank_differences": [],
+      "reported_hits_equal": true,
+      "score_max_abs": 2.980232238769531e-07,
+      "search_seconds": 34.87093290100029,
+      "top10_differences": [],
+      "top10_identical": true
+    },
+    "XAA + DVR-MR": {
+      "Mean": 34.29226286747859,
+      "all_ranks_identical": true,
+      "category_metrics": {
+        "dress": {
+          "faiss": {
+            "R@1": 5.304908279623203,
+            "R@10": 23.202776400594942,
+            "R@5": 16.559246405552802,
+            "R@50": 47.99206742687159
+          },
+          "numpy": {
+            "R@1": 5.304908279623203,
+            "R@10": 23.202776400594942,
+            "R@5": 16.559246405552802,
+            "R@50": 47.99206742687159
+          }
+        },
+        "shirt": {
+          "faiss": {
+            "R@1": 3.7782139352306183,
+            "R@10": 19.136408243375858,
+            "R@5": 13.738959764474975,
+            "R@50": 42.2963689892051
+          },
+          "numpy": {
+            "R@1": 3.7782139352306183,
+            "R@10": 19.136408243375858,
+            "R@5": 13.738959764474975,
+            "R@50": 42.2963689892051
+          }
+        },
+        "toptee": {
+          "faiss": {
+            "R@1": 4.997450280469148,
+            "R@10": 23.71239163691994,
+            "R@5": 16.36919938806731,
+            "R@50": 49.41356450790413
+          },
+          "numpy": {
+            "R@1": 4.997450280469148,
+            "R@10": 23.71239163691994,
+            "R@5": 16.36919938806731,
+            "R@50": 49.41356450790413
+          }
+        }
+      },
+      "historical_hit_differences": {
+        "1": 0,
+        "10": 0,
+        "5": 0,
+        "50": 0
+      },
+      "historical_rank_differences": [],
+      "historical_reported_hits_equal": true,
+      "macro": {
+        "R@1": 4.6935241651076565,
+        "R@10": 22.017192093630246,
+        "R@5": 15.55580185269836,
+        "R@50": 46.56733364132694
+      },
+      "metric_hit_differences": {
+        "1": 0,
+        "10": 0,
+        "5": 0,
+        "50": 0
+      },
+      "numpy_seconds": 0.5147884220004926,
+      "passed": true,
+      "queries": 6016,
+      "rank_differences": [],
+      "reported_hits_equal": true,
+      "score_max_abs": 0.0,
+      "search_seconds": 28.61045965699941,
+      "top10_differences": [],
+      "top10_identical": true
+    },
+    "XAA baseline": {
+      "Mean": 31.866576559572017,
+      "all_ranks_identical": true,
+      "category_metrics": {
+        "dress": {
+          "faiss": {
+            "R@1": 4.21417947446703,
+            "R@10": 21.417947446703025,
+            "R@5": 14.179474467030243,
+            "R@50": 45.860188398611804
+          },
+          "numpy": {
+            "R@1": 4.21417947446703,
+            "R@10": 21.417947446703025,
+            "R@5": 14.179474467030243,
+            "R@50": 45.860188398611804
+          }
+        },
+        "shirt": {
+          "faiss": {
+            "R@1": 3.3856722276741906,
+            "R@10": 17.17369970559372,
+            "R@5": 10.745829244357214,
+            "R@50": 39.842983316977424
+          },
+          "numpy": {
+            "R@1": 3.3856722276741906,
+            "R@10": 17.17369970559372,
+            "R@5": 10.745829244357214,
+            "R@50": 39.842983316977424
+          }
+        },
+        "toptee": {
+          "faiss": {
+            "R@1": 4.997450280469148,
+            "R@10": 21.87659357470678,
+            "R@5": 14.63539010708822,
+            "R@50": 45.02804691483937
+          },
+          "numpy": {
+            "R@1": 4.997450280469148,
+            "R@10": 21.87659357470678,
+            "R@5": 14.63539010708822,
+            "R@50": 45.02804691483937
+          }
+        }
+      },
+      "historical_hit_differences": {
+        "1": 0,
+        "10": 0,
+        "5": 0,
+        "50": 0
+      },
+      "historical_rank_differences": [],
+      "historical_reported_hits_equal": true,
+      "macro": {
+        "R@1": 4.199100660870123,
+        "R@10": 20.156080242334507,
+        "R@5": 13.186897939491892,
+        "R@50": 43.57707287680953
+      },
+      "metric_hit_differences": {
+        "1": 0,
+        "10": 0,
+        "5": 0,
+        "50": 0
+      },
+      "numpy_seconds": 0.5488079449992256,
+      "passed": true,
+      "queries": 6016,
+      "rank_differences": [],
+      "reported_hits_equal": true,
+      "score_max_abs": 0.0,
+      "search_seconds": 28.728336754000566,
+      "top10_differences": [],
+      "top10_identical": true
+    }
+  },
+  "locked_statistics": [
+    {
+      "mean": 37.07482057051779,
+      "metric": "Mean",
+      "model": "adapter",
+      "n": 3,
+      "sample_std": 0.309344636086773
+    },
+    {
+      "mean": 37.12180209896348,
+      "metric": "Mean",
+      "model": "adapter_mr",
+      "n": 3,
+      "sample_std": 0.2521238640492047
+    },
+    {
+      "mean": 0.04698152844568663,
+      "metric": "Mean",
+      "model": "paired_delta",
+      "n": 3,
+      "sample_std": 0.07813289226249823
+    }
+  ],
+  "models": {
+    "Conventional + Adapter + MR (TME-inspired)": "ready: final seed42, shared MR lock1 epoch, ablation only",
+    "Conventional + Retrieval-only Adapter (TME-inspired)": "ready; final9epoch seed42, TME-inspired",
+    "Conventional-only": "ready; same final encoder seed42",
+    "XAA + DVR-MR": "ready; strict final seed42 loading passed",
+    "XAA baseline": "ready; strict final seed42 loading passed"
+  },
+  "negative_artifact_display_checks": {
+    "passed": true,
+    "scope": "temporary copied model/files/thumbnail map only; source files untouched",
+    "tests": [
+      "missing_checkpoint_rejected",
+      "bad_checkpoint_checksum_rejected_before_deserialization",
+      "strict_loading_rejects_missing_parameter",
+      "missing_thumbnail_preserves_full_gallery_and_ranks"
+    ]
+  },
+  "runtime": {
+    "device": "cuda",
+    "faiss": "1.13.2",
+    "numpy": "2.4.6",
+    "packages": {
+      "Pillow": "11.3.0",
+      "faiss-cpu": "1.13.2",
+      "huggingface-hub": "0.36.0",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "tokenizers": "0.22.1",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "transformers": "4.57.1"
+    },
+    "pip_check": "ipython 7.34.0 requires jedi, which is not installed.\ngradio-client 2.7.2 has requirement huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0.\ngradio 6.31.0 has requirement huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0.\ndiffusers 0.42.1 has requirement huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.0.\n",
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130"
+  },
+  "scope": "actual runtime inference; no training",
+  "smoke": {
+    "custom_query": {
+      "actual_browser_file_picker_tested": true,
+      "decode_function_same_as_UI": true,
+      "ground_truth_metrics": false,
+      "models": [
+        "XAA baseline",
+        "XAA + DVR-MR",
+        "Conventional-only",
+        "Conventional + Retrieval-only Adapter (TME-inspired)",
+        "Conventional + Adapter + MR (TME-inspired)"
+      ],
+      "modifier": "Make it blue with short sleeves",
+      "real_reference_image_id": "B005X4PL1G"
+    },
+    "model_weights_unchanged": true,
+    "passed": true,
+    "queries": [
+      {
+        "category": "dress",
+        "images_verified": 26,
+        "query_id": "dress:val:000000",
+        "ranks": {
+          "Conventional + Adapter + MR (TME-inspired)": 38,
+          "Conventional + Retrieval-only Adapter (TME-inspired)": 37,
+          "Conventional-only": 70,
+          "XAA + DVR-MR": 28,
+          "XAA baseline": 18
+        },
+        "top_k": [
+          5,
+          10
+        ]
+      },
+      {
+        "category": "shirt",
+        "images_verified": 21,
+        "query_id": "shirt:val:000000",
+        "ranks": {
+          "Conventional + Adapter + MR (TME-inspired)": 28,
+          "Conventional + Retrieval-only Adapter (TME-inspired)": 28,
+          "Conventional-only": 18,
+          "XAA + DVR-MR": 21,
+          "XAA baseline": 6
+        },
+        "top_k": [
+          5,
+          10
+        ]
+      },
+      {
+        "category": "toptee",
+        "images_verified": 24,
+        "query_id": "toptee:val:000000",
+        "ranks": {
+          "Conventional + Adapter + MR (TME-inspired)": 11,
+          "Conventional + Retrieval-only Adapter (TME-inspired)": 11,
+          "Conventional-only": 8,
+          "XAA + DVR-MR": 3,
+          "XAA baseline": 5
+        },
+        "top_k": [
+          5,
+          10
+        ]
+      }
+    ],
+    "rejected_cases": [
+      "empty_caption",
+      "empty_caption",
+      "empty_caption",
+      "bad_image",
+      "missing_model",
+      "corrupt_mapping"
+    ],
+    "scope": "actual GPU inference, decoder and UI helper paths; browser controls separately checked",
+    "training_performed": false
+  },
+  "sources_read_directly": [
+    {
+      "MR": {
+        "path": "/content/drive/MyDrive/ĐATN/data/processed/adapter_mr_final/FashionIQ/adapter_mr_final_v1/final/seed_42/final.pt",
+        "sha256": "af28786acd97f20d83a97c91fbb23587d835b7060297d46fd986fd3fafdad48b"
+      },
+      "adapter": {
+        "encoder_checkpoint_sha256": "b63517597e4adfd0e863c75795fb675dcedd80bd64f59131a367d0d704c0e780",
+        "epochs": 9,
+        "format": "native",
+        "kind": "adapter",
+        "path": "/content/drive/MyDrive/ĐATN/data/processed/tme_adapter_full_experiment/FashionIQ/conventional_retrieval_adapter_full_v1/final/seed_42/adapter/final.pt",
+        "phase": "final",
+        "seed": 42,
+        "sha256": "03dec75cee1045f0c65fafeb880b148f85ee0769728704136142c8001a308221",
+        "signature": "f290d9066e6fcde04fd6a0d076a3d76fb78229a4a06b5e4315a8c73c8f3abfd6"
+      },
+      "benchmark": {
+        "adapter": {
+          "cache": {
+            "reduced": "61861aaf53835331c0f701036483ce7e89da46ad40b299228d20583b27163ced",
+            "text": "4f55adcf14c2eb13711f2776c6b57aedb12717ab977e093379c614f631b8ab0d",
+            "vision": "05fde21d73823eb9b7a9125da665fad9ef0b0e8d08b8ec0355777092c83558b4"
+          },
+          "metrics": {
+            "Mean": 37.12998074384155,
+            "gallery_counts": {
+              "dress": 3817,
+              "shirt": 6346,
+              "toptee": 5373
+            },
+            "n_query": 6016,
+            "overall": {
+              "R@1": 1.5962062509706552,
+              "R@10": 25.5683119048207,
+              "R@5": 17.50886660058536,
+              "R@50": 48.6916495828624
+            },
+            "per_category": {
+              "dress": {
+                "R@1": 1.7848289538919186,
+                "R@10": 25.037183936539414,
+                "R@5": 17.00545364402578,
+                "R@50": 49.18195339613287
+              },
+              "shirt": {
+                "R@1": 1.422963689892051,
+                "R@10": 23.11089303238469,
+                "R@5": 16.143277723258095,
+                "R@50": 44.062806673209025
+              },
+              "toptee": {
+                "R@1": 1.580826109127996,
+                "R@10": 28.556858745537987,
+                "R@5": 19.37786843447221,
+                "R@50": 52.83018867924528
+              }
+            },
+            "query_counts": {
+              "dress": 2017,
+              "shirt": 2038,
+              "toptee": 1961
+            },
+            "scope": "benchmark",
+            "unit": "percent"
+          },
+          "path": "/content/drive/MyDrive/ĐATN/data/processed/adapter_mr_final/FashionIQ/adapter_mr_final_v1/official_val_v2/seed_42/adapter/result.json"
+        },
+        "adapter_mr": {
+          "cache": {
+            "reduced": "61861aaf53835331c0f701036483ce7e89da46ad40b299228d20583b27163ced",
+            "text": "4f55adcf14c2eb13711f2776c6b57aedb12717ab977e093379c614f631b8ab0d",
+            "vision": "05fde21d73823eb9b7a9125da665fad9ef0b0e8d08b8ec0355777092c83558b4"
+          },
+          "metrics": {
+            "Mean": 37.11139651553539,
+            "gallery_counts": {
+              "dress": 3817,
+              "shirt": 6346,
+              "toptee": 5373
+            },
+            "n_query": 6016,
+            "overall": {
+              "R@1": 1.5631538629356196,
+              "R@10": 25.531615384396545,
+              "R@5": 17.57523409088775,
+              "R@50": 48.69117764667423
+            },
+            "per_category": {
+              "dress": {
+                "R@1": 1.685671789786812,
+                "R@10": 25.185919682697072,
+                "R@5": 16.906296479920673,
+                "R@50": 49.23153197818542
+              },
+              "shirt": {
+                "R@1": 1.422963689892051,
+                "R@10": 23.2090284592738,
+                "R@5": 16.33954857703631,
+                "R@50": 44.062806673209025
+              },
+              "toptee": {
+                "R@1": 1.580826109127996,
+                "R@10": 28.199898011218767,
+                "R@5": 19.47985721570627,
+                "R@50": 52.77919428862825
+              }
+            },
+            "query_counts": {
+              "dress": 2017,
+              "shirt": 2038,
+              "toptee": 1961
+            },
+            "scope": "benchmark",
+            "unit": "percent"
+          },
+          "path": "/content/drive/MyDrive/ĐATN/data/processed/adapter_mr_final/FashionIQ/adapter_mr_final_v1/official_val_v2/seed_42/adapter_mr/result.json"
+        }
+      },
+      "binding": {
+        "cache_fingerprint": "9dfee805f949f3135b953cea711dc52e1dd25d3775a85ed35e8c624f7cc861c0",
+        "data": {
+          "gallery_sha256": null,
+          "package": {
+            "anchors": {
+              "data_audit.json": "fbaa7eae7b99c5e5aeeddcb0bc6027d3870e8c4f9be5658559caa95662321e95",
+              "development_gallery.csv": "83c08f14b606227c1a406b5074163ef70e42eb025144d19e2b1de4f38d234dc5",
+              "development_train.csv": "465f758604249e2005cc58c0dfa79edf236081613e908c1e5942fd61abf17086",
+              "development_val.csv": "ace52e94935adacfd19aeaea7a99314602954bce9bff43458ceb564fdf05a8b5",
+              "extraction_contract.json": "bbd53b94172aa5c07a358a0697163c620a823b297c6fec6209167bdb59d1f0a1",
+              "feature_metadata.json": "48ee1866dc22f07fa588ea815318ddc9995cfa8734ffd0f2acc88c430f855342",
+              "feature_views/development_gallery.csv": "283199425c5fc88fb8e063ea28be629e611e44513689e97f22ee3d0ec5a33927",
+              "feature_views/development_train.csv": "6f7a5e6ab8792dd8fd08d6fea8c472a9d9b56b59af38ba146467d797f8a98ff0",
+              "feature_views/development_val.csv": "cbd8d7b72fa7fb4e3c38d64f3bb8ceeeba73be946e9918c5a77c856a42217619",
+              "official_train_queries.csv": "539c53d61e9b3d01bf010d089ffa16cef2cd437229feee4a475884586188fd11",
+              "protocol_config.json": "2fa2322dee2ebe9964e4ce63ebf0cd8dabad83392a39e288d0e43334e40faffb",
+              "training_plan.json": "e5496feae33ab0e9dc832e29a1a9097b2d7fed6c2683bd9d4314d6e4973bdc21"
+            },
+            "extraction_sha256": "bbd53b94172aa5c07a358a0697163c620a823b297c6fec6209167bdb59d1f0a1",
+            "feature_fingerprint": "1e86518f73f1640b6907474749b86e5d175b64c343b4de9f2f2e2e71af926037",
+            "protocol_sha256": "2fa2322dee2ebe9964e4ce63ebf0cd8dabad83392a39e288d0e43334e40faffb"
+          },
+          "phase": "final",
+          "train_sha256": "539c53d61e9b3d01bf010d089ffa16cef2cd437229feee4a475884586188fd11",
+          "validation_sha256": null
+        },
+        "final_mr_lock_sha256": "691cff81906f08e7463e5c7c3821ccea67e98cc056fbb3c4c8b4fd239582c5c7",
+        "implementation_sha256": "790364add06c0068ee77820ea1a33959b6f811a3b50a0625e5509f0d715795d0",
+        "kind": "mr_residual_final",
+        "mr_epochs": 1,
+        "mr_initial_sha256": "c24cad0320bd1f3299b0c578243738c92b961952d0714fd11d696f0dd3da7cc3",
+        "origin": "fresh MR by seed; no development MR warm-start",
+        "phase": "final",
+        "recipe": {
+          "alpha": 1.0,
+          "architecture": "pilot ResidualMRCore/ModifierGuidedRefinement unchanged",
+          "caption_policy": "clip4cir-strip-dot-question-comma-space-capitalize-first-and-v1",
+          "hidden": 256,
+          "hp": {
+            "batch_size": 32,
+            "checkpoint_every_steps": 64,
+            "gradient_clip": 1.0,
+            "learning_rate": 0.0001,
+            "retrieval_temperature": 0.07,
+            "weight_decay": 0.01
+          },
+          "loss": "pilot symmetric multi-positive InfoNCE by target image ID",
+          "model_definition_sha256": "6f91b9db044a476182267d3055e74dda9d0eb20fe48c514fb53acb427f30d668",
+          "optimizer": {
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "name": "AdamW"
+          },
+          "precision": "float32",
+          "query": "unit(text_embedding + unit(reference_pool + mean(MR(V,guidance)-V)))",
+          "reference_policy": "retain in gallery (FashionIQ)",
+          "runner_definition_sha256": "001f14211d046d048b33d2977279918c5d3f71ad942eb998118b2203eaccebe3",
+          "scaler": null,
+          "scheduler": null,
+          "seed_scope": [
+            42,
+            43,
+            44
+          ],
+          "trainable_parameters": 262913
+        },
+        "runtime": {
+          "amp": false,
+          "attention": "eager",
+          "cuda": "13.0",
+          "device": "cuda",
+          "dtype": "float32",
+          "gpu": "Tesla T4",
+          "packages": {
+            "Pillow": "11.3.0",
+            "huggingface-hub": "0.36.0",
+            "numpy": "2.4.6",
+            "pandas": "2.2.3",
+            "tokenizers": "0.22.1",
+            "torch": "2.14.1+cu130",
+            "transformers": "4.57.1"
+          },
+          "python": "3.13.16",
+          "tf32": false
+        },
+        "seed": 42,
+        "source_adapter": {
+          "encoder_checkpoint_sha256": "b63517597e4adfd0e863c75795fb675dcedd80bd64f59131a367d0d704c0e780",
+          "epochs": 9,
+          "format": "native",
+          "kind": "adapter",
+          "path": "/content/drive/MyDrive/ĐATN/data/processed/tme_adapter_full_experiment/FashionIQ/conventional_retrieval_adapter_full_v1/final/seed_42/adapter/final.pt",
+          "phase": "final",
+          "seed": 42,
+          "sha256": "03dec75cee1045f0c65fafeb880b148f85ee0769728704136142c8001a308221",
+          "signature": "f290d9066e6fcde04fd6a0d076a3d76fb78229a4a06b5e4315a8c73c8f3abfd6"
+        },
+        "source_encoder": {
+          "encoder_checkpoint_sha256": null,
+          "epochs": 3,
+          "format": "native",
+          "kind": "encoder",
+          "path": "/content/drive/MyDrive/ĐATN/data/processed/tme_adapter_full_experiment/FashionIQ/conventional_retrieval_adapter_full_v1/final/seed_42/encoder/final.pt",
+          "phase": "final",
+          "seed": 42,
+          "sha256": "b63517597e4adfd0e863c75795fb675dcedd80bd64f59131a367d0d704c0e780",
+          "signature": "2e4215e5c984b0ea50330759e1da760adf50cace67e86de46715a73a983010fe"
+        },
+        "source_full_final_lock_sha256": "44489b7638dbb8c05c78e49840c4153115b8753305dde4be32a641f26ae00fc4",
+        "variant": "D"
+      },
+      "encoder": {
+        "encoder_checkpoint_sha256": null,
+        "epochs": 3,
+        "format": "native",
+        "kind": "encoder",
+        "path": "/content/drive/MyDrive/ĐATN/data/processed/tme_adapter_full_experiment/FashionIQ/conventional_retrieval_adapter_full_v1/final/seed_42/encoder/final.pt",
+        "phase": "final",
+        "seed": 42,
+        "sha256": "b63517597e4adfd0e863c75795fb675dcedd80bd64f59131a367d0d704c0e780",
+        "signature": "2e4215e5c984b0ea50330759e1da760adf50cace67e86de46715a73a983010fe"
+      },
+      "seed": 42
+    },
+    {
+      "MR": {
+        "path": "/content/drive/MyDrive/ĐATN/data/processed/adapter_mr_final/FashionIQ/adapter_mr_final_v1/final/seed_43/final.pt",
+        "sha256": "05da364f45f98c34adbded9d86810ae8ddd018e3c520cde6a115b737d8c2d4cd"
+      },
+      "adapter": {
+        "encoder_checkpoint_sha256": "3ec938e0c6056cb9f074a4d4d431d2f22417d4435973eb9684351e07d2adc643",
+        "epochs": 9,
+        "format": "native",
+        "kind": "adapter",
+        "path": "/content/drive/MyDrive/ĐATN/data/processed/tme_adapter_full_experiment/FashionIQ/conventional_retrieval_adapter_full_v1/final/seed_43/adapter/final.pt",
+        "phase": "final",
+        "seed": 43,
+        "sha256": "518854f70ecf4fc6f3761519100b2b93e6e100d5e46e8b4ab445c2a1d35bc860",
+        "signature": "90c6153152d4f24a2aa793376f997c49837223cb4b03bd8b52c0e2988ac1ca6a"
+      },
+      "benchmark": {
+        "adapter": {
+          "cache": {
+            "reduced": "0995344ca38e0b250df60578ced486798e59aa4496bfab04f97024b74ebe41e3",
+            "text": "d1abe30c129240ec0d0a642b90c717a180cf1c39c49df9e2a6d6e6a80f7bf670",
+            "vision": "05fde21d73823eb9b7a9125da665fad9ef0b0e8d08b8ec0355777092c83558b4"
+          },
+          "metrics": {
+            "Mean": 36.74160651922693,
+            "gallery_counts": {
+              "dress": 3817,
+              "shirt": 6346,
+              "toptee": 5373
+            },
+            "n_query": 6016,
+            "overall": {
+              "R@1": 1.4323990517797967,
+              "R@10": 25.267155962421793,
+              "R@5": 17.73956671854325,
+              "R@50": 48.216057076032065
+            },
+            "per_category": {
+              "dress": {
+                "R@1": 1.338621715418939,
+                "R@10": 24.293505205751114,
+                "R@5": 16.757560733763015,
+                "R@50": 48.53743182944968
+              },
+              "shirt": {
+                "R@1": 1.2757605495583906,
+                "R@10": 24.582924435721296,
+                "R@5": 16.8792934249264,
+                "R@50": 44.50441609421001
+              },
+              "toptee": {
+                "R@1": 1.6828148903620603,
+                "R@10": 26.925038245792965,
+                "R@5": 19.581845996940338,
+                "R@50": 51.60632330443651
+              }
+            },
+            "query_counts": {
+              "dress": 2017,
+              "shirt": 2038,
+              "toptee": 1961
+            },
+            "scope": "benchmark",
+            "unit": "percent"
+          },
+          "path": "/content/drive/MyDrive/ĐATN/data/processed/adapter_mr_final/FashionIQ/adapter_mr_final_v1/official_val_v2/seed_43/adapter/result.json"
+        },
+        "adapter_mr": {
+          "cache": {
+            "reduced": "0995344ca38e0b250df60578ced486798e59aa4496bfab04f97024b74ebe41e3",
+            "text": "d1abe30c129240ec0d0a642b90c717a180cf1c39c49df9e2a6d6e6a80f7bf670",
+            "vision": "05fde21d73823eb9b7a9125da665fad9ef0b0e8d08b8ec0355777092c83558b4"
+          },
+          "metrics": {
+            "Mean": 36.87504212418563,
+            "gallery_counts": {
+              "dress": 3817,
+              "shirt": 6346,
+              "toptee": 5373
+            },
+            "n_query": 6016,
+            "overall": {
+              "R@1": 1.5326314453773822,
+              "R@10": 25.399628228794253,
+              "R@5": 17.80627478791764,
+              "R@50": 48.35045601957702
+            },
+            "per_category": {
+              "dress": {
+                "R@1": 1.3882002974714922,
+                "R@10": 24.39266236985622,
+                "R@5": 16.757560733763015,
+                "R@50": 48.63658899355479
+              },
+              "shirt": {
+                "R@1": 1.3738959764474974,
+                "R@10": 24.77919528949951,
+                "R@5": 16.977428851815503,
+                "R@50": 44.553483807654565
+              },
+              "toptee": {
+                "R@1": 1.8357980622131564,
+                "R@10": 27.027027027027028,
+                "R@5": 19.6838347781744,
+                "R@50": 51.861295257521675
+              }
+            },
+            "query_counts": {
+              "dress": 2017,
+              "shirt": 2038,
+              "toptee": 1961
+            },
+            "scope": "benchmark",
+            "unit": "percent"
+          },
+          "path": "/content/drive/MyDrive/ĐATN/data/processed/adapter_mr_final/FashionIQ/adapter_mr_final_v1/official_val_v2/seed_43/adapter_mr/result.json"
+        }
+      },
+      "binding": {
+        "cache_fingerprint": "f3f60cc19997b4105f4884b74a53359a8dba5b877eda3d05b1b0253c46095aba",
+        "data": {
+          "gallery_sha256": null,
+          "package": {
+            "anchors": {
+              "data_audit.json": "fbaa7eae7b99c5e5aeeddcb0bc6027d3870e8c4f9be5658559caa95662321e95",
+              "development_gallery.csv": "83c08f14b606227c1a406b5074163ef70e42eb025144d19e2b1de4f38d234dc5",
+              "development_train.csv": "465f758604249e2005cc58c0dfa79edf236081613e908c1e5942fd61abf17086",
+              "development_val.csv": "ace52e94935adacfd19aeaea7a99314602954bce9bff43458ceb564fdf05a8b5",
+              "extraction_contract.json": "bbd53b94172aa5c07a358a0697163c620a823b297c6fec6209167bdb59d1f0a1",
+              "feature_metadata.json": "48ee1866dc22f07fa588ea815318ddc9995cfa8734ffd0f2acc88c430f855342",
+              "feature_views/development_gallery.csv": "283199425c5fc88fb8e063ea28be629e611e44513689e97f22ee3d0ec5a33927",
+              "feature_views/development_train.csv": "6f7a5e6ab8792dd8fd08d6fea8c472a9d9b56b59af38ba146467d797f8a98ff0",
+              "feature_views/development_val.csv": "cbd8d7b72fa7fb4e3c38d64f3bb8ceeeba73be946e9918c5a77c856a42217619",
+              "official_train_queries.csv": "539c53d61e9b3d01bf010d089ffa16cef2cd437229feee4a475884586188fd11",
+              "protocol_config.json": "2fa2322dee2ebe9964e4ce63ebf0cd8dabad83392a39e288d0e43334e40faffb",
+              "training_plan.json": "e5496feae33ab0e9dc832e29a1a9097b2d7fed6c2683bd9d4314d6e4973bdc21"
+            },
+            "extraction_sha256": "bbd53b94172aa5c07a358a0697163c620a823b297c6fec6209167bdb59d1f0a1",
+            "feature_fingerprint": "1e86518f73f1640b6907474749b86e5d175b64c343b4de9f2f2e2e71af926037",
+            "protocol_sha256": "2fa2322dee2ebe9964e4ce63ebf0cd8dabad83392a39e288d0e43334e40faffb"
+          },
+          "phase": "final",
+          "train_sha256": "539c53d61e9b3d01bf010d089ffa16cef2cd437229feee4a475884586188fd11",
+          "validation_sha256": null
+        },
+        "final_mr_lock_sha256": "691cff81906f08e7463e5c7c3821ccea67e98cc056fbb3c4c8b4fd239582c5c7",
+        "implementation_sha256": "790364add06c0068ee77820ea1a33959b6f811a3b50a0625e5509f0d715795d0",
+        "kind": "mr_residual_final",
+        "mr_epochs": 1,
+        "mr_initial_sha256": "0c0039d3b59a2d0ce3ae9ea0d05d4455d2d6c45d87fafb4e3134c73d00ba4ae3",
+        "origin": "fresh MR by seed; no development MR warm-start",
+        "phase": "final",
+        "recipe": {
+          "alpha": 1.0,
+          "architecture": "pilot ResidualMRCore/ModifierGuidedRefinement unchanged",
+          "caption_policy": "clip4cir-strip-dot-question-comma-space-capitalize-first-and-v1",
+          "hidden": 256,
+          "hp": {
+            "batch_size": 32,
+            "checkpoint_every_steps": 64,
+            "gradient_clip": 1.0,
+            "learning_rate": 0.0001,
+            "retrieval_temperature": 0.07,
+            "weight_decay": 0.01
+          },
+          "loss": "pilot symmetric multi-positive InfoNCE by target image ID",
+          "model_definition_sha256": "6f91b9db044a476182267d3055e74dda9d0eb20fe48c514fb53acb427f30d668",
+          "optimizer": {
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "name": "AdamW"
+          },
+          "precision": "float32",
+          "query": "unit(text_embedding + unit(reference_pool + mean(MR(V,guidance)-V)))",
+          "reference_policy": "retain in gallery (FashionIQ)",
+          "runner_definition_sha256": "001f14211d046d048b33d2977279918c5d3f71ad942eb998118b2203eaccebe3",
+          "scaler": null,
+          "scheduler": null,
+          "seed_scope": [
+            42,
+            43,
+            44
+          ],
+          "trainable_parameters": 262913
+        },
+        "runtime": {
+          "amp": false,
+          "attention": "eager",
+          "cuda": "13.0",
+          "device": "cuda",
+          "dtype": "float32",
+          "gpu": "Tesla T4",
+          "packages": {
+            "Pillow": "11.3.0",
+            "huggingface-hub": "0.36.0",
+            "numpy": "2.4.6",
+            "pandas": "2.2.3",
+            "tokenizers": "0.22.1",
+            "torch": "2.14.1+cu130",
+            "transformers": "4.57.1"
+          },
+          "python": "3.13.16",
+          "tf32": false
+        },
+        "seed": 43,
+        "source_adapter": {
+          "encoder_checkpoint_sha256": "3ec938e0c6056cb9f074a4d4d431d2f22417d4435973eb9684351e07d2adc643",
+          "epochs": 9,
+          "format": "native",
+          "kind": "adapter",
+          "path": "/content/drive/MyDrive/ĐATN/data/processed/tme_adapter_full_experiment/FashionIQ/conventional_retrieval_adapter_full_v1/final/seed_43/adapter/final.pt",
+          "phase": "final",
+          "seed": 43,
+          "sha256": "518854f70ecf4fc6f3761519100b2b93e6e100d5e46e8b4ab445c2a1d35bc860",
+          "signature": "90c6153152d4f24a2aa793376f997c49837223cb4b03bd8b52c0e2988ac1ca6a"
+        },
+        "source_encoder": {
+          "encoder_checkpoint_sha256": null,
+          "epochs": 3,
+          "format": "native",
+          "kind": "encoder",
+          "path": "/content/drive/MyDrive/ĐATN/data/processed/tme_adapter_full_experiment/FashionIQ/conventional_retrieval_adapter_full_v1/final/seed_43/encoder/final.pt",
+          "phase": "final",
+          "seed": 43,
+          "sha256": "3ec938e0c6056cb9f074a4d4d431d2f22417d4435973eb9684351e07d2adc643",
+          "signature": "15d25f0898cbf42cd4b0820b8fcc91547c81a37940af5cee00ddb9b11c762e56"
+        },
+        "source_full_final_lock_sha256": "44489b7638dbb8c05c78e49840c4153115b8753305dde4be32a641f26ae00fc4",
+        "variant": "D"
+      },
+      "encoder": {
+        "encoder_checkpoint_sha256": null,
+        "epochs": 3,
+        "format": "native",
+        "kind": "encoder",
+        "path": "/content/drive/MyDrive/ĐATN/data/processed/tme_adapter_full_experiment/FashionIQ/conventional_retrieval_adapter_full_v1/final/seed_43/encoder/final.pt",
+        "phase": "final",
+        "seed": 43,
+        "sha256": "3ec938e0c6056cb9f074a4d4d431d2f22417d4435973eb9684351e07d2adc643",
+        "signature": "15d25f0898cbf42cd4b0820b8fcc91547c81a37940af5cee00ddb9b11c762e56"
+      },
+      "seed": 43
+    },
+    {
+      "MR": {
+        "path": "/content/drive/MyDrive/ĐATN/data/processed/adapter_mr_final/FashionIQ/adapter_mr_final_v1/final/seed_44/final.pt",
+        "sha256": "cc7cf431b1ae6e5e7d86643c5fc5db63708b4257f0295fe21c723b93381e59ca"
+      },
+      "adapter": {
+        "encoder_checkpoint_sha256": "4d0dd01483f5c76e2250a5b03e0c814e05502318fc9fbf28ef286318ae4ccb96",
+        "epochs": 9,
+        "format": "native",
+        "kind": "adapter",
+        "path": "/content/drive/MyDrive/ĐATN/data/processed/tme_adapter_full_experiment/FashionIQ/conventional_retrieval_adapter_full_v1/final/seed_44/adapter/final.pt",
+        "phase": "final",
+        "seed": 44,
+        "sha256": "e878ba94685120b7d3dc024c8ac1918ab590f13c47eb730b472b6a6e9d93a5b3",
+        "signature": "5c77c353ca0aa0f462494da5127a27de771660533a2f3cb52de984edb810e2cb"
+      },
+      "benchmark": {
+        "adapter": {
+          "cache": {
+            "reduced": "668e57d30f2fad39da77033bdcbaf02328c2f6d8b2a175a871969a8be16ee306",
+            "text": "6aa15254d5cfe9b1ac51aabeca7743b746dc9c0f2aa76ad492b9e929450e65db",
+            "vision": "05fde21d73823eb9b7a9125da665fad9ef0b0e8d08b8ec0355777092c83558b4"
+          },
+          "metrics": {
+            "Mean": 37.35287444848488,
+            "gallery_counts": {
+              "dress": 3817,
+              "shirt": 6346,
+              "toptee": 5373
+            },
+            "n_query": 6016,
+            "overall": {
+              "R@1": 1.6138466069004922,
+              "R@10": 26.242100557327092,
+              "R@5": 18.113944026979834,
+              "R@50": 48.463648339642674
+            },
+            "per_category": {
+              "dress": {
+                "R@1": 1.7848289538919186,
+                "R@10": 25.780862667327714,
+                "R@5": 17.253346554288548,
+                "R@50": 49.380267724343085
+              },
+              "shirt": {
+                "R@1": 1.3738959764474974,
+                "R@10": 24.33758586849853,
+                "R@5": 16.48675171736997,
+                "R@50": 44.45534838076546
+              },
+              "toptee": {
+                "R@1": 1.6828148903620603,
+                "R@10": 28.607853136155022,
+                "R@5": 20.60173380928098,
+                "R@50": 51.55532891381947
+              }
+            },
+            "query_counts": {
+              "dress": 2017,
+              "shirt": 2038,
+              "toptee": 1961
+            },
+            "scope": "benchmark",
+            "unit": "percent"
+          },
+          "path": "/content/drive/MyDrive/ĐATN/data/processed/adapter_mr_final/FashionIQ/adapter_mr_final_v1/official_val_v2/seed_44/adapter/result.json"
+        },
+        "adapter_mr": {
+          "cache": {
+            "reduced": "668e57d30f2fad39da77033bdcbaf02328c2f6d8b2a175a871969a8be16ee306",
+            "text": "6aa15254d5cfe9b1ac51aabeca7743b746dc9c0f2aa76ad492b9e929450e65db",
+            "vision": "05fde21d73823eb9b7a9125da665fad9ef0b0e8d08b8ec0355777092c83558b4"
+          },
+          "metrics": {
+            "Mean": 37.3789676571694,
+            "gallery_counts": {
+              "dress": 3817,
+              "shirt": 6346,
+              "toptee": 5373
+            },
+            "n_query": 6016,
+            "overall": {
+              "R@1": 1.5974907024189742,
+              "R@10": 26.326658204587158,
+              "R@5": 18.26277219783381,
+              "R@50": 48.43127710975164
+            },
+            "per_category": {
+              "dress": {
+                "R@1": 1.7848289538919186,
+                "R@10": 26.02875557759048,
+                "R@5": 17.352503718393653,
+                "R@50": 49.47942488844819
+              },
+              "shirt": {
+                "R@1": 1.324828263002944,
+                "R@10": 24.190382728164867,
+                "R@5": 16.732090284592736,
+                "R@50": 44.25907752698725
+              },
+              "toptee": {
+                "R@1": 1.6828148903620603,
+                "R@10": 28.76083630800612,
+                "R@5": 20.703722590515046,
+                "R@50": 51.55532891381947
+              }
+            },
+            "query_counts": {
+              "dress": 2017,
+              "shirt": 2038,
+              "toptee": 1961
+            },
+            "scope": "benchmark",
+            "unit": "percent"
+          },
+          "path": "/content/drive/MyDrive/ĐATN/data/processed/adapter_mr_final/FashionIQ/adapter_mr_final_v1/official_val_v2/seed_44/adapter_mr/result.json"
+        }
+      },
+      "binding": {
+        "cache_fingerprint": "d9621720319601eb3503442c167cd20fb2a740dc9241ff00d66f554e76e5137c",
+        "data": {
+          "gallery_sha256": null,
+          "package": {
+            "anchors": {
+              "data_audit.json": "fbaa7eae7b99c5e5aeeddcb0bc6027d3870e8c4f9be5658559caa95662321e95",
+              "development_gallery.csv": "83c08f14b606227c1a406b5074163ef70e42eb025144d19e2b1de4f38d234dc5",
+              "development_train.csv": "465f758604249e2005cc58c0dfa79edf236081613e908c1e5942fd61abf17086",
+              "development_val.csv": "ace52e94935adacfd19aeaea7a99314602954bce9bff43458ceb564fdf05a8b5",
+              "extraction_contract.json": "bbd53b94172aa5c07a358a0697163c620a823b297c6fec6209167bdb59d1f0a1",
+              "feature_metadata.json": "48ee1866dc22f07fa588ea815318ddc9995cfa8734ffd0f2acc88c430f855342",
+              "feature_views/development_gallery.csv": "283199425c5fc88fb8e063ea28be629e611e44513689e97f22ee3d0ec5a33927",
+              "feature_views/development_train.csv": "6f7a5e6ab8792dd8fd08d6fea8c472a9d9b56b59af38ba146467d797f8a98ff0",
+              "feature_views/development_val.csv": "cbd8d7b72fa7fb4e3c38d64f3bb8ceeeba73be946e9918c5a77c856a42217619",
+              "official_train_queries.csv": "539c53d61e9b3d01bf010d089ffa16cef2cd437229feee4a475884586188fd11",
+              "protocol_config.json": "2fa2322dee2ebe9964e4ce63ebf0cd8dabad83392a39e288d0e43334e40faffb",
+              "training_plan.json": "e5496feae33ab0e9dc832e29a1a9097b2d7fed6c2683bd9d4314d6e4973bdc21"
+            },
+            "extraction_sha256": "bbd53b94172aa5c07a358a0697163c620a823b297c6fec6209167bdb59d1f0a1",
+            "feature_fingerprint": "1e86518f73f1640b6907474749b86e5d175b64c343b4de9f2f2e2e71af926037",
+            "protocol_sha256": "2fa2322dee2ebe9964e4ce63ebf0cd8dabad83392a39e288d0e43334e40faffb"
+          },
+          "phase": "final",
+          "train_sha256": "539c53d61e9b3d01bf010d089ffa16cef2cd437229feee4a475884586188fd11",
+          "validation_sha256": null
+        },
+        "final_mr_lock_sha256": "691cff81906f08e7463e5c7c3821ccea67e98cc056fbb3c4c8b4fd239582c5c7",
+        "implementation_sha256": "790364add06c0068ee77820ea1a33959b6f811a3b50a0625e5509f0d715795d0",
+        "kind": "mr_residual_final",
+        "mr_epochs": 1,
+        "mr_initial_sha256": "5595917f396cd0931c0036d4ab8315d7ff5c41c3c7f688cf7cb24e8779c9966d",
+        "origin": "fresh MR by seed; no development MR warm-start",
+        "phase": "final",
+        "recipe": {
+          "alpha": 1.0,
+          "architecture": "pilot ResidualMRCore/ModifierGuidedRefinement unchanged",
+          "caption_policy": "clip4cir-strip-dot-question-comma-space-capitalize-first-and-v1",
+          "hidden": 256,
+          "hp": {
+            "batch_size": 32,
+            "checkpoint_every_steps": 64,
+            "gradient_clip": 1.0,
+            "learning_rate": 0.0001,
+            "retrieval_temperature": 0.07,
+            "weight_decay": 0.01
+          },
+          "loss": "pilot symmetric multi-positive InfoNCE by target image ID",
+          "model_definition_sha256": "6f91b9db044a476182267d3055e74dda9d0eb20fe48c514fb53acb427f30d668",
+          "optimizer": {
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "name": "AdamW"
+          },
+          "precision": "float32",
+          "query": "unit(text_embedding + unit(reference_pool + mean(MR(V,guidance)-V)))",
+          "reference_policy": "retain in gallery (FashionIQ)",
+          "runner_definition_sha256": "001f14211d046d048b33d2977279918c5d3f71ad942eb998118b2203eaccebe3",
+          "scaler": null,
+          "scheduler": null,
+          "seed_scope": [
+            42,
+            43,
+            44
+          ],
+          "trainable_parameters": 262913
+        },
+        "runtime": {
+          "amp": false,
+          "attention": "eager",
+          "cuda": "13.0",
+          "device": "cuda",
+          "dtype": "float32",
+          "gpu": "Tesla T4",
+          "packages": {
+            "Pillow": "11.3.0",
+            "huggingface-hub": "0.36.0",
+            "numpy": "2.4.6",
+            "pandas": "2.2.3",
+            "tokenizers": "0.22.1",
+            "torch": "2.14.1+cu130",
+            "transformers": "4.57.1"
+          },
+          "python": "3.13.16",
+          "tf32": false
+        },
+        "seed": 44,
+        "source_adapter": {
+          "encoder_checkpoint_sha256": "4d0dd01483f5c76e2250a5b03e0c814e05502318fc9fbf28ef286318ae4ccb96",
+          "epochs": 9,
+          "format": "native",
+          "kind": "adapter",
+          "path": "/content/drive/MyDrive/ĐATN/data/processed/tme_adapter_full_experiment/FashionIQ/conventional_retrieval_adapter_full_v1/final/seed_44/adapter/final.pt",
+          "phase": "final",
+          "seed": 44,
+          "sha256": "e878ba94685120b7d3dc024c8ac1918ab590f13c47eb730b472b6a6e9d93a5b3",
+          "signature": "5c77c353ca0aa0f462494da5127a27de771660533a2f3cb52de984edb810e2cb"
+        },
+        "source_encoder": {
+          "encoder_checkpoint_sha256": null,
+          "epochs": 3,
+          "format": "native",
+          "kind": "encoder",
+          "path": "/content/drive/MyDrive/ĐATN/data/processed/tme_adapter_full_experiment/FashionIQ/conventional_retrieval_adapter_full_v1/final/seed_44/encoder/final.pt",
+          "phase": "final",
+          "seed": 44,
+          "sha256": "4d0dd01483f5c76e2250a5b03e0c814e05502318fc9fbf28ef286318ae4ccb96",
+          "signature": "7c3a5dc28224f5dbf2cfeb3a0e373f8d3a3f2d0d5c5e5b880c5e2b2b7483955d"
+        },
+        "source_full_final_lock_sha256": "44489b7638dbb8c05c78e49840c4153115b8753305dde4be32a641f26ae00fc4",
+        "variant": "D"
+      },
+      "encoder": {
+        "encoder_checkpoint_sha256": null,
+        "epochs": 3,
+        "format": "native",
+        "kind": "encoder",
+        "path": "/content/drive/MyDrive/ĐATN/data/processed/tme_adapter_full_experiment/FashionIQ/conventional_retrieval_adapter_full_v1/final/seed_44/encoder/final.pt",
+        "phase": "final",
+        "seed": 44,
+        "sha256": "4d0dd01483f5c76e2250a5b03e0c814e05502318fc9fbf28ef286318ae4ccb96",
+        "signature": "7c3a5dc28224f5dbf2cfeb3a0e373f8d3a3f2d0d5c5e5b880c5e2b2b7483955d"
+      },
+      "seed": 44
+    }
+  ],
+  "local_delivery": {
+    "notebook": "/Users/tuankhong/Downloads/taskb_demo.ipynb",
+    "notebook_sha256": "630d7b932fede24c6203096414dad7c5f50414c1a9ecf753d47f9cf029324a5f",
+    "notebook_bytes": 506639,
+    "Colab_url": "https://colab.research.google.com/drive/1WegdJdz7YhCHzrcvYh7vNZchwZLMlj_L",
+    "actual_saved_source_equals_reviewed_source": true,
+    "JSON_nbformat_AST_pyflakes": "passed",
+    "literal_secret_scan": "passed (code/text only; not a guarantee of exhaustive credential detection)",
+    "upload_widget_content_retained": false,
+    "local_fixtures": {
+      "scope": "local synthetic and static; no training/data/model downloads",
+      "nbformat_JSON_AST_pyflakes": "passed",
+      "original_class_definitions_unchanged": true,
+      "FAISS_1.13.2_distribution_module_version_1.13.0": "isolated CPU fixture passed ties/full mapping/full ranks/score bound/reload/corruption/duplicateIDs",
+      "torch_CPU_fixtures": "passed MR-off/frozen state/invalid upload/empty caption",
+      "local_combined_runtime": "failed duplicate libomp on macOS; separate-process fixtures passed; no suppression or unsafe workaround",
+      "Colab_runtime": "See top-level actual GPU, clean namespace and browser test evidence; completed."
+    },
+    "scope_limits": [
+      "No training performed. Final42 GPU inference only; other-seed binaries/receipts/provenance read and hashed, not rerun for this demo.",
+      "All6016 cached-feature queries per5models were compared using full galleries; not a full native re-encoding or full JPEG decode audit.",
+      "Clean user-variable namespace test on the same T4/runtime/modules; no cold kernel restart.",
+      "Custom queries have no ground truth quality metric. Timing includes full-rank/tie/mapping work; no general speedup claim."
+    ],
+    "runtime_report_source": {
+      "url": "https://drive.google.com/file/d/1wpZ05gdBrrBr3_XTc0IhDKQHgQxlrAm8/view",
+      "sha256": "ed0e9866c53242013e4b9b60e22b089779957d8c8bfd73833f0cfdc7927c8121"
+    },
+    "git": "No commit/push; notebooks/README_taskb.md updated, existing user deletions untouched"
+  },
+  "downloads_cleanup": {
+    "kept": [
+      "/Users/tuankhong/Downloads/taskb_demo.ipynb",
+      "/Users/tuankhong/Downloads/TaskB_Adapter_MR_Pilot.ipynb"
+    ],
+    "archived": [
+      {
+        "source": "/Users/tuankhong/Downloads/TaskB_Adapter_MR_Pilot_seed44_completed.png",
+        "destination": "/Users/tuankhong/Downloads/TaskB_Archive/TaskB_Adapter_MR_Pilot_seed44_completed.png",
+        "reason": "Historical training/preparation/ablation/source or execution evidence; preserved for traceability, not an active duplicate demo.",
+        "sha256": "a0500619ca9e4f4d8ed37b00925ddeda6ffc3cd32028038be5eb4571ee0bc019"
+      },
+      {
+        "source": "/Users/tuankhong/Downloads/TaskB_Adapter_MR_Pilot_seed43_verification.json",
+        "destination": "/Users/tuankhong/Downloads/TaskB_Archive/TaskB_Adapter_MR_Pilot_seed43_verification.json",
+        "reason": "Historical training/preparation/ablation/source or execution evidence; preserved for traceability, not an active duplicate demo.",
+        "sha256": "3d244dcd03b0897e1b81004dc7efd74820d67752942a9b8945ff9a298e6b301f"
+      },
+      {
+        "source": "/Users/tuankhong/Downloads/[ĐATN][TaskB]TME_Adapter_RetrievalOnly_Development.ipynb",
+        "destination": "/Users/tuankhong/Downloads/TaskB_Archive/[ĐATN][TaskB]TME_Adapter_RetrievalOnly_Development.ipynb",
+        "reason": "Historical training/preparation/ablation/source or execution evidence; preserved for traceability, not an active duplicate demo.",
+        "sha256": "bcba6a2530f2fddc3edc29dad479e26f251d00246c9a062a8e29bf19c2e4f6bd"
+      },
+      {
+        "source": "/Users/tuankhong/Downloads/[ĐATN][TaskB]02_Development_DVR_optimized.ipynb",
+        "destination": "/Users/tuankhong/Downloads/TaskB_Archive/[ĐATN][TaskB]02_Development_DVR_optimized.ipynb",
+        "reason": "Historical training/preparation/ablation/source or execution evidence; preserved for traceability, not an active duplicate demo.",
+        "sha256": "f837a82d5f8ab8ccae33928ca8a38812b93e76d246c814164d7e5b22832b6d0d"
+      },
+      {
+        "source": "/Users/tuankhong/Downloads/[ĐATN][TaskB]01_Development_XAA.ipynb",
+        "destination": "/Users/tuankhong/Downloads/TaskB_Archive/[ĐATN][TaskB]01_Development_XAA.ipynb",
+        "reason": "Historical training/preparation/ablation/source or execution evidence; preserved for traceability, not an active duplicate demo.",
+        "sha256": "ebd1c0674b91230f9f82cc84d0217502a7b379d0e4092690b6efffd407f8c136"
+      },
+      {
+        "source": "/Users/tuankhong/Downloads/TaskB_Retrieval_Demo_test_report.json",
+        "destination": "/Users/tuankhong/Downloads/TaskB_Archive/TaskB_Retrieval_Demo_test_report.json",
+        "reason": "Historical training/preparation/ablation/source or execution evidence; preserved for traceability, not an active duplicate demo.",
+        "sha256": "ea6ebeb6d58ba8c31202fc963d640be9e93bb8725623caffe736e31c94a94477"
+      },
+      {
+        "source": "/Users/tuankhong/Downloads/[ĐATN][TaskB]TME_Development.ipynb",
+        "destination": "/Users/tuankhong/Downloads/TaskB_Archive/[ĐATN][TaskB]TME_Development.ipynb",
+        "reason": "Historical training/preparation/ablation/source or execution evidence; preserved for traceability, not an active duplicate demo.",
+        "sha256": "6b0ad94e67290088bcf0a618b1295aa0b561237fd0b3edd292763d61c3dbbc4f"
+      },
+      {
+        "source": "/Users/tuankhong/Downloads/TaskB_Adapter_MR_Pilot_seed43_verified.png",
+        "destination": "/Users/tuankhong/Downloads/TaskB_Archive/TaskB_Adapter_MR_Pilot_seed43_verified.png",
+        "reason": "Historical training/preparation/ablation/source or execution evidence; preserved for traceability, not an active duplicate demo.",
+        "sha256": "6dce044f15a838a7ff530f45e87917aca61cda8be124687d16834cf996373d84"
+      },
+      {
+        "source": "/Users/tuankhong/Downloads/[ĐATN][TaskB]FashionIQ_Benchmark_Preparation.ipynb",
+        "destination": "/Users/tuankhong/Downloads/TaskB_Archive/[ĐATN][TaskB]FashionIQ_Benchmark_Preparation.ipynb",
+        "reason": "Historical training/preparation/ablation/source or execution evidence; preserved for traceability, not an active duplicate demo.",
+        "sha256": "05096767e23561c7a1f87c4fef1c00bdff36bfd3324bf18c50de9a75ea7d0ab7"
+      },
+      {
+        "source": "/Users/tuankhong/Downloads/[ĐATN][TaskB]03_Final_Training_OfficialVal_optimized.ipynb",
+        "destination": "/Users/tuankhong/Downloads/TaskB_Archive/[ĐATN][TaskB]03_Final_Training_OfficialVal_optimized.ipynb",
+        "reason": "Historical training/preparation/ablation/source or execution evidence; preserved for traceability, not an active duplicate demo.",
+        "sha256": "728b04d9a810cbb3f450d9d5fcbae0d5965186f97880e3bc5fb3fbdde81aac01"
+      },
+      {
+        "source": "/Users/tuankhong/Downloads/TaskB_Adapter_MR_Pilot_before_seed44.ipynb",
+        "destination": "/Users/tuankhong/Downloads/TaskB_Archive/TaskB_Adapter_MR_Pilot_before_seed44.ipynb",
+        "reason": "Historical training/preparation/ablation/source or execution evidence; preserved for traceability, not an active duplicate demo.",
+        "sha256": "b800558f8c2c2d90f373b0a841426aa823d6ab1318ee89cc503a3d369d7a2d91"
+      },
+      {
+        "source": "/Users/tuankhong/Downloads/TaskB_Adapter_MR_Pilot_test_report.json",
+        "destination": "/Users/tuankhong/Downloads/TaskB_Archive/TaskB_Adapter_MR_Pilot_test_report.json",
+        "reason": "Historical training/preparation/ablation/source or execution evidence; preserved for traceability, not an active duplicate demo.",
+        "sha256": "799c00dffd383908d029114fea0b723784a9f305e17682db0ad1e5ffa04d11af"
+      },
+      {
+        "source": "/Users/tuankhong/Downloads/TaskB_Adapter_MR_Final_status.json",
+        "destination": "/Users/tuankhong/Downloads/TaskB_Archive/TaskB_Adapter_MR_Final_status.json",
+        "reason": "Historical training/preparation/ablation/source or execution evidence; preserved for traceability, not an active duplicate demo.",
+        "sha256": "8847e06c9335d0b775737297c988774231707a76e6c1c5a42154c5afc3fc4ba8"
+      },
+      {
+        "source": "/Users/tuankhong/Downloads/TaskB_Adapter_MR_Pilot_seed44_status.png",
+        "destination": "/Users/tuankhong/Downloads/TaskB_Archive/TaskB_Adapter_MR_Pilot_seed44_status.png",
+        "reason": "Historical training/preparation/ablation/source or execution evidence; preserved for traceability, not an active duplicate demo.",
+        "sha256": "cb8ce3693768dc8969aa0cc307c0731534ff33d37f32dd95362654b6b6268b60"
+      },
+      {
+        "source": "/Users/tuankhong/Downloads/[ĐATN][TaskB]TME_Adapter_Full_Experiment.ipynb",
+        "destination": "/Users/tuankhong/Downloads/TaskB_Archive/[ĐATN][TaskB]TME_Adapter_Full_Experiment.ipynb",
+        "reason": "Historical training/preparation/ablation/source or execution evidence; preserved for traceability, not an active duplicate demo.",
+        "sha256": "249b1b4638530df416961958996946d204c460951d0f14faad92bac026a124f4"
+      },
+      {
+        "source": "/Users/tuankhong/Downloads/TaskB_Adapter_MR_Pilot_seed44_status.json",
+        "destination": "/Users/tuankhong/Downloads/TaskB_Archive/TaskB_Adapter_MR_Pilot_seed44_status.json",
+        "reason": "Historical training/preparation/ablation/source or execution evidence; preserved for traceability, not an active duplicate demo.",
+        "sha256": "79488d576a09d28afc151a32e6ceba3a1ad4c244fd7d19a0d6968570f0a986d9"
+      },
+      {
+        "source": "/Users/tuankhong/Downloads/TaskB_Adapter_MR_Pilot_before_final.ipynb",
+        "destination": "/Users/tuankhong/Downloads/TaskB_Archive/TaskB_Adapter_MR_Pilot_before_final.ipynb",
+        "reason": "Historical training/preparation/ablation/source or execution evidence; preserved for traceability, not an active duplicate demo.",
+        "sha256": "c69d471dbc18ca824f1ec637d19e69fb83d70665c2c7cc3a2adf62dd8201bc71"
+      },
+      {
+        "source": "/Users/tuankhong/Downloads/TaskB_Adapter_MR_Pilot",
+        "destination": "/Users/tuankhong/Downloads/TaskB_Archive/TaskB_Adapter_MR_Pilot",
+        "reason": "Historical training/preparation/ablation/source or execution evidence; preserved for traceability, not an active duplicate demo.",
+        "files": [
+          {
+            "relative_path": "summary.md",
+            "sha256": "9005955a9d3649b68927e85d9c248d7665727149a8afe9a38de6d7ddf457585e"
+          }
+        ]
+      },
+      {
+        "source": "/Users/tuankhong/Downloads/TaskB_Adapter_MR_Final_completed.png",
+        "destination": "/Users/tuankhong/Downloads/TaskB_Archive/TaskB_Adapter_MR_Final_completed.png",
+        "reason": "Historical training/preparation/ablation/source or execution evidence; preserved for traceability, not an active duplicate demo.",
+        "sha256": "068077e38432a535ec3a7ff74e53bf46a857d02c2fce72cf43124fc94e255277"
+      },
+      {
+        "source": "/Users/tuankhong/Downloads/TaskB_Adapter_MR_Pilot_before_seed43.ipynb",
+        "destination": "/Users/tuankhong/Downloads/TaskB_Archive/TaskB_Adapter_MR_Pilot_before_seed43.ipynb",
+        "reason": "Historical training/preparation/ablation/source or execution evidence; preserved for traceability, not an active duplicate demo.",
+        "sha256": "169f312adfed20fa207b551d0c17387b607cc4b5a9a78160cd7f4f7d98382304"
+      },
+      {
+        "source": "/Users/tuankhong/Downloads/TaskB_Retrieval_Demo_Colab_verification.json",
+        "destination": "/Users/tuankhong/Downloads/TaskB_Archive/TaskB_Retrieval_Demo_Colab_verification.json",
+        "reason": "Historical training/preparation/ablation/source or execution evidence; preserved for traceability, not an active duplicate demo.",
+        "sha256": "3422362b78c256cf2699853a140bd51b61998e247a76ad6960665040b0fca8fd"
+      },
+      {
+        "source": "/Users/tuankhong/Downloads/[ĐATN][TaskB]TME_Adapter_RetrievalOnly_Development_checked.ipynb",
+        "destination": "/Users/tuankhong/Downloads/TaskB_Archive/[ĐATN][TaskB]TME_Adapter_RetrievalOnly_Development_checked.ipynb",
+        "reason": "Historical training/preparation/ablation/source or execution evidence; preserved for traceability, not an active duplicate demo.",
+        "sha256": "0660918972331d24ee9c061ff181e9d8506463553e3a9db501c50a2bab27757d"
+      }
+    ],
+    "trashed": [
+      {
+        "source": "/Users/tuankhong/Downloads/TaskB_Retrieval_Demo.ipynb",
+        "sha256": "e6a0e2537c936f9654491a41fe2742435ff6e9ab12313aafa441acee2486a1fe",
+        "reason": "Obsolete demo/debug source superseded by final tested source + preserved before-FAISS backup",
+        "trash": "/Users/tuankhong/.Trash/TaskB_Retrieval_Demo.ipynb",
+        "recovery": "macOS Trash / Put Back, no permanent deletion",
+        "trash_checksum_verified": true
+      },
+      {
+        "source": "/Users/tuankhong/Downloads/TaskB_Retrieval_Demo_before_fix.ipynb",
+        "sha256": "2c92892724487e847a6aa0f5ec9932cb8cf121f9162dd317e39bd2f4dfd5da84",
+        "reason": "Obsolete demo/debug source superseded by final tested source + preserved before-FAISS backup",
+        "trash": "/Users/tuankhong/.Trash/TaskB_Retrieval_Demo_before_fix.ipynb",
+        "recovery": "macOS Trash / Put Back, no permanent deletion",
+        "trash_checksum_verified": true
+      },
+      {
+        "source": "/Users/tuankhong/Downloads/TaskB_Retrieval_Demo_Colab_fixed.ipynb",
+        "sha256": "a6e2656d1016e8dc7fadd24d7cf439efd628386adea15bb2b3d08e38004d29c7",
+        "reason": "Obsolete demo/debug source superseded by final tested source + preserved before-FAISS backup",
+        "trash": "/Users/tuankhong/.Trash/TaskB_Retrieval_Demo_Colab_fixed.ipynb",
+        "recovery": "macOS Trash / Put Back, no permanent deletion",
+        "trash_checksum_verified": true
+      },
+      {
+        "source": "/Users/tuankhong/Downloads/TaskB_Adapter_MR_Final_drive_permission.png",
+        "sha256": "71a1c36dbe12304fccf48c53e3571aa9c54b0542af2b0517560bf31c90582e34",
+        "reason": "Old permission dialog screenshot; no scientific result",
+        "trash": "/Users/tuankhong/.Trash/TaskB_Adapter_MR_Final_drive_permission.png",
+        "recovery": "macOS Trash / Put Back, no permanent deletion",
+        "trash_checksum_verified": true
+      },
+      {
+        "source": "/Users/tuankhong/Downloads/TaskB_Adapter_MR_Final_quota_permission.png",
+        "sha256": "6445ac48c20bb871fd26f44ec5c13552eda5a6cee31c764c8a7297ac95023ff5",
+        "reason": "Old permission dialog screenshot; no scientific result",
+        "trash": "/Users/tuankhong/.Trash/TaskB_Adapter_MR_Final_quota_permission.png",
+        "recovery": "macOS Trash / Put Back, no permanent deletion",
+        "trash_checksum_verified": true
+      },
+      {
+        "source": "/Users/tuankhong/Downloads/TaskB_Adapter_MR_Pilot_drive_permission.png",
+        "sha256": "d2098fafe3e6c94c4c152f4c4b8ebbe6b0f6a0540032925a79fb1bb7fecd920b",
+        "reason": "Old permission dialog screenshot; no scientific result",
+        "trash": "/Users/tuankhong/.Trash/TaskB_Adapter_MR_Pilot_drive_permission.png",
+        "recovery": "macOS Trash / Put Back, no permanent deletion",
+        "trash_checksum_verified": true
+      },
+      {
+        "source": "/Users/tuankhong/Downloads/TaskB_Adapter_MR_Pilot_quota_permission.png",
+        "sha256": "54b65eebcbbedcd1f137bae0a0b1b63d0535f126c60d6d5655b71abd38c3808e",
+        "reason": "Old permission dialog screenshot; no scientific result",
+        "trash": "/Users/tuankhong/.Trash/TaskB_Adapter_MR_Pilot_quota_permission.png",
+        "recovery": "macOS Trash / Put Back, no permanent deletion",
+        "trash_checksum_verified": true
+      }
+    ],
+    "uncertain_kept": [],
+    "policy": "Only verified obsolete Task B demo/debug variants and permission screenshots go to macOS recoverable Trash. Scientific histories retained byte-for-byte; original Drive/repo artifacts untouched."
+  },
+  "status": "verified_for_demo",
+  "passed": true,
+  "dataset_display_preparation": {
+    "unique_image_ids_indexed": 74381,
+    "required_official_val_IDs_missing": 0,
+    "required_IDs_with_ambiguous_paths": 0,
+    "evidence": "Actual Colab setup output in both original setup and clean namespace test",
+    "full_JPEG_decode_audit": false
+  }
+}
